@@ -1,6 +1,6 @@
 ---
 name: srom-ikonograf
-description: Illustrations for Studia Romologica (SROM) articles, and every image an article carries. Sourcing: reads a text, or MB's topic prompt tied to no text, proposes a brief, searches digitised collections, builds a contact sheet with rights classes. Image register: for every image going to print, whatever its origin (found here, sent by the author, brought by MB), the file, the metryka (date, maker, holder, shelfmark, rights, by the Kanon formula), the permission state and letters. Use for "ikonograf", ilustracje, ryciny, zdjęcia do artykułu, "find images for", a visual inquiry on a topic ("ikonograf temat", "zapytanie"), metryka, atrybucja, credit line, images from the author, prawa do ilustracji, zgody na ilustracje, permission letters, "a better copy of this image". Not for the caption rules themselves (srom-kanon § 10), placing images in InDesign (srom-produkcja, INJECT) or the article licence (srom-kanon knowledge base).
+description: Illustrations for Studia Romologica (SROM) articles, and every image an article carries. Sourcing: reads a text, or MB's topic prompt tied to no text, proposes a brief, searches digitised collections, builds a contact sheet with rights classes. Image register: for every image going to print, whatever its origin (found here, sent by the author, brought by MB), the file, the metryka (date, maker, holder, shelfmark, rights, by the Kanon formula), the permission state and letters. Use for "ikonograf", ilustracje, ryciny, zdjęcia do artykułu, "find images for", a visual inquiry on a topic ("ikonograf temat", "zapytanie"), metryka, atrybucja, credit line, images from the author, prawa do ilustracji, zgody na ilustracje, permission letters, "a better copy of this image", the author's review page ("review page: <author>", "strona dla autora"). Not for the caption rules themselves (srom-kanon § 10), placing images in InDesign (srom-produkcja, INJECT) or the article licence (srom-kanon knowledge base).
 ---
 
 # srom-ikonograf — illustrations for SROM articles
@@ -265,6 +265,19 @@ than a missing one. The order that worked, and what failed:
 - **Exa for reading, the image server for pictures, Commons for the file's credit.** Never trust a Commons title or date for the object: it carries the uploader's reading (a "Brady" credit was the carte's imprint; "1892" was an upload error for 1862).
 - **A new slot for each aspect of the prompt** (earliest, household, flight, marked bodies, trade, regions); leads without thumbnails are rows too (class D, holder, link), so MB sees what exists and what only needs a letter.
 - **Tool scripts of this run** (Commons search/category/imageinfo, Smithsonian, Slavery Images, Europeana) are in `work/q-slavery19c/ikonografia/_tools/`; its sheet builder (`items.py`, `build.py`) is superseded by `scripts/kontaktowka_build.py` (26.10.2026; the sheet's rows are now `kontaktowka.json`).
+
+## Author review page ("review page: <author>", "strona dla autora"; MB 30.11.2026)
+MB's chosen images (główne + dodatkowe) shown to the author in English, for votes that come back by email. Run with Opus · medium.
+1. Check the picks are recorded: `pick` in `kontaktowka.json` (from MB's „Kopiuj wybór” paste). None recorded → ask MB to paste his choice first.
+2. High-res copies into `work/<id>/ikonografia/author_review/src/` (IIIF `full/2400,/`, Commons `?width=2400`, local print files first;
+   pace as in § Limits), then `sips -Z 2600` → `img/<id>.jpg` and `sips -Z 900` → `img/<id>.t.jpg`.
+3. `author_review/review.json` in English (shape: `workspace/gen/author_review/build.py` header; example: Pahulich). Per image: the
+   author's own sentence quoted from the frozen English source with its note number (never the Polish numbering), maker or `makerLabel`
+   "Source" for documents, date, holder, why, what to look at, links. No tiers, rights classes or licences. Order by the article's sections.
+4. `python3 "$W/gen/author_review/build.py" <author_review dir>` → `REVIEW OK n images`; publish `index.html` as a new Artifact with
+   `files` = every `img/*.jpg`; MB shares it from the Share menu (public link: no account needed).
+5. Put the URL in `kontaktowka.json` as `review_url`, rebuild the sheet (it shows „Link dla autora”), run `desk_sync.py` and push Biurko
+   (the link shows on Tom 19 and Kontaktówki as „Author review link · copy”). STATUS line for the text.
 
 ## What MB can ask for
 

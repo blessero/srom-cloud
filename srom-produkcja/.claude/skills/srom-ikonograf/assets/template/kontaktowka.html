@@ -16,6 +16,8 @@
   header { padding:20px 24px 8px; display:flex; gap:16px; align-items:flex-start; }
   header .hd { flex:1; min-width:0; }
   h1 { font-size:20px; margin:0 0 4px; } .sub { color:var(--mute); }
+  .rv { margin-top:6px; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:13px; }
+  .rv code { user-select:all; overflow-wrap:anywhere; }
   nav { padding:0 24px 8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   nav button, header button { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:14px; padding:3px 10px; cursor:pointer; font:inherit; }
   nav button.on { border-color:var(--ink); } nav .gap { width:14px; }
@@ -104,7 +106,7 @@
 </style>
 </head>
 <body>
-<header><div class="hd"><h1 id="h"></h1><div class="sub" id="s"></div></div><button class="rec" id="rbtn" title="ikonografia.md: brief, kandydaci, rejestr, zgody, wyszukiwania, wątpliwości">📄 Zapis (ikonografia.md)</button></header>
+<header><div class="hd"><h1 id="h"></h1><div class="sub" id="s"></div><div class="rv" id="rv" hidden></div></div><button class="rec" id="rbtn" title="ikonografia.md: brief, kandydaci, rejestr, zgody, wyszukiwania, wątpliwości">📄 Zapis (ikonografia.md)</button></header>
 <nav id="f"></nav>
 <nav id="f2"></nav>
 <div id="key"></div>
@@ -139,6 +141,15 @@ const DATA = {
 };
 /* ---- rendering (no edits needed below; no loading="lazy": the app's side panel never loads lazy images) ---- */
 const $ = id => document.getElementById(id);
+if (DATA.review_url && /^https:\/\//.test(DATA.review_url)) {   /* the author's review page: the link to paste into the email (MB 30.11.2026) */
+  const rv = $("rv"), c = document.createElement("code"), b = document.createElement("button");
+  c.textContent = DATA.review_url; b.textContent = "Kopiuj link"; b.type = "button";
+  b.onclick = () => { const ta = document.createElement("textarea"); ta.value = DATA.review_url; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (x) {} ta.remove();
+    if (!ok && navigator.clipboard) navigator.clipboard.writeText(DATA.review_url).then(() => b.textContent = "Skopiowano", () => {});
+    else b.textContent = ok ? "Skopiowano" : "Zaznacz i skopiuj"; setTimeout(() => b.textContent = "Kopiuj link", 2500); };
+  rv.append("Link dla autora:", c, b); rv.hidden = false;
+}
 $("h").textContent = DATA.text; $("s").textContent = (DATA.note || "").replace(/\s*(?:Klasa praw|Klasy|Prawa):\s*A wolne.*?płatne\.?/, "");
 let only = null, view = "";            /* rights filter; selection view: "" = all but archive, sel, 1, 2, none, x */
 const CLS_LABEL = { A:"wolne", B:"uznanie autorstwa", C:"NC / ND", D:"zgoda", E:"autor nieznany", F:"płatne" };

@@ -4,7 +4,7 @@
     kontaktowka_build.py <record dir> --from-html [--force]
 
 `<record dir>` is `work/<id>/ikonografia/`. The rows file `kontaktowka.json` there has the shape of the sheet's DATA:
-    {"text": "...", "note": "...", "slots": {"S1": "idea", ...},
+    {"text": "...", "note": "...", "slots": {"S1": "idea", ...}, "review_url": "" (optional: the author's review page),
      "items": [{"id": "S1-a", "slot": "S1", "src": "commons:File name.jpg", "title": ..., "date": ..., "creator": ...,
                 "holder": ..., "cls": "A", "size": ..., "page": ..., "full": ..., "why": ..., "hint": ..., "metryka": ...,
                 "alt": [{"label", "url", "why"}], "also": ""}, ...]}
@@ -196,6 +196,7 @@ def record_from(d):
 def data_js(rows, notes=None, extra=None):
     """DATA as JSON, one item per line; `</` escaped so no string can close the script element."""
     head = {k: rows[k] for k in ("text", "note", "slots")}
+    if rows.get("review_url"): head["review_url"] = rows["review_url"]   # the author's review page (gen/author_review), MB 30.11.2026
     head["notes"] = notes or {}
     head.update(extra or {})
     lines = [json.dumps({k: i.get(k, [] if k == "alt" else "") for k in FIELDS}, ensure_ascii=False) for i in rows["items"]]
