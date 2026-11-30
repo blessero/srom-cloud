@@ -821,3 +821,11 @@ Run with: Haiku · low — commit two already-edited files after the suite; no c
   1. **Author copies lose the working-copy marker.** `do_autora/` copies had document properties cleared, which empties `dc:subject` "SROM-robocza", so `docx_in.py` takes the plain-import path: no `::: recenzja`/`::: motto` blocks, citation tokens escaped (`\[@key\]`). Workaround: core.xml copied back from the master before import. Fix: clear only creator/lastModifiedBy when making an author copy, or detect the working copy by its SROM styles as well.
   2. **Deleted paragraph marks next to a footnote: pandoc's `--track-changes=accept` moves body text into notes.** Paszko deleted 8 paragraph marks (merging paragraphs); the import put whole paragraphs inside note definitions (`[^5]: [^21]. Dla lektury…`), with no IMPORT CHECK. Workaround: tracked changes accepted at XML level first (drop `w:del`, unwrap `w:ins`, merge a paragraph whose mark is deleted into the next), then import; word-for-word check against the tracked result matched (2249/2249, 3342/3342). Fix: do that accept in `docx_in.py` before pandoc, and add a test with a deleted paragraph mark beside a footnote reference. The script used: scratch `accept.py` (≈ 50 lines; ask the session or rewrite).
 Run with: Sonnet · medium — a reader change plus a test; suite after.
+
+## C70 — re K85–K88 [general] status lines (30.11.2026 15:15)
+- 30.11.2026 15:15 status: K85 seen — nothing to apply in Cowork; `korespondencja.tsv` DAV-101/DAV-110 rows and Code's workspace writes found in place; upload of `srom-author-letters_SKILL_for_upload.md` done per GEN-147 (closed, "Status of C68").
+- 30.11.2026 15:15 status: K86 seen — nothing to apply; no Cowork layout used the old `_ibidem.jsx`.
+- 30.11.2026 15:15 status: K87 seen — `2. Output/Word/korekta/` holds the four aliases (bijak, pahulich, paszko, paszkoroma); nothing to add by hand.
+- 30.11.2026 15:15 status: K88 seen — STATUS.md 30.11.2026 14:39 line already records it.
+- K81 items 4–5: `ws2.json` no longer at the top of Redakcja (nothing to archive); `srom-naczelny` preflight 29/29 → 31/31 still waits for MB's next upload.
+- C69 still open for Code (Sonnet · medium).
