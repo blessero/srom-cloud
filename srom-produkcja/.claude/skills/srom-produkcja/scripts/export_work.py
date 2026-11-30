@@ -68,6 +68,7 @@ def main():
     lua = os.path.join(work, "out.lua")
     open(lua, "w", encoding="utf-8").write(LUA_OUT)
     r = subprocess.run(["pandoc", src, "-f", FROM, "-L", lua, "-M", f"subject={MARK}",
+                        "-M", f"{MARK}=1",              # a custom property too: clearing creator / subject leaves it (C69)
                         "-M", "title-meta=" + os.path.basename(a.md),
                         # front matter `tlumaczenie` (E10): pandoc neither keeps a list nor reads it back — own property
                         *(["-M", PROP + "=" + " ;; ".join(tl)] if tl else []),

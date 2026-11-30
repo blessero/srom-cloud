@@ -145,5 +145,71 @@ zt = [f for f in os.listdir(os.path.join(vol, "text"))] if os.path.isdir(os.path
 ztxt = open(os.path.join(vol, "text", zt[0]), encoding="utf-8").read() if zt else ""
 t("C55: srom-zizek extract.py reads an ODT with its footnotes", rz.returncode == 0 and "skipped" not in rz.stdout and "ERROR" not in rz.stdout and "Pierwszy przypis ODT" in ztxt, (rz.stdout, rz.stderr, ztxt))
 
+# ---- C69: an author's returned working copy — properties cleared, paragraphs merged with Track Changes on
+import zipfile
+from lxml import etree
+Wn = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+def rezip(src, dst, edit):
+    with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst, "w") as o:
+        for n in a.namelist():
+            o.writestr(n, edit(n, a.read(n)))
+def imp(path, stem):
+    subprocess.run([sys.executable, os.path.join(S, "docx_in.py"), path, "-o", os.path.join(d, stem + ".md")], capture_output=True, text=True, check=True)
+    return (open(os.path.join(d, stem + ".md"), encoding="utf-8").read(),
+            open(os.path.join(d, stem + "_import.md"), encoding="utf-8").read())
+wsrc = os.path.join(d, "w.md")
+open(wsrc, "w", encoding="utf-8").write("::: recenzja\nAutor, Tytuł, Kraków 2000.\n:::\n\nPierwszy akapit [@ficowski1985, s. 15].[^1]\n\nSKREŚLIĆ\n\nDrugi akapit.[^2]\n\nTrzeci akapit.\n\n[^1]: Przypis pierwszy.\n\n[^2]: Przypis drugi.\n")
+wdocx = os.path.join(d, "w.docx")
+subprocess.run([sys.executable, os.path.join(S, "export_work.py"), wsrc, "-o", wdocx], capture_output=True, check=True)
+clean_md, clean_rep = imp(wdocx, "w_clean")
+cleared = os.path.join(d, "cleared.docx")
+rezip(wdocx, cleared, lambda n, b: b.replace(b"SROM-robocza", b"") if n == "docProps/core.xml" else b)
+md, rep = imp(cleared, "w_cleared")
+t("C69: a working copy with cleared properties is still read as one (same SROM-MD), and the report says why",
+  md == clean_md and "::: recenzja" in md and "[@ficowski1985, s. 15]" in md and "marker missing" in rep and "marker missing" not in clean_rep, (md, rep))
+psrc, pdocx, pcl = os.path.join(d, "p.md"), os.path.join(d, "p.docx"), os.path.join(d, "p_cleared.docx")
+open(psrc, "w", encoding="utf-8").write("Sam tekst, bez bloków i cytowań.\n")
+subprocess.run([sys.executable, os.path.join(S, "export_work.py"), psrc, "-o", pdocx], capture_output=True, check=True)
+rezip(pdocx, pcl, lambda n, b: b.replace(b"SROM-robocza", b"") if n == "docProps/core.xml" else b)
+_, rep = imp(pcl, "p_cleared")
+t("C69: with no SROM style and no token, the custom property still marks the cleared copy", "working copy" in rep and "custom property" in rep, rep)
+def track(n, b):
+    if n != "word/document.xml":
+        return b.replace(b"SROM-robocza", b"") if n == "docProps/core.xml" else b
+    root = etree.fromstring(b)
+    pars = list(root.iter(Wn + "p"))
+    find = lambda s: next(p for p in pars if s in "".join(x.text or "" for x in p.iter(Wn + "t")))
+    def delmark(p):
+        pr = p.find(Wn + "pPr")
+        if pr is None:
+            pr = etree.Element(Wn + "pPr"); p.insert(0, pr)
+        etree.SubElement(etree.SubElement(pr, Wn + "rPr"), Wn + "del").set(Wn + "id", "900")
+    def wrap(p, tag):
+        w = etree.Element(Wn + tag); w.set(Wn + "id", "901")
+        for r in p.findall(Wn + "r"):
+            w.append(r)
+        p.append(w)
+        return w
+    gone = find("SKREŚLIĆ")
+    for x in wrap(gone, "del").iter(Wn + "t"):
+        x.tag = Wn + "delText"
+    delmark(gone)                       # a whole paragraph deleted, right after the one that ends in a note
+    delmark(find("Pierwszy akapit"))    # and the mark beside the note reference: paragraphs merged
+    delmark(find("Drugi akapit"))
+    wrap(find("Trzeci akapit"), "ins")
+    return etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
+tracked = os.path.join(d, "tracked.docx")
+rezip(wdocx, tracked, track)
+md, rep = imp(tracked, "w_tracked")
+defs = dict(re.findall(r"^\[\^(\w+)\]: (.*)$", md, re.M))
+t("C69: deleted paragraph marks beside footnote references merge the body text; no body text enters a note",
+  list(defs.values()) == ["Przypis pierwszy.", "Przypis drugi."] and "SKREŚLIĆ" not in md
+  and re.search(r"^Pierwszy akapit \[@ficowski1985, s\. 15\]\.\[\^\w+\]Drugi akapit\.\[\^\w+\]Trzeci akapit\.$", md, re.M) is not None, md)
+t("C69: the report still counts the tracked changes of the file as received", "1 insertions, 4 deletions" in rep, rep)
+mail = os.path.join(d, "mail.docx")
+D3 = _docx.Document(); D3.add_paragraph("Kontakt [jan@example.org]."); D3.save(mail)
+md, rep = imp(mail, "mail")
+t("C69: an e-mail address in brackets does not make a file a working copy", "working copy" not in rep, rep)
+
 n, ok = len(res), sum(res)
 print(f"DOCXIN ALL PASS {n}/{n}" if ok == n else f"DOCXIN FAILED {n - ok}/{n}")

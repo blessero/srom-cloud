@@ -301,6 +301,91 @@ def custom_property(docx, name):
     return html.unescape(m.group(1)) if m else None
 
 
+# ------------------------------------------------------------------ tracked changes, accepted in the XML (C69)
+def accept_changes(src, dst):
+    """Accept tracked changes before pandoc sees the file: `--track-changes=accept` moves body text into footnotes
+    when a deleted paragraph mark stands beside a note reference (C69). Deleted and moved-from content and rows are
+    removed, insertions unwrapped, a paragraph whose mark is deleted is joined to the one after it (which keeps its
+    own formatting, as in Word). Formatting changes are left: the current formatting is already the accepted one.
+    Writes `dst` and returns True only when there was something to accept."""
+    from lxml import etree
+    Wn = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    gone, kept = (Wn + "del", Wn + "moveFrom"), (Wn + "ins", Wn + "moveTo")
+    between = {Wn + t for t in ("bookmarkStart", "bookmarkEnd", "commentRangeStart", "commentRangeEnd", "proofErr",
+                                "permStart", "permEnd", "moveFromRangeStart", "moveFromRangeEnd",
+                                "moveToRangeStart", "moveToRangeEnd")}
+    z = zipfile.ZipFile(src)
+    changed = {}
+    for name in ("word/document.xml", "word/footnotes.xml", "word/endnotes.xml"):
+        if name not in z.namelist():
+            continue
+        root = etree.fromstring(z.read(name))
+        if next(root.iter(*gone, *kept), None) is None:
+            continue
+        marked = []                                   # paragraphs whose mark is deleted, in document order
+        for par in root.iter(Wn + "p"):
+            rpr = par.find(f"{Wn}pPr/{Wn}rPr")
+            if rpr is not None and any(c.tag in gone for c in rpr):
+                marked.append(par)
+        for row in list(root.iter(Wn + "tr")):
+            if row.find(f"{Wn}trPr/{Wn}del") is not None:
+                row.getparent().remove(row)
+        for el in list(root.iter(*gone)):
+            el.getparent().remove(el)
+        for el in list(root.iter(*kept)):
+            parent = el.getparent()
+            at = parent.index(el)
+            parent[at:at + 1] = list(el)              # a property marker has no children: simply dropped
+        for par in marked:                            # in order, so a chain of deleted marks collects forwards
+            if par.getparent() is None:
+                continue
+            nxt = par.getnext()
+            while nxt is not None and nxt.tag in between:
+                nxt = nxt.getnext()
+            text = [c for c in par if c.tag != Wn + "pPr"]
+            if nxt is not None and nxt.tag == Wn + "p":
+                at = 1 if nxt.find(Wn + "pPr") is not None else 0
+                nxt[at:at] = text
+                par.getparent().remove(par)
+            elif all(c.tag in between for c in text) and (
+                    par.getparent().tag == Wn + "body" or len(par.getparent().findall(Wn + "p")) > 1):
+                par.getparent().remove(par)           # nothing left of it (a cell or note keeps one paragraph)
+        changed[name] = etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
+    if not changed:
+        return False
+    with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as out:
+        for n in z.namelist():
+            out.writestr(n, changed.get(n, z.read(n)))
+    return True
+
+
+def working_copy_signs(docx):
+    """Why this file is an export_work.py working copy: [] when it is not. The `dc:subject` marker is lost when the
+    document properties are cleared (an author's copy, C69), so the file's own SROM styles and tokens count too."""
+    from lxml import etree
+    Wn = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    with zipfile.ZipFile(docx) as z:
+        names = z.namelist()
+        if "docProps/core.xml" in names and "SROM-robocza" in z.read("docProps/core.xml").decode("utf-8", "replace"):
+            return ["marker"]
+        body = etree.fromstring(z.read("word/document.xml"))
+        styles = etree.fromstring(z.read("word/styles.xml")) if "word/styles.xml" in names else None
+    if custom_property(docx, "SROM-robocza"):
+        return ["custom property"]
+    signs = []
+    used = {e.get(Wn + "val") for e in body.iter(Wn + "pStyle")}
+    if styles is not None:
+        for st in styles.iter(Wn + "style"):
+            nm = st.find(Wn + "name")
+            if st.get(Wn + "styleId") in used and nm is not None and nm.get(Wn + "val", "").startswith("SROM "):
+                signs.append("style " + nm.get(Wn + "val"))
+    # a token: @key opening the bracket or after a space (an e-mail address in brackets is not one)
+    if any(re.search(r"\[(?:[^\[\]@]*\s)?-?@\w", "".join(t.text or "" for t in par.iter(Wn + "t")))
+           for par in body.iter(Wn + "p")):
+        signs.append("citation tokens")
+    return signs
+
+
 # ------------------------------------------------------------------ typed notes (E9): --typed-notes
 FN_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes"
 FN_CT = "application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"
@@ -614,8 +699,11 @@ def main():
     comments = z.read("word/comments.xml").decode("utf-8", "replace").count("<w:comment ") if "word/comments.xml" in z.namelist() else 0
     fields = {"Zotero": parts.count("ZOTERO_ITEM"), "Mendeley": parts.count("ADDIN CSL_CITATION"), "EndNote": parts.count("ADDIN EN.CITE")}
     lua = os.path.join(os.path.dirname(os.path.abspath(a.out)) or ".", ".docx_in.lua")
-    core = z.read("docProps/core.xml").decode("utf-8", "replace") if "docProps/core.xml" in z.namelist() else ""
-    if "SROM-robocza" in core:
+    accepted = os.path.join(tempfile.mkdtemp(prefix="docx_in_"), "accepted.docx")
+    if accept_changes(a.docx, accepted):
+        a.docx = accepted                             # z stays the file as received (counts, comments)
+    signs = working_copy_signs(a.docx)
+    if signs:
         md = roundtrip(a.docx, a.out, lua)
         os.remove(lua)
         n_notes = len(re.findall(r"^\[\^[^\]]+\]:", md, re.M))
@@ -630,7 +718,8 @@ def main():
         rep = [f"# DOCX import (working copy) — {orig}", "",
                f"- tracked changes accepted: {ins} insertions, {dele} deletions · Word comments dropped: {comments}",
                f"- footnotes: {n_notes} · citation tokens: {n_tok} · open markers: {n_open}",
-               ] + ([conv_note] if conv_note else []) + [
+               ] + ([conv_note] if conv_note else []) + (
+               [] if signs == ["marker"] else [f"- working-copy marker missing (document properties cleared?): recognised by {', '.join(signs)}"]) + [
                "", "## Word comments still in the file (not imported, for your attention)"] + \
               ([f"- {c}" for c in ctexts] or ["- none"]) + \
               ["", "Next: check.py (integrity; --pair against the source for a translation), then build.py"]
