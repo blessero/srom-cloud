@@ -1333,3 +1333,6 @@ When MB asks for the korekta / proofreader copy: srom-produkcja SKILL.md "Korekt
 
 ## K88 — [general] korekta copies carry author, title and any abstract (30.11.2026 14:39)
 `build.py --proof` takes `--front <id>_front_pl.md` (only `# Tytuł` required; abstract and keywords printed when present) and `--author "…"`; they go above the text of the proofreader copy only (refused without `--proof`), and a korekta built without them is warned in the report. For a Polish original, write the front file in `work/<id>/` (SKILL.md "Korekta"). The three existing copies have the block.
+
+## Status of C69 [general] (30.11.2026 15:09)
+- C69 done: committed `8396a48`; suite SUITE ALL PASS 31/31. (1) A working copy with cleared properties is recognised by its SROM styles, citation tokens or a new custom property `SROM-robocza` (written by `export_work.py` from now on); the report says which. (2) `docx_in.py` accepts tracked changes in the XML before pandoc; test with deleted paragraph marks beside footnote references. Checked on Paszko’s returned file (scratch copy): body 2117/2117 and notes 132/132 words, same order as the accepted XML, no escaped tokens, no body text in notes. Workspace not touched; neither workaround is needed now.
