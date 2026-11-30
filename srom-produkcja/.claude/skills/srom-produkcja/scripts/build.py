@@ -837,6 +837,59 @@ def write_doi_jsx(links, total, cfg, outdir, stem):
     return True
 
 
+# ------------------------------------------------------------------ korekta title block
+FRONT_PARTS = ("Abstrakt", "Słowa kluczowe", "Keywords")
+
+
+def read_front(path):
+    """<id>_front_pl.md (headings '# Tytuł', '# Podtytuł', '# Abstrakt' …; only Tytuł is required) -> {heading: text}."""
+    out, cur = {}, None
+    for line in re.sub(r"<!--.*?-->", "", open(path, encoding="utf-8").read(), flags=re.S).splitlines():
+        m = re.match(r"^# (.+?)\s*$", line)
+        if m:
+            cur = m.group(1)
+            out[cur] = []
+        elif cur is not None:
+            out[cur].append(line)
+    parts = {k: "\n".join(v).strip() for k, v in out.items()}
+    return {k: v for k, v in parts.items() if v and v not in ("—", "jak w oryginale")}
+
+
+def add_front(docx_path, cfg, front, author):
+    """Proofreader copy only: author, title and any abstract and keywords above the text, so they are read too.
+    The InDesign DOCX never gets them (they are set from the master CSV)."""
+    import docx
+    from docx.enum.style import WD_STYLE_TYPE
+    d = docx.Document(docx_path)
+    names = {s.name for s in d.styles}
+
+    def style(name, size=None, bold=None):
+        if name not in names:
+            st = d.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+            st.base_style = d.styles["Normal"]
+            if size:
+                st.font.size = docx.shared.Pt(size)
+            st.font.bold = bold
+            names.add(name)
+        return name
+
+    rows = [(style("Autor", 13, True), author)] if author else []
+    rows += [(style("Tytuł", 16, True), front[k]) for k in ("Tytuł", "Podtytuł") if k in front]
+    for k in FRONT_PARTS:
+        if k in front:
+            rows.append((cfg["paragraph"]["h2"], k))
+            rows += [(cfg["paragraph"]["body_first"], x.replace("\n", " ")) for x in re.split(r"\n\s*\n", front[k])]
+    rows.append((cfg["paragraph"]["body_first"], ""))              # a blank line before the text
+    body = d.element.body
+    for i, (st, text) in enumerate(rows):
+        p = d.add_paragraph(style=st)
+        for j, piece in enumerate(re.split(r"(?<!\\)\*", text)):     # *…* = italics
+            if piece:
+                p.add_run(piece.replace("\\*", "*"), style=cfg["character"]["italic"] if j % 2 else None)
+        body.insert(i, p._p)
+    d.save(docx_path)
+
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser()
@@ -857,9 +910,17 @@ def main():
                          "to the source — counted in the report, not errors; every other check stays an error")
     ap.add_argument("--queries", action="append", default=[],
                     help="extra query rows (CSV adresat;rodzaj;przypis;dzieło;szczegóły, e.g. from srom-tlumacz) merged into _pytania")
+    ap.add_argument("--front", help="with --proof: <id>_front_pl.md — title, subtitle, abstract, keywords go above "
+                                    "the text of the proofreader copy")
+    ap.add_argument("--author", help="with --proof: the author line above the title")
     a = ap.parse_args()
     if a.source:
         a.proof = True
+    if (a.front or a.author) and not a.proof:
+        ap.error("--front and --author are for the proofreader copy (--proof) only")
+    front = read_front(a.front) if a.front else {}
+    if a.front and "Tytuł" not in front:
+        ap.error(f"{a.front}: no '# Tytuł' section")
 
     os.makedirs(a.out, exist_ok=True)
     stem = os.path.splitext(os.path.basename(a.md))[0]
@@ -1074,6 +1135,12 @@ def main():
                     report.setdefault("source_typo", []).append(f"{n_}: {d_}")
                 elif not ok_:
                     report["errors"].append(f"DOCX verification failed — {n_}: {d_}")
+            if a.proof and (front or a.author):
+                add_front(docx_path, cfg, front, a.author)
+            if a.proof and not a.source and not (front and a.author):
+                report["warnings"].append("korekta: no " + " and no ".join(
+                    x for x, ok_ in (("title (--front)", front), ("author (--author)", a.author)) if not ok_)
+                    + " — the proofreader will not see them")
 
     # 5. InDesign scripts + author query sheet
     if not a.proof:

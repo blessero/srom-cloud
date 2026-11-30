@@ -52,11 +52,14 @@ at any time; `build.py` runs it itself.
 **Korekta** (proofreader copy: real Word footnotes, full apparatus and bibliography, no comments). Always from what
 the Word master holds now, never from an older md: Polish original, `docx_in.py <id>_robocza.docx -o <id>.md`;
 translation, from the md of the current take-back (`build/<id>_pl.md`, both `--refs`; new edits in the master are taken
-back first). Then 2 → `build.py <id>.md --refs refs.json --out build_korekta --proof`. `--proof` writes the file even
+back first). Then 2 → `build.py <id>.md --refs refs.json --out build_korekta --proof --front <id>_front_pl.md
+--author "Imię Nazwisko"`. The front file gives the title block above the text: a translation's is srom-tlumacz's (from
+the current take-back); for a Polish original write it in `work/<id>/` with the same headings (`# Tytuł`, and `# Podtytuł`,
+`# Abstrakt`, `# Słowa kluczowe`, `# Keywords` where the text has them; `*…*` = italics), taking the title as approved
+and the rest from the author's file, never made up. `--proof` writes the file even
 with errors, so read the report: `Errors` must be none. Copy `build_korekta/<id>_korekta.docx` to
 `work/<id>/<id>_korekta.docx` (translations: in `srom-tlumacz/work/<id>/`, if that is where the master is); the
-`pl.srom.output-sync` job then puts its alias in `2. Output/Word/korekta/`. The title, author and abstract are front
-matter and are not in the file. The proofreader's corrections go into the Word master, not into the copy.
+`pl.srom.output-sync` job then puts its alias in `2. Output/Word/korekta/`. The proofreader's corrections go into the Word master, not into the copy.
 
 ## Scenarios
 

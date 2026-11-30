@@ -312,6 +312,22 @@ check("transcript: speaker line + affiliation line, speech starts unindented", n
 # ---- proof of an English source (before translation): always a reading copy, never a PASS/FAIL gate
 code, out, stem, rep = build(md_text="The first records date from the “fifteenth century”.[^1]\n\n[^1]: [@ficowski1985, s. 15].\n", extra=("--proof",))
 check("--proof: English source gives _korekta.docx with the Polish apparatus, exit 0", code == 0 and os.path.exists(os.path.join(out, stem + "_korekta.docx")) and "PROOF" in rep and not os.path.exists(os.path.join(out, stem + "_ibidem.jsx")), rep[:600])
+# ---- proofreader copy: title block above the text, real footnotes kept; refused outside --proof
+fr = os.path.join(tempfile.mkdtemp(), "x_front_pl.md")
+open(fr, "w", encoding="utf-8").write("# Tytuł\nRecenzja *Płci po romsku*\n\n# Podtytuł\n—\n\n# Abstrakt\nPierwszy akapit.\n\n# Keywords\njak w oryginale\n<!-- x -->\n")
+kmd = "Tekst[^1].\n\n[^1]: [@ficowski1985, s. 5].\n"
+code, out, stem, rep = build(md_text=kmd, extra=("--proof", "--front", fr, "--author", "Anna Testowa"))
+import docx as _docx
+kd = os.path.join(out, stem + "_korekta.docx")
+ps = [(p.style.name, p.text) for p in _docx.Document(kd).paragraphs][:6]
+fx = zipfile.ZipFile(kd).read("word/footnotes.xml").decode()
+check("korekta: author, title, abstract above the text; '—', 'jak w oryginale' and comments left out; footnote kept",
+      code == 0 and ps[:4] == [("Autor", "Anna Testowa"), ("Tytuł", "Recenzja Płci po romsku"), ("Śródtytuł MAŁE", "Abstrakt"), ("Tekst BEZ WCIĘCIA", "Pierwszy akapit.")]
+      and ps[4][1] == "" and ps[5][1].startswith("Tekst") and "Ficowski" in fx and "will not see" not in rep, (ps, rep[:600]))
+code, out, stem, rep = build(md_text=kmd, extra=("--proof",))
+check("korekta without a title or author: warned in the report", "the proofreader will not see them" in rep, rep[:900])
+code, out, stem, rep = build(md_text=kmd, extra=("--front", fr))
+check("--front without --proof: refused, no InDesign DOCX", code != 0 and not os.path.exists(os.path.join(out, stem + ".docx")), rep[:300])
 # ---- translator's query rows merged into the one sheet per article
 qcsv = os.path.join(tempfile.mkdtemp(), "q.csv")
 open(qcsv, "w", encoding="utf-8-sig").write("adresat;rodzaj;przypis;dzieło;szczegóły\nautor;TERM-OPEN;3;;termin 'absence-ing'\n")

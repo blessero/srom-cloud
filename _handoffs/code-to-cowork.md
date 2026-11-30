@@ -1330,3 +1330,6 @@ Commit `f78f7fb`, pushed; suite SUITE ALL PASS 31/31. The old script, on "yes, a
 
 ## K87 — [general] "korekta" (proofreader copy) is now a written procedure; aliases in `2. Output/Word/korekta/` (30.11.2026 14:26)
 When MB asks for the korekta / proofreader copy: srom-produkcja SKILL.md "Korekta" (from what the Word master holds now; `build.py --proof` into `build_korekta/`, report Errors none, copy to `work/<id>/<id>_korekta.docx`). `output_sync.py` aliases those copies into `2. Output/Word/korekta/` (not for dropped texts; nothing to add by hand). The word "korekta" is now in the skill's description.
+
+## K88 — [general] korekta copies carry author, title and any abstract (30.11.2026 14:39)
+`build.py --proof` takes `--front <id>_front_pl.md` (only `# Tytuł` required; abstract and keywords printed when present) and `--author "…"`; they go above the text of the proofreader copy only (refused without `--proof`), and a korekta built without them is warned in the report. For a Polish original, write the front file in `work/<id>/` (SKILL.md "Korekta"). The three existing copies have the block.
