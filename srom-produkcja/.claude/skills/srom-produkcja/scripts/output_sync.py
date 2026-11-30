@@ -8,6 +8,7 @@
 Layout (Finder aliases, so Word always opens and saves the real file in `workspace/`; nothing is moved):
   Word/            one file per live text: the one MB opens next. `<id>_robocza.docx` (the master), or
                    `<id>_robocza_v2.docx` while a v2 (tracked corrections for MB) is newer than the master.
+  Word/korekta/    the proofreader copies of the live texts: `work/<id>/<id>_korekta.docx` (not those in `build*/`).
   Word/_src/       `<id>_src_robocza.docx` of the live texts (the frozen source, for reading).
   Word/_old/       everything else of the `_robocza` family, named `<id> · <date time> · <what>.docx`:
                    `_archive/` copies, `_oldN`/`_tracked` variants, `pl/` sealed deliveries, dropped texts.
@@ -68,6 +69,9 @@ def plan_word(W, dropped):
         for d in sorted(x for x in base.iterdir() if x.is_dir()):
             tid = d.name
             gone = tid in dropped
+            proof = d / f"{tid}_korekta.docx"                   # the proofreader copy (SKILL.md "Korekta")
+            if proof.exists() and not gone:
+                plan.setdefault(f"Word/korekta/{proof.name}", proof)
             for p in sorted(d.glob("*_robocza*.docx")) + sorted(d.glob("pl/*_robocza*.docx")):
                 if p.name.startswith("~$"):
                     continue                                    # Word's lock file
@@ -164,7 +168,8 @@ def sync(R, dry=False):
             skipped.append(rel)                                 # a file MB or someone else put there: never overwritten
             continue
         make.append((rel, tgt))
-    counts = {k: sum(1 for r in plan if r.startswith(k)) for k in ("Word/_src/", "Word/_old/", "Social/", "Letters/")}
+    counts = {k: sum(1 for r in plan if r.startswith(k))
+              for k in ("Word/korekta/", "Word/_src/", "Word/_old/", "Social/", "Letters/")}
     counts["Word/"] = sum(1 for r in plan if r.startswith("Word/") and r.count("/") == 1)
     if dry:
         for rel, tgt in sorted(plan.items()):
@@ -190,7 +195,7 @@ def sync(R, dry=False):
         out.mkdir(exist_ok=True)
         man_path.write_text(json.dumps({rel: sig(t) for rel, t in plan.items() if rel not in skipped},
                                        ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-    print(f"OUTPUT SYNC OK word={counts['Word/']} src={counts['Word/_src/']} old={counts['Word/_old/']} "
+    print(f"OUTPUT SYNC OK word={counts['Word/']} korekta={counts['Word/korekta/']} src={counts['Word/_src/']} old={counts['Word/_old/']} "
           f"social={counts['Social/']} letters={counts['Letters/']} made={len(make)} removed={len(removed)}"
           + (f" not-ours={len(skipped)}: " + "; ".join(skipped) if skipped else "") + (" (dry run)" if dry else ""))
     return 0

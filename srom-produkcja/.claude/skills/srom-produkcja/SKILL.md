@@ -1,6 +1,6 @@
 ---
 name: srom-produkcja
-description: Tested toolchain for Studia Romologica (SROM) production, stages RIP and INJECT: turns an article — a Polish Word file with footnotes, an author-date/Harvard manuscript, or a foreign-language PDF/DOCX — into a kanon-compliant Polish DOCX that imports into the SROM InDesign template with named paragraph/character styles and real footnotes (first citation / short form / Ibidem generated from CSL-JSON), plus the InDesign scripts. Owns the stage-gate spec of the whole pipeline (references/stages.md). Use whenever an SROM article is imported from DOCX/PDF, converted from author-date to footnotes, keyed into refs.json, exported as a Word working copy or proof, checked for note/marker integrity, taken back from translation, built, or prepared for InDesign; also for "SROM-MD", "refs.json", "build.py", "Ibidem check", "import do InDesign", "skład SROM". Not for translating (srom-tlumacz), the house rules themselves (srom-kanon) or metadata, DOI and website work (srom-quant).
+description: Tested toolchain for Studia Romologica (SROM) production, stages RIP and INJECT: turns an article — a Polish Word file with footnotes, an author-date/Harvard manuscript, or a foreign-language PDF/DOCX — into a kanon-compliant Polish DOCX that imports into the SROM InDesign template with named paragraph/character styles and real footnotes (first citation / short form / Ibidem generated from CSL-JSON), plus the InDesign scripts. Owns the stage-gate spec of the whole pipeline (references/stages.md). Use whenever an SROM article is imported from DOCX/PDF, converted from author-date to footnotes, keyed into refs.json, exported as a Word working copy or proof, checked for note/marker integrity, taken back from translation, built, or prepared for InDesign; also for "SROM-MD", "refs.json", "build.py", "Ibidem check", "import do InDesign", "skład SROM", "korekta" (proofreader copy). Not for translating (srom-tlumacz), the house rules themselves (srom-kanon) or metadata, DOI and website work (srom-quant).
 ---
 
 # srom-produkcja — from manuscript to InDesign
@@ -40,6 +40,7 @@ the DOCX reader; the tests are what proves the toolchain still does what this fi
 | 4a author-date | `python3 $S/cite_map.py scan art.md --refs refs.json --apply art_fn.md` | `CITEMAP OK/FAIL` | INFLECTED, TRIMMED, YEAR-ONLY, YEAR-UNIQUE, IN-NOTE, NOT-CITED?, YEAR-ONLY?, PAGE-ONLY rows; a citation of a work missing from the author's list: `lookup.py missing "Names" year --csv art_q.csv` (query to the author, never into refs.json until confirmed); `art_q.csv` goes to `build.py --queries` |
 | 4b footnoted | Claude keys literal notes → `[@key, s. N]` (archival, fieldwork, laws stay literal) | `check.py --keyed art.md art_keyed.md --refs refs.json` → `CHECK OK`, then `mutate_keyed.py art.md art_keyed.md --refs refs.json` → `MUTATIONS CAUGHT n/n` | a MISSED mutant is a hole in the check for this text's citation style: fix `check.py` (with a test) before handing over, or name the undecidable case in the queries |
 | 5 Word | `python3 $S/export_work.py art.md -o art_robocza.docx` → you edit in Word → `docx_in.py art_robocza.docx -o art.md` (lossless) | `IMPORT OK` | the Word file is the master once exported; proof: `build.py --proof` |
+| 5a Korekta (MB asks for the "korekta" / proofreader copy) | see **Korekta** below → `work/<id>/<id>_korekta.docx` | report: `Errors` none | – |
 | 6 build | `python3 $S/build.py art.md --refs refs.json --out build/` | `PASS` / `FAIL` + `_report.md` | warnings; **`_pytania.md/.csv`** = the query sheet for author and editor; final build: copy `build/<stem>_citations.json` (the printed bibliography) to `volumes/<vol>/citations/<article_id>.json` for the Crossref deposit (srom-quant) |
 | 7 InDesign | start from `SROM_szablon_v3.idml`; place DOCX with preset "SROM – pandoc", run `_postimport.jsx`, after layout `_ibidem.jsx` (and `_gwiazdki.jsx` if written), then `srom_final_pass.jsx`; right before the PDF export `srom_zakladki.jsx` and `_doi.jsx` (if written: invisible DOI links, export with Hyperlinks ticked) | `RESULT: OK` | per `references/indesign.md` |
 | 8 volume lists | `python3 $S/volume_lists.py noty volumes/<vol>/srom_master_v3.csv --authors volumes/autorzy.tsv -o noty.docx` ("Noty o autorach"; placed like an article) | `NOTY OK/CHECK n` + report |
@@ -47,6 +48,15 @@ the DOCX reader; the tests are what proves the toolchain still does what this fi
 Before steps 1b, 3 and 4b read `references/rip-pitfalls.md` (traps that cost earlier rips time).
 Re-run step 2 after 4a/5 (normalize is idempotent). `check.py art.md --refs refs.json` can be run
 at any time; `build.py` runs it itself.
+
+**Korekta** (proofreader copy: real Word footnotes, full apparatus and bibliography, no comments). Always from what
+the Word master holds now, never from an older md: Polish original, `docx_in.py <id>_robocza.docx -o <id>.md`;
+translation, from the md of the current take-back (`build/<id>_pl.md`, both `--refs`; new edits in the master are taken
+back first). Then 2 → `build.py <id>.md --refs refs.json --out build_korekta --proof`. `--proof` writes the file even
+with errors, so read the report: `Errors` must be none. Copy `build_korekta/<id>_korekta.docx` to
+`work/<id>/<id>_korekta.docx` (translations: in `srom-tlumacz/work/<id>/`, if that is where the master is); the
+`pl.srom.output-sync` job then puts its alias in `2. Output/Word/korekta/`. The title, author and abstract are front
+matter and are not in the file. The proofreader's corrections go into the Word master, not into the copy.
 
 ## Scenarios
 

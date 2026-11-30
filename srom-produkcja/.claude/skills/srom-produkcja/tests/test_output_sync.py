@@ -23,6 +23,11 @@ mk("srom-tlumacz/work/alpha/alpha_robocza.docx", 100)
 mk("srom-tlumacz/work/alpha/alpha_robocza_v2.docx", 10)
 mk("srom-tlumacz/work/alpha/alpha_robocza_old1.docx", 500)
 mk("srom-tlumacz/work/alpha/~$pha_robocza.docx")
+mk("srom-tlumacz/work/alpha/alpha_korekta.docx")
+mk("srom-produkcja/work/alpha/alpha_korekta.docx")                  # second one: tlumacz's wins
+mk("srom-produkcja/work/gamma/build_korekta/gamma_korekta.docx")    # build output: not listed
+mk("srom-produkcja/work/gamma/build/gamma_src_korekta.docx")
+mk("srom-tlumacz/work/betatwo/betatwo_korekta.docx")                # dropped text
 mk("srom-produkcja/work/alpha/alpha_src_robocza.docx", 900)
 mk("srom-produkcja/work/alpha/pl/alpha_robocza.docx", 800)
 mk("srom-tlumacz/work/betatwo/betatwo_robocza.docx", 50)
@@ -47,6 +52,9 @@ t("Word/_old: master behind a v2, older v2, _oldN, pl delivery, dropped text, bo
 t("Word/_src: the frozen source; Word's ~$ lock file nowhere",
   [k for k in plan if k.startswith("Word/_src/")] == ["Word/_src/alpha_src_robocza.docx"]
   and not any("~$" in k for k in plan))
+kor = {k: v for k, v in plan.items() if k.startswith("Word/korekta/")}
+t("Word/korekta: one proof copy per live text, from the text folder only; none from build folders or a dropped text",
+  kor == {"Word/korekta/alpha_korekta.docx": W / "srom-tlumacz/work/alpha/alpha_korekta.docx"}, kor)
 t("Social: this month on in the root, earlier in _old, the bank not at all",
   "Social/2026-11.md" in plan and "Social/_old/2026-10.md" in plan and not any("bank" in k for k in plan))
 let = sorted(k for k in plan if k.startswith("Letters/"))
