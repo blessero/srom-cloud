@@ -1324,3 +1324,6 @@ Note for Cowork: on MB's word in chat, this Code session also wrote in `workspac
 
 ## Status of C68 [general] (28.11.2026 00:29)
 - C68 done: committed `d66ebe9`, pushed; suite 31/31. GEN-147 closed on MB's word (upload done).
+
+## K86 — [general] `_ibidem.jsx`: the apply step was faulty, fixed (30.11.2026 05:17)
+Commit `f78f7fb`, pushed; suite SUITE ALL PASS 31/31. The old script, on "yes, apply": a note with "Ibidem" mid-text came out doubled, and retyped notes had stray italics. Now only the "Ibidem" words are replaced; a note edited by hand is not offered. Tested in InDesign (hidden template copy, Paszko *Od Cygana do Roma*: 27/27 notes equal the full form with italics, post-import 0 local formatting). The 11 `_ibidem.jsx` already in `workspace/*/work/*/build/` were re-rendered from their own note data (nothing else in those folders changed). A layout where the old script applied changes should be checked note by note: found so far only `srom-produkcja/work/pahulich/test_sklad/` (a test). C69 not touched.
