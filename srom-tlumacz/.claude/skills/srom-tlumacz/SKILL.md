@@ -62,7 +62,9 @@ later": then collect his decisions, never wait for them, and say which choice th
   racialisation or "Gypsy" categories, read `references/tlumacz-rasa.md` (three voices, clusters, Polish editions).
 - **Quotations:** classify every one (`<id>_quotes.tsv`, § 12.2.4 a–e). Polish editions: the BN catalogue
   (data.bn.org.pl) plus a second source; originals of third-language quotations only where § 12.2.4 c allows. MB looks
-  up pages and wordings in his own books: each becomes an S-item.
+  up pages and wordings in his own books: each becomes an S-item. **Titles too:** the title of a Polish edition goes in
+  only after the BN record (and a second source) confirms it; until then an S-item, never set as if confirmed (Ndiaye
+  30.11.2026: *La gitanilla* drafted as „Cyganiątko” in 5 places; BN and the 1976 edition have „Cyganeczka”).
 - **Names:** group names from the kartoteka (a missing form → a proposed row in the notes sheet and a question in
   `MB-decisions.md`; the kartoteka belongs to srom-kanon and changes only with MB's approval); place
   names from candidates in `sources/prng/`, chosen per passage by chronology, geography and politics, never by a fixed
@@ -101,7 +103,10 @@ form; declined names in the right gender; titles of works translated at first me
 terms applied (count them, and their `avoid` forms); every term chosen by the author kept apart (Gypsy ≠ Roma, § 12.2.6).
 Also: **false friends** — a Polish cognate that shifts the sense (*dane* for givens/*Gegebenheiten*; *moralizować*
 for to moralise = *umoralniać*; *oryginalny* for original = own; *wiarygodny* for plausible; *przesłuchanie* for an
-interview/*Befragung*; *rozporządzenie* for an Act of Parliament = *ustawa*) or carries a slur (*cygaństwo* ← *cyganić*);
+interview/*Befragung*; *rozporządzenie* for an Act of Parliament = *ustawa*; *jakubowy* (unattested) / *karoliński* (= Carolingian)
+for Jacobean / Caroline = „za Jakuba I / Karola I”; *widowiskowy* (= showy) for performance culture = „kultura widowisk”;
+*skrypt* for script = „scenariusz”; *zaangażowanie w* (= involvement) for to engage with = „dialog z”, „mierzenie się z”;
+period senses in old quotations: 1617 *abuse* = deceive, *frame* = devise; Ndiaye, MB 28–30.11.2026) or carries a slur (*cygaństwo* ← *cyganić*);
 **reported theses** — a third party's claim in reported speech (German Konjunktiv) keeps a Polish marker (*miał*,
 *podobno*, *jakoby*), so it never reads as the author's; **who renders what** — a sentence saying how someone rendered
 a word credits that person with their word, not with ours.
@@ -120,8 +125,9 @@ what srom-produkcja's side must change (a refs.json slip, a group name, a Kanon 
 **6. Back** — after each editing round: rename the master, import it, check, log the delivery with sha256 in
 `STATUS.md` (`references/outputs.md` § Back). The md is never edited by hand after the first import.
 Before that, proofread
-only the sentences MB changed (diff of the import) and return the slips as one list or as tracked changes in a
-`_v2` copy (`references/polonizacja.md` rule 7); the stretches he edited are recorded in the text's STATUS section.
+only the sentences MB changed (diff of the import), for slips and against the English for sense, and return them as
+tracked changes in a `_v<n+1>` copy with a reply to each of his comments (`references/polonizacja.md` rule 7;
+`references/outputs.md` § Back, steps 5–6); the stretches he edited are recorded in the text's STATUS section.
 
 **7. Termbase** — terms the draft fixed go in as PROVISIONAL rows; MB's sign-off makes them HOUSE, logged in
 `references/tlumacz-decisions.md`; then the preflight checks.
@@ -179,6 +185,8 @@ only the sentences MB changed (diff of the import) and return the slips as one l
 - `scripts/tlumacz-draft_check.py` — draft checks (`<id>`, `--all`, `--selftest`)
 - `scripts/tlumacz-polish_check.py` — checks of one part of the second pass (change log, stance markers, quotations, HOUSE order, glosses, protected stretches; `--selftest`)
 - `scripts/tlumacz-track.py` — tracked-change replacements in a Word copy (`_v2`, author „Claude”; `--selftest`)
+- `scripts/tlumacz-word.py` — threaded replies to MB's Word comments; accepting one author's tracked changes (outputs.md § Back, step 6)
+- `references/trans-pitfalls.md` — traps that cost a session time (one line each; read before a Word round)
 - `scripts/tlumacz-front_check.py` — `<id>_front_pl.md` checker; its docstring is the format
 - `scripts/tlumacz-test_handoff.py` — contract test of the srom-produkcja behaviour used here
 - `scripts/tlumacz_paths.py` — finds this skill's references, the module folder and the other SROM skills

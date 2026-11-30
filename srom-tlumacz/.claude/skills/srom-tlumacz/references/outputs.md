@@ -82,6 +82,14 @@ become HOUSE on MB's sign-off (`references/tlumacz-tb-schema.md`, `references/tl
 5. Corrections to MB's master (his slips, the second pass after his edit) go back as tracked changes, never into the
    master: `tlumacz-track.py <id>_robocza.docx edits.json -o <id>_robocza_v2.docx` (edits `[part, anchor, old, new]`,
    `{FN:…}` for a new footnote; the script's docstring is the format), then the docx skill's validator and a re-import.
+6. **MB's Word comments** (MB, 28–30.11.2026): each gets a threaded reply (`tlumacz-word.py replies`, `{comment id: text}`):
+   what was done, or why not, in one or two lines; the change itself as a tracked change. A suggestion of his that is
+   right is applied as he wrote it (adjusted only to the source, and the reply says how); one that would shift the sense
+   is kept out with the reason. An answer that settles a whole-text choice (a title, a name form, a recurring word) is
+   applied in every place and the reply says how many. Only a choice that binds other texts, race vocabulary or the
+   author's stance goes to the ledger (one ID each, with a recommendation); everything else is decided in the reply.
+   Never a question for a comma or a typo. When MB approves the tracked changes, `tlumacz-word.py accept --author Claude`
+   accepts them into the next copy; his own and older rounds' changes stay as they are.
 
 ## Skeleton: `<id>_intake.md` (English; the plan)
 

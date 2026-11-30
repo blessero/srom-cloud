@@ -62,9 +62,15 @@ The rules below exist to stop both.
    English; revert every change that fails rule 2 or rule 4. Report the number of reverts in the log line.
 6. **HOUSE terms keep the termbase's word order** („rasizm antyromski”); collocations that are not terms may move an
    adjective, e.g. to keep a relative pronoun next to its noun („pod rasową logikę, którą…”).
-7. **After every MB round:** proofread only the sentences MB changed (diff of the import against the previous md)
-   for slips (agreement, typos, a dropped „że”, a „zaś” opening a clause, commas), and return them as one list or as
-   tracked changes in a `_v2` copy, before any further pass.
+7. **After every MB round:** proofread only the sentences MB changed (diff of the import against the previous md:
+   MB often edits untracked, so the diff is the only record of what he touched) for slips (agreement, typos, a dropped
+   „że”, a „zaś” opening a clause, commas, „z racji na”), and return them as one list or as tracked changes in a new
+   `_v<n+1>` copy, before any further pass. **Also read each changed sentence against the English for sense**, the
+   errors a restructuring brings in: a negation lost („nie były rzadkością” → „należały do rzadkości”), a number or
+   decade changed (mid-1610s → „pierwszej dekady”), a relative pronoun re-attached to another noun („która” →
+   the crew, not the girl), a qualifier dropped („w Anglii”), a verb or the main clause gone after a clause was
+   rebuilt (Ndiaye ¶ 24–49, 30.11.2026: six such in one round). Fix them as tracked changes too, and list them first in
+   the reply, apart from the slips: MB has to see them.
 
 ## Stance markers (list read by `scripts/tlumacz-polish_check.py`)
 English: Notably, Importantly, Therefore, Ultimately, In particular, Thus, Hence. A source paragraph with one must keep

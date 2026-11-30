@@ -1,0 +1,4 @@
+# TRANS pitfalls (one line per trap; workspace CLAUDE.md § Close of every session, Lessons)
+- tlumacz-track.py: an `old` that runs past the end of a commented word fails "spans a non-text run" (the comment's reference run sits there); split the edit at the end of the commented word. It stops at the first failure with the unpacked folder half-edited: rerun from a fresh copy. (Ndiaye 30.11.2026)
+- tlumacz-track.py: a replacement that starts in an italic run gives the whole insertion that run's italics (e.g. „*Blackamoors*)” with the bracket italic): start `old` in the plain run next to it (" )" → ")"). (Ndiaye 30.11.2026)
+- The draft translated French/Latin quotations from the originals (§ 12.2.4 c exception, said only in the title note), so where her English diverges MB read it as an invented rendering: flag such places with a Word comment at draft time. (Ndiaye 28.11.2026)
