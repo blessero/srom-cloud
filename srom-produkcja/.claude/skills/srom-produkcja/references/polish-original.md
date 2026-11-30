@@ -5,6 +5,7 @@ Part III. A translated article gets its quotations, names, transcription and fac
 a Polish original goes 1 → 3 → 4 (`stages.md`) and skips TRANS, so those checks are done here, in RIP, and the text
 reaches MB as checked as a translation does. The editorial assessment (is it good enough, what must the author change)
 comes before this, from srom-zizek: `deep` for an article, `review` for a book review (`../../srom-zizek/references/`).
+A weak article may first go through rounds with its author (srom-ghostwriting); RIP starts from the revision that comes back.
 Written 15.11.2026 (MB: "the ripping procedure … skipping all parts that are only necessary for translations").
 
 ## In

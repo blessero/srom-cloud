@@ -22,6 +22,8 @@ live in the volume files (`concept.md` § Open questions, `block.md` § 6 with M
 
 **Submitted Polish texts** (no selection): an article gets `deep` (Pass 5 *Do autora* and verdict), a book review
 gets `review` (`references/review.md`); no card. RIP then follows srom-produkcja `references/polish-original.md`.
+A weak article worth keeping (*poprawki zasadnicze*) can first go through srom-ghostwriting: our edit and comments for
+the author, in rounds.
 
 ## Files
 

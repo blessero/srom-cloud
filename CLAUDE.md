@@ -6,8 +6,9 @@ modules work together; everything else is in each module's own files.
 ## Names and stages (MB, 30.09.2026)
 - **srom-produkcja** (`srom-produkcja/`, formerly srom-typeset): production, the managing module — RIP, INJECT,
   InDesign, the tools for the volume data (the data itself is Cowork's: § The one folder). Its folder also holds the
-  skills **srom-kanon** (house style), **srom-quant** (formerly srom-scholarly-curator: metadata, DOI/Crossref, website)
-  and **srom-zizek** (selection, before RIP). srom-quant has no session; srom-produkcja uses it.
+  skills **srom-kanon** (house style), **srom-quant** (formerly srom-scholarly-curator: metadata, DOI/Crossref, website),
+  **srom-zizek** (selection, before RIP) and **srom-ghostwriting** (editing a weak draft with its author, in rounds).
+  srom-quant has no session; srom-produkcja uses it.
   `_handoffs/tlumacz-to-quant.md` is read by srom-produkcja.
 - **srom-tlumacz** (`srom-tlumacz/`): EN→PL translation.
 - The three stages of a translated text, as MB names them (capitals where they should stand out):
