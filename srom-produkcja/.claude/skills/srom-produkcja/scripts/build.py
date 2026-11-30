@@ -642,12 +642,32 @@ def write_queries(outdir, stem, nopage, notes, refs, cited, printed, cite_count,
         report["warnings"].append(f"query sheet {stem}_pytania.md: " + ", ".join(f"{v}× {k}" for k, v in q.items()))
 
 
+def ibidem_cuts(ibid, full):
+    """Where a note with Ibidem differs from its full form: [[k, text], …] = replace the k-th "ibidem" of the note (any
+    case, counted from 0 in the note as printed) by text (*…* = italic). Both strings are the whole note, so the InDesign
+    script changes only these words. None if the two differ anywhere else (then the note is retyped by hand)."""
+    parts = ibid.split("*Ibidem*")
+    m = re.fullmatch("(.+?)".join(map(re.escape, parts)), full, re.S) if len(parts) > 1 else None
+    if not m:
+        return None
+    cuts, seen = [], 0
+    for before, new in zip(parts, m.groups()):
+        seen += before.lower().count("ibidem")
+        if new != "*Ibidem*":                     # a literal Ibidem is the same in both: left alone
+            if new.count("*") % 2:
+                return None
+            cuts.append([seen, new])
+        seen += 1
+    return cuts or None
+
+
 def write_jsx(rows, total, cfg, outdir, stem, ast_texts=(), title=False):
     """Per-article InDesign scripts (report-only): Ibidem column check + post-import check; with non-author
     notes also the asterisk-series list (ast_texts: the notes in order, each "* …", title note first if title)."""
     def js(x):
         return json.dumps(x, ensure_ascii=True)
-    body = ",\n".join(f"  {i}: {{ibid: {js(x)}, full: {js(y)}}}" for i, x, y in rows)
+    body = ",\n".join(f"  {i}: {{ibid: {js(x)}, full: {js(y)}, n: {x.lower().count('ibidem')}, cuts: {js(ibidem_cuts(x, y))}}}"
+                      for i, x, y in rows)
     tpl = open(JSX_TPL, encoding="utf-8").read()
     open(os.path.join(outdir, stem + "_ibidem.jsx"), "w", encoding="utf-8").write(
         tpl.replace("/*MAP*/", body).replace("/*TOTAL*/", str(total)).replace("/*ITALIC*/", js(cfg["character"]["italic"])))

@@ -29,19 +29,42 @@ function wantApply(n, what) {
   return confirm("SROM: " + what + " (" + n + ")?\rOne undo step: Edit > Undo reverses all of it.");
 }
 
-// replace the note's text from "Ibidem" to its end by FULL; *…* become the italic character style
-function retype(doc, fn, full) {
-  var c = fn.characters, txt = String(fn.texts[0].contents), i0 = txt.search(/[Ii]bidem/), plain = "", spans = [], i, on = -1;
-  if (i0 < 0) { return false; }
-  for (i = 0; i < full.length; i++) {
-    if (full.charAt(i) === "*") { if (on < 0) { on = plain.length; } else { spans.push([on, plain.length]); on = -1; } }
-    else { plain += full.charAt(i); }
-  }
-  c.itemByRange(i0, c.length - 1).contents = plain;
+// where "ibidem" (any case) stands in the note's text
+function occurrences(txt) {
+  var a = [], t = String(txt).toLowerCase(), i = t.indexOf("ibidem");
+  while (i >= 0) { a.push(i); i = t.indexOf("ibidem", i + 6); }
+  return a;
+}
+
+// replace only the "Ibidem" words listed in e.cuts (the rest of the note is not touched); *…* become the italic
+// character style. False, and nothing changed, if the note no longer holds the e.n "ibidem" the build wrote.
+function retype(doc, fn, e) {
+  var at = occurrences(fn.texts[0].contents), k, i, i0, trk, plain, spans, on, s, r;
+  if (!e.cuts || at.length !== e.n) { return false; }
   var none = doc.characterStyles[0], it = doc.characterStyles.itemByName(ITALIC);
-  c = fn.characters;
-  c.itemByRange(i0, c.length - 1).applyCharacterStyle(none);
-  for (i = 0; i < spans.length; i++) { if (spans[i][1] > spans[i][0]) { c.itemByRange(i0 + spans[i][0], i0 + spans[i][1] - 1).applyCharacterStyle(it); } }
+  for (k = e.cuts.length - 1; k >= 0; k--) {          // from the end: earlier positions stay valid
+    i0 = at[e.cuts[k][0]]; s = e.cuts[k][1]; plain = ""; spans = []; on = -1;
+    for (i = 0; i < s.length; i++) {
+      if (s.charAt(i) === "*") { if (on < 0) { on = plain.length; } else { spans.push([on, plain.length]); on = -1; } }
+      else { plain += s.charAt(i); }
+    }
+    r = fn.characters.itemByRange(i0, i0 + 5);
+    trk = fn.characters.item(i0).tracking;          // a range would answer with a list
+    r.contents = plain;                               // the new text takes the italic style of "Ibidem" …
+    r = fn.characters.itemByRange(i0, i0 + plain.length - 1);
+    r.applyCharacterStyle(none);                      // … and [None] alone would keep that look as an override
+    r.clearOverrides(OverrideType.CHARACTER_ONLY);
+    r.tracking = trk;                                 // the final pass's paragraph tracking is an override too
+    for (i = 0; i < spans.length; i++) { if (spans[i][1] > spans[i][0]) { fn.characters.itemByRange(i0 + spans[i][0], i0 + spans[i][1] - 1).applyCharacterStyle(it); } }
+  }
+  return true;
+}
+
+// are all the full forms already in the note, with only the build's untouched "ibidem" left?
+function isRetyped(txt, e) {
+  var i, t = String(txt);
+  if (!e.cuts || occurrences(t).length !== e.n - e.cuts.length) { return false; }
+  for (i = 0; i < e.cuts.length; i++) { if (t.indexOf(e.cuts[i][1].replace(/\*/g, "")) < 0) { return false; } }
   return true;
 }
 
@@ -112,10 +135,8 @@ function main() {
     if (n < 2 || n > fns.length) { out.push(pad(n) + "  !! note not found"); todo.push("note " + n + ": not found"); continue; }
     cur = fns[n - 1]; prv = fns[n - 2];
     txt = cur.texts[0].contents;
-    if (String(txt).search(/[Ii]bidem/) < 0 && String(txt).indexOf(MAP[k].full.replace(/\*/g, "").substr(0, 40)) >= 0) {
-      out.push(pad(n) + "  ok (retyped in full)"); continue;
-    }
-    if (String(txt).search(/[Ii]bidem/) < 0) {
+    if (isRetyped(txt, MAP[k])) { out.push(pad(n) + "  ok (retyped in full)"); continue; }
+    if (occurrences(txt).length === 0) {
       out.push(pad(n) + "  !! expected Ibidem, found: " + String(txt).substr(0, 60)); todo.push("note " + n + ": the build wrote Ibidem here, the document has other text — check the note by eye"); continue;
     }
     a = locate(prv); b = locate(cur); checked++;
@@ -125,7 +146,7 @@ function main() {
       out.push(pad(n) + "  REPLACE: “Ibidem” points to note " + (n - 1) + " on p. " + a.page + (a.col ? " col " + (a.col + 1) : "") + ", but this note is on p. " + b.page + (b.col ? " col " + (b.col + 1) : "") + " (Kanon § 7.3)");
       out.push("       type instead: " + MAP[k].full);
       todo.push("note " + n + " (p. " + b.page + "): replace its text with the one shown at note " + n + " above (*…* = Kursywa)");
-      fix.push([cur, MAP[k].full, n]);
+      if (MAP[k].cuts && occurrences(txt).length === MAP[k].n) { fix.push([cur, MAP[k], n]); }
     } else {
       out.push(pad(n) + "  ok (p." + b.page + " col " + (b.col + 1) + ")");
     }
