@@ -65,9 +65,10 @@ later": then collect his decisions, never wait for them, and say which choice th
   up pages and wordings in his own books: each becomes an S-item. **Titles too:** the title of a Polish edition goes in
   only after the BN record (and a second source) confirms it; until then an S-item, never set as if confirmed (Ndiaye
   30.11.2026: *La gitanilla* drafted as „Cyganiątko” in 5 places; BN and the 1976 edition have „Cyganeczka”).
-- **Period quotations** (written before about 1800, any language, no Polish edition): read
-  `references/dawne-teksty.md` and give each one an intake line: genre, Polish register, the words the author's
-  argument rests on, period senses checked in a dictionary, cruxes as S-items.
+- **Period quotations** (written before about 1800, no Polish edition): the first pass translates them **for sense
+  only**: line for line, in plain Polish, with the period senses checked (step 4). No stylisation (archaisms, metre,
+  rhyme): that is the retro pass, run separately and only on request (§ Retro pass). The quotes sheet marks each one
+  `pre-1800` in its note, so the retro pass can find them.
 - **Names:** group names from the kartoteka (a missing form → a proposed row in the notes sheet and a question in
   `MB-decisions.md`; the kartoteka belongs to srom-kanon and changes only with MB's approval); place
   names from candidates in `sources/prng/`, chosen per passage by chronology, geography and politics, never by a fixed
@@ -112,8 +113,8 @@ for Jacobean / Caroline = „za Jakuba I / Karola I”; *widowiskowy* (= showy) 
 period senses in old quotations: 1617 *abuse* = deceive, *frame* = devise; Ndiaye, MB 28–30.11.2026) or carries a slur (*cygaństwo* ← *cyganić*);
 **reported theses** — a third party's claim in reported speech (German Konjunktiv) keeps a Polish marker (*miał*,
 *podobno*, *jakoby*), so it never reads as the author's; **who renders what** — a sentence saying how someone rendered
-a word credits that person with their word, not with ours. **Period quotations**: the re-read list in
-`references/dawne-teksty.md` § 8.
+a word credits that person with their word, not with ours. **Period quotations**: check the old senses of easy
+words (lists in `references/dawne-teksty.md` § 6). A sense error is fixed in this pass; the style is not.
 
 **4a. Second reader (optional)** — a blind comparison with another translation (e.g. an English reading draft) finds
 real errors, but each point is settled against the source before anything changes: a version from the same pipeline
@@ -155,13 +156,16 @@ tracked changes in a `_v<n+1>` copy with a reply to each of his comments (`refer
 
 ## Retro pass: pre-1800 quotations (on request)
 
-In a first pass, period quotations follow `references/dawne-teksty.md` from intake on (step 1). The retro pass is
-for a text whose first pass is done. It runs **only when MB asks by name**: „retro: Ndiaye”, „retro trans”,
-„retro translation”, „dawne teksty” + the text.
+**Never part of the first pass**, even when the text has old fragments: the first pass translates the whole text for
+sense (step 1, Period quotations), and the archaic bits get their own pass afterwards. It runs **only when MB asks by
+name**: „retro: Ndiaye”, „retro trans”, „retro translation”, „dawne teksty” + the text. It is independent of
+polonizacja (which never touches quotations), before or after it. A retro request for a text whose first pass is not
+done is refused with the state.
 - **A fresh session** reads `references/dawne-teksty.md`, MB's master `<id>_robocza.docx` (imported in a temp dir,
   never the md by hand), `src/<id>_src.md`, the quotes sheet, the notes sheet and the text's STATUS section.
 - **Scope: the quotations written before about 1800 only**, MB-edited stretches included (he asked for this pass).
   For each one: the intake line (dawne-teksty § 8), then the re-read list. Prose around the quotations is left alone.
+  A wording MB has already decided on (STATUS section, notes sheet, his Word replies) is not raised again.
 - **Delivery** as in `references/outputs.md` § Back, step 5: tracked changes (author „Claude”) in the next free
   `<id>_robocza_v<n>.docx`, never over an existing file or the master. The notes sheet gets one line per change with
   its note number and reason (sense, period word, archaism, metre, rhyme). Each crux gets an S-item with both readings,

@@ -1,8 +1,9 @@
 # Dawne teksty — translating pre-1800 quotations into period-coloured Polish
 
 For any quotation written before about 1800, verse or prose, in any source language, that this skill translates
-itself (no Polish edition). Read at intake when a text quotes such sources; apply at draft (step 2) and re-read
-(step 4). Written after Ndiaye "Black Roma" (01.12.2026: 17th-c. English plays, rogue pamphlets, Molière).
+itself (no Polish edition). Used **only in the retro pass**, on request, after the first pass (SKILL.md § Retro pass).
+The first pass uses only § 6, the old senses, to get the sense right. Written after Ndiaye "Black Roma" (01.12.2026:
+17th-c. English plays, rogue pamphlets, Molière).
 The rest of this skill still applies, the Kanon governs.
 
 **Aim: a decent approximation, not a 1:1 match.** Not "1660s English → 1660s Polish": a modern reader must read it
@@ -112,21 +113,22 @@ check the Polish edition's title in BN (*La gitanilla* = „Cyganeczka”, not �
 - **Spanish**: Covarrubias 1611, *Autoridades* 1726–39 (RAE, NTLLE). **Italian**: Crusca 1612.
 - A sense taken from memory is not checked. Write down the dictionary entry (or "not found") in the intake.
 
-## 8. In the procedure
+## 8. The retro pass, per quotation (delivery: SKILL.md § Retro pass)
 
-- **Intake** (step 1), § 2 of the intake, one line per period quotation: date, genre, chosen register (§ 2 above),
-  load-bearing words, period senses found (with the dictionary), cruxes (each an S-item).
-- **Draft** (step 2): translate under § 0–5. A crux goes in a `DO SPRAWDZENIA` comment with both readings.
-- **On its own**: the retro pass on request („retro: <text>”), SKILL.md § Retro pass.
-- **Re-read** (step 4), per quotation: senses from the intake applied; load-bearing words recognisable; line count
+- **First pass** (not retro): sense only, plain Polish, line for line, § 6 senses checked; quotes sheet note
+  `pre-1800`. Nothing from § 2–5.
+- **Intake line** (in the notes sheet): date, genre, chosen register (§ 2 above), load-bearing words, period senses
+  found (with the dictionary), cruxes (each an S-item).
+- **Rework** under § 0–5, as tracked changes against MB's master.
+- **Re-read**, per quotation: senses from the intake applied; load-bearing words recognisable; line count
   equal; rhyme only where the source rhymes; syllables counted for the metre chosen (or free lines on purpose);
   archaisms attested, no stacking, no clashing senses; modern spelling.
 
 ## 9. Calibration: Ndiaye, the draft as of 01.12.2026 (MB's master; observations, not changes)
 
 What this file would have flagged in `ndiaye_pl.md` (for MB to accept or reject):
-- n. 102 *the art to frame / In one space various shapes* → „oprawiania sztukę”: *frame* = form, not *oprawiać*
-  (§ 6; already in SKILL.md step 4 for 1617). E.g. „sztukę tworzenia / W jednym miejscu kształtów mnogich”.
+- n. 102 *the art to frame* → „oprawiania sztukę”: **decided, not to be raised again.** MB rejected „układania” and
+  kept „oprawiania” (STATUS 01.12.2026 06:20). It stays here as the sense question it was: *frame* = form, fashion.
 - n. 102 „w którymż”, „byłci wszak”: particles stacked or out of place (§ 3).
 - n. 107 *Unhappily* → „Niestety”: the modern sense only; „na złe”, „złowieszczo” or „figlarnie” are just as
   possible. Crux, S-item (§ 6).
