@@ -18,14 +18,14 @@
 ## Findings
 | # | finding | evidence | severity | who |
 |---|---|---|---|---|
-| 1 | Pahulich master lacks S1, S8, S10, S11 marks | draft_check pahulich; 24.11 review: 10=10 | will bite (notes lost at INJECT) | Cowork (restore from _v2/notes sheet), MB if dropped on purpose |
+| 1 | Pahulich master has no Word comment for S1, S8, S10, S11 (review comments, not translator's notes; S1/S8/S10 removed as settled 30.11, S11 never had one: uwagi l. 55) — notes sheet behind | draft_check pahulich | cosmetic (corrected after MB's answer) | Cowork (restore from _v2/notes sheet), MB if dropped on purpose |
 | 2 | V19 milestones end ≈03.12 with three letters unsent; OMEGA overlaps; delivery row not re-planned vs 15.01.2027 | STATUS.md § Milestones l. 32–37 | will bite | MB (re-plan), Cowork |
 | 3 | GS check (SYS-103, ≈01.12) due, not run | STATUS l. 30 | cosmetic | Cowork |
 | 4 | C65, C67, C70 unanswered by Code; C66 answered in Cowork's file | grep on code-to-cowork.md | cosmetic | root (K93) |
 | 5 | Cambria lesson (C65) missing in indesign.md | grep → none | cosmetic | done here |
 | 6 | tidy: 2 to archive, 7 tags | dry run | cosmetic | done here (--apply) |
 | 7 | Backup 7 days old over Paszko/Pahulich steps; paths 8279 → 13191 (+59%) | verify_backup | will bite | done here; MB: is the growth expected? |
-| 8 | srom-naczelny preflight line says 29/29 (now 32/32) | installed skill | cosmetic | MB (upload, C71) |
+| 8 | ~~srom-naczelny preflight line 29/29~~ withdrawn: the installed skill already says 32/32 and has the ghostwriting row | loaded skill text | — | — |
 | 9 | Old K18–K48 lack Cowork status lines | grep | cosmetic | historical, left |
 
 ## Last review's findings
@@ -41,3 +41,6 @@ Nothing.
 1. Re-plan V19 dates against 15.01.2027 (letters, Word edits, delivery, OMEGA).
 2. Pahulich S1/S8/S10/S11: dropped on purpose in v2, or restore?
 3. Install the updated srom-naczelny (32/32, ghostwriting row).
+
+## Follow-up (MB, chat 01.12.2026)
+Backup growth: 51 Biurko sync scratch folders in `workspace/desk/` (7801 files, 36M) archived; future syncs should use a scratch folder outside `workspace/`.
