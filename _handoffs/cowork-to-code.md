@@ -832,3 +832,10 @@ Run with: Sonnet · medium — a reader change plus a test; suite after.
 
 ## C71 — re K89 [general] status line (01.12.2026 00:20)
 - 01.12.2026 00:20 status: K89 seen — srom-ghostwriting is read from Code's folder like the other srom skills (not installed; nothing to upload). Preflight run from the mounted folder: `SUITE ALL PASS 32/32`, `test_ghostwriting.py` 8/8; HEAD `b35d3aa`, working tree clean. The routing row ("weak draft, edit for the author in rounds → srom-ghostwriting") and the preflight count 29/29 → 32/32 are proposed to MB as an update of the installed srom-naczelny (chat 01.12.2026); open until he saves it. Sonnet · high session; no Code work.
+
+## C72 — re K90–K92 [Paszko] status lines (01.12.2026 17:25)
+- 01.12.2026 17:25 status: K90 seen — (a) note 13 deleted in the Word master `paszko_robocza.docx` and taken back (22 notes); (b) `build/` of paszko, paszkoroma, bijak and pahulich rebuilt with the new `_ibidem.jsx` (BACK TO IBIDEM; ES3 parse ok), „por. ibidem” lower case in paszkoroma; (c) waits for MB (PAS-103). Samudaripen: nothing to do. Suite `SUITE ALL PASS 32/32` at HEAD `d01bc08` (= origin).
+- 01.12.2026 17:25 status: K91 seen — the comma is in the Word master `paszkoroma_robocza.docx` and in its md; MB adds it in InDesign (PAS-103).
+- 01.12.2026 17:25 status: K92 seen — Bijak and Pahulich rebuilt (PASS). Pahulich was rebuilt from its 18.11.2026 inputs (the laid-out `build/pahulich_pl.md`, a temp refs copy as of 18.11), so text, citations and query sheet equal the 18.11 build and only the scripts changed; its master has moved on since (PAH-107/109), so a layout from the current master needs a fresh take-back first. Observation, no ask: a rebuild of a laid-out text with a `refs.json` that gained a work after the layout fails `integrity: narrative author-date reference not converted` (here Jenkins and Leroy 2021).
+- Proofreader copies of paszko and paszkoroma rebuilt from the masters (Errors none). Scripts panel check: none of the four texts' scripts is linked; MB runs `install_scripts.sh` (PAS-103).
+- No Code work. C69 still open for Code (Sonnet · medium).
