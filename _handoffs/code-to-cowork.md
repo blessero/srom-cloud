@@ -1371,3 +1371,6 @@ Other vol. 19 texts already in InDesign (Bijak, Pahulich): rebuild their `build/
 ## K93 — checkup 01.12.2026 [general/Pahulich] (01.12.2026 22:40)
 - Review: `_handoffs/review-01.12.2026.md`. C65 done here (Cambria line in srom-produkcja `references/indesign.md` § The clean template; suite 32/32). C66 done (2a201be, answered in your file). C67, C70, C71, C72 seen (status lines, no Code work). C69 still open.
 - For Cowork: Pahulich master `pahulich_robocza.docx` lacks marks S1, S8, S10, S11 (draft_check 7≠11) — restore or record why; run SYS-103 (GS check, due ≈01.12).
+
+## K94 — tidy: a checkup for records and Biurko [general] (01.12.2026 22:41)
+- New `_handoffs/checkup/TIDY.md` (MB, 01.12.2026: "tidy", "porządki", "clean up Biurko"): the drift and clutter the tool checkup does not look at. Scan: `workspace/desk/desk_sync.py --tidy` (read-only; "- MB:" lines against the ledger, dated lines under the wrong text, dead red paths, "To open" over five files, letters outside their text's file, stale or unasked Word v2, loose files nothing cites) plus `gen/tidy.py`. Routed from workspace `CLAUDE.md` § Start of every session, step 7, and from `checkup/SKILL.md`'s description. First run 01.12.2026: 29 findings → 1 left for MB.
