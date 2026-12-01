@@ -49,6 +49,10 @@ def marks(pl, uw):
     b = set(re.findall(r"^- (S\d+)\b", uw or "", re.M))
     return a, b
 
+def open_marks(uw):
+    """S-items not closed: past the master a closed item keeps its log line but its Word comment is gone (Ndiaye 01.12.2026)."""
+    return set(re.findall(r"^- (S\d+)\b(?! \[zamknięte)", uw or "", re.M))
+
 def word_marks(docx):
     """S-labels of the "DO SPRAWDZENIA: S<n>" comments in a Word file (word/comments.xml; runs joined first)."""
     try:
@@ -111,7 +115,7 @@ def check(aid, root=MODULE, want=("leftover", "marks", "quotes"), quiet=False):
     a, b = marks(pl, uw)
     master, src_lbl = os.path.join(d, f"{aid}_robocza.docx"), ""
     if not a and os.path.exists(master):                # past MB's first master: the marks live in Word comments
-        a, src_lbl = word_marks(master), " (Word)"
+        a, b, src_lbl = word_marks(master), open_marks(uw), " (Word)"
     if "marks" in want:
         ok &= a == b; parts.append(f"marks{src_lbl} {len(a)}={len(b)}" if a == b else f"marks{src_lbl} {len(a)}≠{len(b)}")
         if a != b and not quiet: print("  only in text:", sorted(a - b), "only in notes sheet:", sorted(b - a))

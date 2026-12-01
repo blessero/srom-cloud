@@ -85,10 +85,12 @@ Wyrazy pełne w prozie, cyfry arabskie w aparacie.
 | rok | `w 1943 roku`, `zmarł w 1943` | `1943 r.` |
 | wiek | `w XX wieku` | `XX w.` |
 | dekada | `w latach 20. XX wieku` | `lata 20. XX w.` |
+| pierwsza i druga dekada stulecia | `w pierwszej dekadzie XVII wieku`, `w połowie drugiej dekady XXI wieku` | `1. dekada XVII w.`, `2. dekada XXI w.` |
 | miesiąc i rok | `w marcu 1943 roku` | `03.1943` |
 | data pełna | `12 marca 1943 roku` | `12.03.1943` |
 | data dostępu | – | `[dostęp: 18.03.2025]` |
 
+- Lat pierwszej i drugiej dekady stulecia nie zapisuje się jako `lata 0.`, `lata 10.` (`w latach 10. XXI wieku`): formuła nie jest w polszczyźnie w użyciu; piszemy `w pierwszej dekadzie`, `w drugiej dekadzie` (`mid-2010s` → `w połowie drugiej dekady XXI wieku`).
 - Data w aparacie: `dd.mm.rrrr`, dzień i miesiąc dwucyfrowo, **bez `r.`** po dacie liczbowej.
 - **Wyjątek:** tytuły aktów prawnych i orzeczeń zachowują brzmienie urzędowe (`Ustawa z dnia 6 stycznia 2005 r.`), bo data jest częścią nazwy aktu.
 - Wieki cyframi rzymskimi. **Wydania, tomy, zeszyty, numery – cyframi arabskimi.**
@@ -723,5 +725,6 @@ Pozycje bibliograficzne deponuje się w Crossref **strukturalnie**. Źródłem d
 | 1.21 | Włącza uzupełnienia wersji 1.20 z 24.11.2026 (§ 1 pkt 12, § 10.3 pkt 5). Rozstrzygnięcia z 24.11.2026 (MB): § 1 pkt 12: nota o autorze – tylko artykuły; recenzje, nekrologi i inne teksty niebędące artykułami – bez noty o autorze (od tomu 19/2026; wiersze działu recenzji w tomie 18 zachowują noty, § 17: tomy opublikowane nie podlegają retroaktywnemu ujednoliceniu); § 10.3 pkt 5: okładka lub makieta okładki recenzowanej książki w recenzji – bez elementu `[Prawa]`, bez zdania o prawach i bez noty o twórcy okładki; § 8.6: data publikacji tekstu w sieci – tylko od autora, w postaci przez niego podanej; redakcja nie ustala jej ze strony ani nie uzupełnia, a jej brak lub niepełność nie jest pytaniem do autora; strony bez daty nie oznacza się jako sprawdzonej (uchyla rozstrzygnięcie z 28.09.2026, wersja 1.8). |
 | 1.21, uzup. 25.11.2026 | Rozstrzygnięcie z 25.11.2026 (MB, GEN-145): § 13.2: przekład ukazuje się na licencji pierwodruku (CC BY – na CC BY, CC BY-NC – na CC BY-NC, CC BY-NC-ND – na CC BY-NC-ND); redakcja nie zabiega o zmianę licencji na CC BY i nie potrzebuje wyjątku kolegium; zgoda na przekład, gdy wymaga jej licencja pierwodruku (ND) albo pierwodruk nie ma licencji CC – przed publikacją. Uchyla regułę wersji 1.17 (zgoda uprawnionego na CC BY 4.0 albo wyjątek kolegium dla danego tekstu). |
 | 1.21, uzup. 27.11.2026 | Rozstrzygnięcie z 27.11.2026 (MB, recenzje A. Paszki: *Płeć po romsku*, *Od Cygana do Roma*): § 6.1: `Cygan`, `Cyganie`, `Cyganka` dopuszczalne w tekście autora, pismem prostym, bez cudzysłowu i bez obowiązkowego przypisu wyjaśniającego (nazwa w użyciu w dyskursie i w tytułach prac); uchyla ograniczenie do cytatów, tytułów, kategorii źródłowej i autoidentyfikacji. Przekład bez zmian (§ 12.2.6: przypis tłumacza przy pierwszym wystąpieniu). |
+| 1.21, uzup. 01.12.2026 | Rozstrzygnięcie z 01.12.2026 (MB, Ndiaye, edycja przekładu): § 3.5: pierwsza i druga dekada stulecia – słownie (`w pierwszej dekadzie`, `w połowie drugiej dekady XXI wieku`), nie `lata 0.` / `lata 10.`; pozostałe dekady bez zmian (`w latach 20. XX wieku`). |
 
 Zmiany wchodzą w życie od kolejnego tomu. Tomy opublikowane nie podlegają retroaktywnemu ujednoliceniu.
