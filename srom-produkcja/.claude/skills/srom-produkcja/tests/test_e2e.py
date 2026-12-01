@@ -128,6 +128,10 @@ code, out_i, stem_i, rep_i = build(md_text="A[^1] b[^2] c[^3] d[^4].\n\n[^1]: [@
 txt_i = open(os.path.join(out_i, stem_i + ".txt"), encoding="utf-8").read()
 check("GEN-7: lower case after a lead-in (zob. ibidem, zob. też ibidem), capital at the start of a note",
       "Zob. ibidem, s. 2." in txt_i and "Zob. też ibidem, s. 3." in txt_i and "] Ibidem, s. 4." in txt_i, txt_i[-500:])
+code, out_k, stem_k, rep_k = build(md_text="A[^1] b[^2].\n\n[^1]: [@ficowski1985, s. 1].\n\n[^2]: Uwaga autora (por. [@ficowski1985, s. 2]).\n")
+txt_k = open(os.path.join(out_k, stem_k + ".txt"), encoding="utf-8").read()
+check("GEN-7: a lead-in opening a bracket counts too: '(por. ibidem, s. 2)' (01.12.2026, [Paszko] printed 'por. Ibidem')",
+      "(por. ibidem, s. 2)" in txt_k, txt_k[-400:])
 # article without DOI (online journal): URL in the bibliography in the DOI's place (Kanon § 9.7); with DOI: DOI only
 ub = os.path.join(tempfile.mkdtemp(), "refs.json")
 json.dump([{"id": "online2019", "type": "article-journal", "author": [{"family": "Wagner", "given": "Sydnee"}], "title": "Bodies",

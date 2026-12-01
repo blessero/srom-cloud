@@ -714,11 +714,12 @@ def _lower_first_ibidem(inls):
 
 def lower_ibidem_after_lead_in(x):
     """Kanon § 7.3 (GEN-7): after a lead-in (zob., zob. też, por., np.) "Ibidem" is lower case. Done on the finished
-    AST, after every check that looks for "Ibidem"; the InDesign Ibidem check finds it either way."""
+    AST, after every check that looks for "Ibidem"; the InDesign Ibidem check finds it either way. A lead-in opening a
+    bracket counts too: "(por. [@key])" (01.12.2026, [Paszko]: it printed "por. Ibidem")."""
     if isinstance(x, list):
         for i, e in enumerate(x):
             if isinstance(e, dict) and e.get("t") == "Cite" and i >= 2 and isinstance(x[i - 1], dict) and x[i - 1].get("t") == "Space" \
-                    and isinstance(x[i - 2], dict) and x[i - 2].get("t") == "Str" and x[i - 2]["c"].lower() in LEAD_INS:
+                    and isinstance(x[i - 2], dict) and x[i - 2].get("t") == "Str" and x[i - 2]["c"].lower().lstrip("([„") in LEAD_INS:
                 _lower_first_ibidem(e["c"][1])
             lower_ibidem_after_lead_in(e)
     elif isinstance(x, dict) and "c" in x:

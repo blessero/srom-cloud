@@ -68,6 +68,52 @@ function isRetyped(txt, e) {
   return true;
 }
 
+// Kanon § 7.3: after a lead-in (zob., zob. też, por., np.) "ibidem" is lower case
+function leadIn(before) { return /(?:^|[\s(\[„])(?:zob\.(?: też)?|por\.(?: też)?|np\.)\s$/i.test(before); }
+
+// the build's Ibidem note with the lead-in case applied (the map keeps the build's text as it was before that step)
+function ibidForm(e) {
+  var s = e.ibid, low = s.toLowerCase(), out = "", i = 0, j;
+  while ((j = low.indexOf("ibidem", i)) >= 0) { out += s.substring(i, j); out += leadIn(out.replace(/\*/g, "")) ? "ibidem" : s.substr(j, 6); i = j + 6; }
+  return out + s.substring(i);
+}
+
+// same length as s: any space character becomes " ", letters lower case (InDesign's final pass sets fixed spaces)
+function flat(s) { return String(s).replace(/[\s  -   　]/g, " ").toLowerCase(); }
+
+// the reverse of retype(): a note retyped in full at a page turn that the layout has since taken back into its
+// predecessor's column gets its Ibidem again (MB, 01.12.2026, [Paszko]: the retype was one-way, so a later run
+// reported "ok" on notes that print the full form right under the same work). False, nothing changed, when the
+// note no longer reads as the build's note with the full forms in place (edited by hand: by eye).
+function restore(doc, fn, e) {
+  var t = String(fn.texts[0].contents), ib, low, parts = [], words = [], spots = [], recon = "", i = 0, j, k, c, cut, base, r, trk;
+  if (!e.cuts || !isRetyped(t, e)) { return false; }
+  ib = ibidForm(e).replace(/\*/g, ""); low = ib.toLowerCase();
+  while ((j = low.indexOf("ibidem", i)) >= 0) { parts.push(ib.substring(i, j)); words.push(ib.substr(j, 6)); i = j + 6; }
+  parts.push(ib.substring(i));
+  for (k = 0; k < words.length; k++) {
+    recon += parts[k]; cut = null;
+    for (c = 0; c < e.cuts.length; c++) { if (e.cuts[c][0] === k) { cut = e.cuts[c][1].replace(/\*/g, ""); } }
+    if (cut === null) { recon += words[k]; } else { spots.push([recon.length, cut.length, words[k]]); recon += cut; }
+  }
+  recon += parts[words.length];
+  base = flat(t).indexOf(flat(recon));
+  if (base < 0 || spots.length === 0) { return false; }
+  var none = doc.characterStyles[0], it = doc.characterStyles.itemByName(ITALIC);
+  for (k = spots.length - 1; k >= 0; k--) {           // from the end: earlier positions stay valid
+    i = base + spots[k][0];
+    trk = fn.characters.item(i).tracking;
+    r = fn.characters.itemByRange(i, i + spots[k][1] - 1);
+    r.contents = spots[k][2];
+    r = fn.characters.itemByRange(i, i + 5);
+    r.applyCharacterStyle(none);
+    r.clearOverrides(OverrideType.CHARACTER_ONLY);
+    r.tracking = trk;
+    r.applyCharacterStyle(it);
+  }
+  return true;
+}
+
 function pad(n) { return (n < 10 ? "  " : (n < 100 ? " " : "")) + n; }
 
 function mainStory(doc) {
@@ -122,7 +168,7 @@ function main() {
   // one article in a larger document: put the cursor in its text first
   var story = selectedStory() || mainStory(doc);
   var fns = story ? notesInOrder(story) : [];
-  var out = [], todo = [], fix = [], checked = 0, k, n, cur, prv, a, b, txt, i;
+  var out = [], todo = [], fix = [], back = [], checked = 0, k, n, cur, prv, a, b, txt, i;
   out.push("SROM Ibidem check — " + doc.name);
   out.push("footnotes in main story: " + fns.length + " / expected from build: " + EXPECTED_TOTAL);
   if (fns.length !== EXPECTED_TOTAL) {
@@ -135,7 +181,18 @@ function main() {
     if (n < 2 || n > fns.length) { out.push(pad(n) + "  !! note not found"); todo.push("note " + n + ": not found"); continue; }
     cur = fns[n - 1]; prv = fns[n - 2];
     txt = cur.texts[0].contents;
-    if (isRetyped(txt, MAP[k])) { out.push(pad(n) + "  ok (retyped in full)"); continue; }
+    if (isRetyped(txt, MAP[k])) {
+      a = locate(prv); b = locate(cur);
+      if (a.ok && b.ok && a.page === b.page && a.frame === b.frame && a.col === b.col) {
+        out.push(pad(n) + "  BACK TO IBIDEM: retyped in full earlier, now in the same column as note " + (n - 1) + " (p. " + b.page + (b.col ? " col " + (b.col + 1) : "") + ") (Kanon § 7.3)");
+        out.push("       type instead: " + ibidForm(MAP[k]));
+        todo.push("note " + n + " (p. " + b.page + "): back to Ibidem, as shown at note " + n + " above (*…* = Kursywa)");
+        back.push([cur, MAP[k], n]);
+      } else {
+        out.push(pad(n) + "  ok (retyped in full" + (b.ok ? ", p." + b.page + (b.col ? " col " + (b.col + 1) : "") : "") + ")");
+      }
+      continue;
+    }
     if (occurrences(txt).length === 0) {
       out.push(pad(n) + "  !! expected Ibidem, found: " + String(txt).substr(0, 60)); todo.push("note " + n + ": the build wrote Ibidem here, the document has other text — check the note by eye"); continue;
     }
@@ -159,12 +216,18 @@ function main() {
     for (i = 0; i < todo.length; i++) { out.push("  " + (i + 1) + ". " + todo[i]); }
   }
 
-  if (wantApply(fix.length, "retype the Ibidem notes listed (" + (function () { var r = [], j; for (j = 0; j < fix.length; j++) { r.push(fix[j][2]); } return r.join(", "); })() + ")")) {
-    var done = [];
-    app.doScript(function () { var j; for (j = 0; j < fix.length; j++) { if (retype(doc, fix[j][0], fix[j][1])) { done.push(fix[j][2]); } } },
+  var nums = function (l) { var r = [], j; for (j = 0; j < l.length; j++) { r.push(l[j][2]); } return r.join(", "); };
+  if (wantApply(fix.length + back.length, (fix.length ? "retype in full notes " + nums(fix) : "") + (fix.length && back.length ? "; " : "") +
+                (back.length ? "back to Ibidem notes " + nums(back) : ""))) {
+    var done = [], undone = [];
+    app.doScript(function () { var j;
+                   for (j = 0; j < fix.length; j++) { if (retype(doc, fix[j][0], fix[j][1])) { done.push(fix[j][2]); } }
+                   for (j = 0; j < back.length; j++) { if (restore(doc, back[j][0], back[j][1])) { undone.push(back[j][2]); } } },
                  ScriptLanguage.JAVASCRIPT, undefined, UndoModes.ENTIRE_SCRIPT, "SROM Ibidem");
     out.push("");
-    out.push("APPLIED: notes " + done.join(", ") + " retyped (Edit > Undo reverses it). The layout may have moved: run this script again.");
+    out.push("APPLIED: " + (done.length ? "notes " + done.join(", ") + " retyped in full" : "") + (done.length && undone.length ? "; " : "") +
+             (undone.length ? "notes " + undone.join(", ") + " back to Ibidem" : "") + (done.length + undone.length ? "" : "nothing (notes edited by hand: by eye)") +
+             " (Edit > Undo reverses it). The layout may have moved: run this script again.");
     var ov = false;
     try { ov = story && story.overflows; } catch (eo) {}
     out.push("story overset: " + (ov ? "YES — autoflow, re-seat the asterisk notes (_gwiazdki.jsx), then run this script again" : "no"));

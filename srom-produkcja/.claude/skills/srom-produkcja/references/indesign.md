@@ -74,7 +74,8 @@ frame (Place, with "Replace Selected Item").
 ## After final layout: Ibidem, asterisks, bookmarks, DOI links
 
 `<article>_ibidem.jsx` and `<article>_gwiazdki.jsx` report first, then ask whether to make the changes themselves
-(MB, 02.10.2026): Ibidem notes on a page or column turn are retyped in full (italics as character style); markers
+(MB, 02.10.2026): Ibidem notes on a page or column turn are retyped in full (italics as character style), and a note
+retyped earlier goes back to Ibidem once the layout has taken it back into its predecessor's column (01.12.2026); markers
 and asterisk notes get their asterisks. One undo step each; run again after reflow. Moving the asterisk notes above
 the numbered notes of their page stays by hand.
 `indesign/srom_zakladki.jsx` (general, in the panel): PDF bookmarks from Tytuł / Śródtytuł / Śródtytuł MAŁE; a rerun

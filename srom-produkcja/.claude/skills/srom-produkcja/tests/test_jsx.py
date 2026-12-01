@@ -23,9 +23,9 @@ ib = [(5, "*Ibidem*, s. 148–149.", S_ + ", s. 148–149."),
       (14, "Tak Ibidem w tytule; zob. *Ibidem*.", "Tak Ibidem w tytule; zob. " + S_ + ", s. 5.")]
 ib_out = tempfile.mkdtemp()
 build.write_jsx(ib, 40, cfg, ib_out, "i", [], False)
-def retype_run(notes):
+def retype_run(notes, mode="retype"):
     r_ = subprocess.run(["node", os.path.join(ROOT, "tests", "ibidem_run.mjs"), os.path.join(ib_out, "i_ibidem.jsx"),
-                         json.dumps(notes)], capture_output=True, text=True)
+                         json.dumps(notes), mode], capture_output=True, text=True)
     return json.loads(r_.stdout) if r_.returncode == 0 else [{"ok": None, "text": r_.stderr[-600:], "tracking": None}] * len(notes)
 ib_res = [(f"Ibidem retype: note {n} becomes the full form, italics and tracking intact", got, full)
           for (n, _, full), got in zip(ib, retype_run([(n, x) for n, x, _ in ib]))]
@@ -33,13 +33,26 @@ ib_bad = [(name, got) for name, got, full in ib_res if not (got["ok"] and got["s
 hand = retype_run([(13, "*Ibidem*, s. 71–83. Przerobione ręcznie.")])[0]      # one Ibidem gone: not ours to touch
 if hand["ok"] or hand["seen"] or hand["text"] != "*Ibidem*, s. 71–83. Przerobione ręcznie.":
     ib_bad.append(("Ibidem retype: a note edited by hand is left alone", hand))
+# ---- and back (01.12.2026, [Paszko]: notes retyped at a page turn stayed in full after the layout moved them back
+# under their predecessor). The full form goes back to Ibidem, lower case after a lead-in (Kanon § 7.3); a fixed space
+# set by the final pass does not stop it; a note edited by hand is left alone.
+back_want = {5: "*Ibidem*, s. 148–149.", 22: "Ważna *rzecz* (por. *ibidem*, s. 106–113).",
+             13: "*Ibidem*, s. 71–83. Zwykła innowacja (por. *ibidem*, s. 78–80).", 14: "Tak Ibidem w tytule; zob. *ibidem*."}
+back = retype_run([(n, full.replace("s. 1", "s.\u00a01") if n == 5 else full) for n, _, full in ib], "restore")
+for (n, _, _), got in zip(ib, back):
+    want = back_want[n].replace("s. 1", "s.\u00a01") if n == 5 else back_want[n]
+    if not (got["ok"] and got["text"] == want and got["tracking"]):
+        ib_bad.append((f"Ibidem restore: note {n} back to Ibidem", got))
+hand = retype_run([(5, S_ + ", s. 150.")], "restore")[0]      # the locator changed by hand: by eye
+if hand["ok"]:
+    ib_bad.append(("Ibidem restore: a note edited by hand is left alone", hand))
 # ---- house-style setup script v3 (style_spec.json -> srom_style_setup.jsx, style-sheet.md)
 import re, zipfile
 from lxml import etree
 res = []
 def t(name, ok, detail=""):
     res.append(ok); print(("PASS " if ok else "FAIL ") + name + ("" if ok else "\n   " + str(detail)[:800]))
-t(f"Ibidem retype: {len(ib)} notes become their full form (italics, tracking kept); a hand-edited note is left alone",
+t(f"Ibidem retype: {len(ib)} notes become their full form and back to Ibidem (italics, tracking kept, lower case after a lead-in); a hand-edited note is left alone",
   not ib_bad, "\n   ".join(f"{name}: {got['text'] or got}" for name, got in ib_bad))
 spec = json.load(open(os.path.join(ROOT, "indesign", "style_spec.json"), encoding="utf-8"))
 sd = tempfile.mkdtemp()
