@@ -123,7 +123,8 @@ smoothed). The outcome (changed / kept because the source has it) goes in the no
 
 **5. For MB** — the text's one notes sheet (`srom-produkcja/work/<id>/<id>_uwagi.md`: questions for the author in part 1,
 MB's items in part 2, terms and what was fixed without asking in part 3; srom-produkcja `references/uwagi.md`) and one
-question per call in `MB-decisions.md` under the text's code (format: the session rules, CLAUDE.md);
+question per call in `MB-decisions.md` under the text's code (format: the session rules, CLAUDE.md) — but only for what the
+workspace `CLAUDE.md` § Standing rulings (R1–R8) does not settle: those five or six types get no item, and what it says is always asked stays an item;
 what srom-produkcja's side must change (a refs.json slip, a group name, a Kanon gap) goes in the text's section of
 `STATUS.md` and is done as a stage-1 correction (a new hand-off line). Then `<id>_robocza.docx` goes to MB.
 

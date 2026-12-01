@@ -26,6 +26,7 @@ if ! pandoc_ok; then
   cp "$t/pandoc-$PANDOC_VERSION/bin/pandoc" "$HOME/.local/bin/"; rm -rf "$t"
   case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "add to PATH: export PATH=\$HOME/.local/bin:\$PATH"; export PATH="$HOME/.local/bin:$PATH" ;; esac
 fi
+hash -r   # forget the pandoc path the shell cached before the install above
 echo "pandoc: $(pandoc --version | head -1)"
 
 if command -v npm >/dev/null 2>&1; then

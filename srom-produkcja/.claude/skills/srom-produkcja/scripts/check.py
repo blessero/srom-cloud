@@ -718,6 +718,17 @@ def check_keyed(orig, keyed, refs_path, errs, warns):
                 if re.search(r"(?:^|;\s|\bsee\s|\bin\s)" + nm + r"(?:,\s?[\divxlc]+(?:\s?[–-]\s?\d+)?)*\s?(?:;|\.?\s*$)",
                              fo.strip()):
                     hit = True
+            # a bare quoted short title after a same-author citation ("Hanzal, *Cikáni*, 43–45; “Zarys”; “Otázce,” 321–42"):
+            # the quoted words open exactly one work of an author already cited in the note; that work must be keyed too
+            # (a same-author list where only the title, or a year letter, tells the works apart: Steiner n. 62, C73)
+            if kin and not hit:
+                tt = alnum(title_of(r)) + "|" + alnum(r.get("title") or "")
+                for sm in re.finditer(r"[“„\"‘]([^“”„\"‘’]{4,}?)[”\"’]", o):
+                    sg = alnum(sm.group(1))
+                    if len(sg) >= 5 and any(t.startswith(sg) for t in tt.split("|") if t) \
+                            and not any(alnum(title_of(x)).startswith(sg) or alnum(x.get("title") or "").startswith(sg)
+                                        for x in kin):
+                        hit = True
             if hit:
                 errs.append(f"{lab(i)}: @{key} ({', '.join(names)}) is cited in the original note (by surname and title, or surname alone) "
                             f"but not in the keyed note: {o[:120]}")

@@ -23,7 +23,8 @@ every line in its **Pass** row is printed (and the manual reads are done), and f
   `<id>_src_robocza.docx` (Word copy for MB), `build/<id>_src_korekta.docx` and `build/<id>_src_pytania.md/.csv`
   (`build.py --source`: the proof and the query sheet), `<id>_uwagi.md` (the one notes sheet of the text, started here and
   kept by every later stage: `references/uwagi.md`), MB's questions in
-  `MB-decisions.md`.
+  `MB-decisions.md` (only what workspace `CLAUDE.md` § Standing rulings (R1–R8) does not settle: a record-confirmed correction to
+  the author's data is made and noted, not asked).
 - **Pass:** `EXTRACT OK` / `IMPORT OK` (or `CHECK n` with every listed line read against the source) ·
   `cite_map.py audit` → `CITEMAP OK` · footnoted source: `check.py --keyed` → `CHECK OK` and `mutate_keyed.py` →
   `MUTATIONS CAUGHT n/n`; author-date source: `cite_map.py scan --apply` → `CITEMAP OK` · `check.py <id>_src.md --refs

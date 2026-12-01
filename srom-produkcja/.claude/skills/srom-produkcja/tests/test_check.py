@@ -187,6 +187,24 @@ t("keyed short form: unlabelled pages, abbreviated ranges expanded, 'M.W.' for '
   c == 0 and "CHECK OK" in o and "WARN" not in o, o)
 c, o = runk(SO, w("short_k4.md", SK.replace("[^8]: [@chang2020, s. 24]", "[^8]: [@chang2020, s. 42]")))
 t("keyed short form: page of a two-author work changed -> ERROR", c == 1 and "note 8" in o and "24" in o, o)
+# same-author list told apart only by quoted short titles (Steiner n. 62, C73): dropping a work must fail
+HZR = w("hz_refs.json", json.dumps([
+    {"id": "hanzal2004", "type": "book", "author": [{"family": "Hanzal", "given": "Jiří"}], "title": "Cikáni na Moravě", "issued": {"date-parts": [[2004]]}},
+    {"id": "hanzal2010a", "type": "article-journal", "author": [{"family": "Hanzal", "given": "Jiří"}],
+     "title": "Cikánské varovné tabule a jejich grafické předlohy", "issued": {"date-parts": [[2010]]}},
+    {"id": "hanzal2010b", "type": "article-journal", "author": [{"family": "Hanzal", "given": "Jiří"}],
+     "title": "Cikánské varovné tabule z Nových Hradů v kontextu Svaté říše římské", "issued": {"date-parts": [[2010]]}}], ensure_ascii=False))
+HO = w("hz_o.md", "A[^1].\n\n[^1]: Hanzal, *Cikáni*, 43–45; “Cikánské varovné tabule a jejich grafické předlohy”; “Cikánské varovné tabule z Nových Hradů.”\n")
+HK = "A[^1].\n\n[^1]: [@hanzal2004, s. 43–45; @hanzal2010a; @hanzal2010b].\n"
+def runh(k):
+    r = subprocess.run([sys.executable, CHECK, "--keyed", HO, w("hz_k.md", k), "--refs", HZR], capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+c, o = runh(HK)
+t("keyed same-author list by quoted short titles, all keyed -> CHECK OK", c == 0 and "CHECK OK" in o, o)
+c, o = runh(HK.replace("; @hanzal2010b", ""))
+t("keyed same-author list: last work dropped -> ERROR naming @hanzal2010b (C73)", c == 1 and "@hanzal2010b" in o, o)
+c, o = runh(HK.replace("; @hanzal2010a", ""))
+t("keyed same-author list: middle work dropped -> ERROR naming @hanzal2010a", c == 1 and "@hanzal2010a" in o, o)
 VL = w("vl_refs.json", json.dumps([{"id": "vanlennep1965", "type": "book", "editor": [{"family": "Van Lennep", "given": "William"}],
     "srom-as-written": {"editor": "Van Lannep"}, "title": "The London Stage", "publisher": "SIUP", "publisher-place": "Carbondale",
     "issued": {"date-parts": [[1965]]}}], ensure_ascii=False))

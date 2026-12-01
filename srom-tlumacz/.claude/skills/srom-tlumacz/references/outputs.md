@@ -112,4 +112,4 @@ One sheet per text, started at RIP: workspace `srom-produkcja/work/<id>/<id>_uwa
 1.4; MB's choices → part 2 (with their ledger items); terms (R3) → 3.4; obvious slips fixed (§ 12.2.8) → 3.1. Every
 `DO SPRAWDZENIA: S<n>` comment gets its `- S<n> …` line in `<id>_uwagi_log.md` beside the sheet (the sheet shows only
 what is open; `--marks` reads both). An S-item closes as `[zamknięte dd.mm.rrrr (MB)]` in the log and leaves the sheet.
-Each item that needs MB also gets its question in `MB-decisions.md` (workspace root) under the same ID.
+Each item that needs MB also gets its question in `MB-decisions.md` (workspace root) under the same ID, except what workspace `CLAUDE.md` § Standing rulings (R1–R8) settles without an item (data slips confirmed by a record, abstracts, draft terms, small formal choices with a recommended option) or collects in one item per person or volume (the author letter, the Polish-edition checklist): those go in this sheet only.
