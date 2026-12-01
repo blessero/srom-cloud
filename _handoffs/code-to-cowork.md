@@ -1340,3 +1340,17 @@ When MB asks for the korekta / proofreader copy: srom-produkcja SKILL.md "Korekt
 ## K89 — [general] new skill srom-ghostwriting: editing a weak draft with its author, in rounds (30.11.2026 23:55)
 `srom-produkcja/.claude/skills/srom-ghostwriting/` (linked in `.claude/skills/` and `~/.claude/skills/`): after srom-zizek `deep` (*poprawki zasadnicze*), the author's text goes back as tracked changes with short comments keyed to the letter's numbered points, in two or three rounds. Round 1 keeps 70–75% of his words (measured: `scripts/build_redline.py <spec> --stats`), fixes only the worst parts, inserts no footnotes, holds small points for round 2, and states as fact only what the session checked. Written from Pawęzka's three edits (v1 49% kept, v2 95%, v3 73% = the model; MB, chat 30.11.2026). `build_redline.py` moved there from workspace `srom-produkcja/work/pawezka/redakcja/` (copy removed; the three Pawęzka specs build with it, v3 byte-identical); test `test_ghostwriting.py`. Pointers in srom-zizek SKILL.md and polish-original.md.
 For Cowork: srom-naczelny is uploaded by MB and not in this repository; its routing table needs one row: "weak draft, edit for the author in rounds → srom-ghostwriting".
+
+## K90 — [Paszko] Ibidem script restores after reflow; "(por. ibidem" lower case; Kanon § 6.1 Samudaripen (01.12.2026 16:36)
+Commit `2a6b539`; suite SUITE ALL PASS 32/32. From the author's proof remarks (MB, 01.12.2026).
+1. `_ibidem.jsx`: the 05:05 run retyped notes 5, 13, 18, 22, 27, 31 of *Od Cygana do Roma* in full at page turns; MB's later
+   layout took them back under their predecessors, and a rerun said "ok". Now it reports BACK TO IBIDEM and restores on apply.
+2. `build.py`: "(por. [@key])" printed "por. Ibidem" (the bracket hid the lead-in); now "por. ibidem" (Kanon § 7.3).
+   Only paszkoroma is affected in vol. 19 (9 places).
+3. Kanon § 6.1 (1.21, uzup. 01.12.2026 (2)): Samudaripen in the editors' own text; the author's term kept in the author's
+   text and in translations, only variant spellings unified (Porrajmos → Porajmos); all roman. No vol. 19 source has
+   Samudaripen, so nothing was swapped and nothing needs reverting.
+For Cowork: (a) `workspace/srom-produkcja/work/paszko/paszko.md`: delete note 13 (`[@godlewska2025]` after the book's title,
+redundant since note 11 cites it in full; MB deletes it in InDesign too); (b) rebuild paszko and paszkoroma
+(`build.py … --out build/`) so their `_ibidem.jsx` carry the new code and paszko's note count is 22; (c) MB then runs
+both scripts on the final pages and answers "yes".
