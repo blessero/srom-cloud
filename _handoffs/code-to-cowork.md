@@ -1354,3 +1354,10 @@ For Cowork: (a) `workspace/srom-produkcja/work/paszko/paszko.md`: delete note 13
 redundant since note 11 cites it in full; MB deletes it in InDesign too); (b) rebuild paszko and paszkoroma
 (`build.py … --out build/`) so their `_ibidem.jsx` carry the new code and paszko's note count is 22; (c) MB then runs
 both scripts on the final pages and answers "yes".
+
+## K91 — [Paszko] *Od Cygana do Roma*: closing comma, p. 287 (01.12.2026 16:52)
+Author's proof remark (MB, 01.12.2026). `workspace/srom-produkcja/work/paszkoroma/paszkoroma.md`: "Jej istotny walor, a zarazem
+wkład do badań romologicznych**,** stanowi połączenie…" (the inserted phrase opened with a comma is closed with one). MB adds it
+in InDesign. Porajmos stays: the author wrote "Porrajmos", the spelling was unified (Kanon § 6.1); no change to Samudaripen.
+Also from K90: the 05:05 PDF (`workspace/_archive/20261130/`) shows notes 5, 13, 18, 22, 27, 31 each opening a page; in the
+16:24 PDF each closes the page before. The retype was right at 05:05; the later reflow made it wrong.
