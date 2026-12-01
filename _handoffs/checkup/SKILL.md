@@ -1,6 +1,6 @@
 ---
 name: srom-checkup
-description: Milestone health check (cross-module review) of the SROM tools — srom-produkcja, srom-kanon, srom-tlumacz, _handoffs, and the srom-quant skill's hygiene. Use when MB says "checkup", "perform checkup", "system checkup", "srom checkup", "milestone check" or "health checkup" in a session whose working directory is the root folder "SROM edit and trans" itself (the repository root, in SROM/Redakcja). Do NOT use in a session started inside srom-produkcja/ or srom-tlumacz/: there "checkup" means applying that module's section of the newest review (root CLAUDE.md), not running a new one. Do NOT use outside the SROM project.
+description: Milestone health check (cross-module review) of the SROM tools — srom-produkcja, srom-kanon, srom-tlumacz, _handoffs, and the srom-quant skill's hygiene. Use when MB says "checkup", "perform checkup", "system checkup", "srom checkup", "milestone check" or "health checkup" in a session whose working directory is the root folder "SROM edit and trans" itself (the repository root, in SROM/Redakcja). Do NOT use in a session started inside srom-produkcja/ or srom-tlumacz/: there "checkup" means applying that module's section of the newest review (root CLAUDE.md), not running a new one. Do NOT use outside the SROM project. Not for clutter and drift in the records or on Biurko ("tidy", "porządki", "clean up Biurko"): that is `TIDY.md` here.
 ---
 
 # SROM checkup — cross-module review

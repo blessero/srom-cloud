@@ -70,6 +70,9 @@ Built by `tools/indesign_check/indesign_check.py --template …` (`make_template
 
 To use it: open the IDML, save it as .indt, and start each article from it. Then place the DOCX into the first
 frame (Place, with "Replace Selected Item").
+Start a volume from `SROM_szablon_v3.idml`, never from an older volume's INDD: a vol. 18 file carries its styles' fonts
+as „Cambria (TT)” (not available), which a new „Cambria” resolves to, so `srom_style_setup.jsx` fails on every bold or
+italic style (Bijak, 23.11.2026).
 
 ## After final layout: Ibidem, asterisks, bookmarks, DOI links
 

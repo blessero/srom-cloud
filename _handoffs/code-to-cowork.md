@@ -1367,3 +1367,7 @@ Commit `ff59931`; suite SUITE ALL PASS 32/32. MB, 01.12.2026 (Kanon § 7.3, 1.21
 the layout: on a layout made before today it only puts back an Ibidem an older version retyped in full (`BACK TO IBIDEM`),
 so the rebuild asked for in K90 (b) gives paszko and paszkoroma that script; texts laid out from now on need no Ibidem run.
 Other vol. 19 texts already in InDesign (Bijak, Pahulich): rebuild their `build/` too and MB runs the script once.
+
+## K93 — checkup 01.12.2026 [general/Pahulich] (01.12.2026 22:40)
+- Review: `_handoffs/review-01.12.2026.md`. C65 done here (Cambria line in srom-produkcja `references/indesign.md` § The clean template; suite 32/32). C66 done (2a201be, answered in your file). C67, C70, C71, C72 seen (status lines, no Code work). C69 still open.
+- For Cowork: Pahulich master `pahulich_robocza.docx` lacks marks S1, S8, S10, S11 (draft_check 7≠11) — restore or record why; run SYS-103 (GS check, due ≈01.12).
