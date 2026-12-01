@@ -127,8 +127,8 @@ check the Polish edition's title in BN (*La gitanilla* = „Cyganeczka”, not �
 ## 9. Calibration: Ndiaye, the draft as of 01.12.2026 (MB's master; observations, not changes)
 
 What this file would have flagged in `ndiaye_pl.md` (for MB to accept or reject):
-- n. 102 *the art to frame* → „oprawiania sztukę”: **decided, not to be raised again.** MB rejected „układania” and
-  kept „oprawiania” (STATUS 01.12.2026 06:20). It stays here as the sense question it was: *frame* = form, fashion.
+- n. 102 *the art to frame* → „oprawiania sztukę”: MB rejected „układania” and kept „oprawiania” (STATUS 01.12.2026
+  06:20). Still worth questioning with the evidence: *frame* = form, fashion (§ 6).
 - n. 102 „w którymż”, „byłci wszak”: particles stacked or out of place (§ 3).
 - n. 107 *Unhappily* → „Niestety”: the modern sense only; „na złe”, „złowieszczo” or „figlarnie” are just as
   possible. Crux, S-item (§ 6).

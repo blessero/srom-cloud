@@ -165,7 +165,9 @@ done is refused with the state.
   never the md by hand), `src/<id>_src.md`, the quotes sheet, the notes sheet and the text's STATUS section.
 - **Scope: the quotations written before about 1800 only**, MB-edited stretches included (he asked for this pass).
   For each one: the intake line (dawne-teksty § 8), then the re-read list. Prose around the quotations is left alone.
-  A wording MB has already decided on (STATUS section, notes sheet, his Word replies) is not raised again.
+  A wording MB has already decided on (STATUS section, notes sheet, his Word replies) may be questioned again when
+  the evidence says it is wrong: a tracked change plus a notes-sheet line that names his earlier decision and the
+  evidence (MB 01.12.2026: better questioned than left wrong).
 - **Delivery** as in `references/outputs.md` § Back, step 5: tracked changes (author „Claude”) in the next free
   `<id>_robocza_v<n>.docx`, never over an existing file or the master. The notes sheet gets one line per change with
   its note number and reason (sense, period word, archaism, metre, rhyme). Each crux gets an S-item with both readings,
