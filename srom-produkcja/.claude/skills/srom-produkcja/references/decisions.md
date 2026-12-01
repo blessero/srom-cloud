@@ -24,7 +24,7 @@ old numbers are given in brackets for the record.
 | § 7.2 | first citation forms; physical-form note at the end | srom.csl | test_csl |
 | § 7.2 | page-less citation never blocks; listed in the query sheet (quotation → author, whole work → editor) [7] | srom_post.lua, build.py | test_e2e |
 | § 7.3 | short form; `title-short` with `…` [3]; multi-author short forms [2] | srom.csl | test_csl |
-| § 7.3 | Ibidem only where unambiguous; short form otherwise [8]; same-column check after layout | build.py, `_ibidem.jsx` | test_e2e, test_jsx |
+| § 7.3 | Ibidem only where unambiguous; short form otherwise [8]; also at the top of a page, no layout check (MB 01.12.2026) | build.py | test_e2e, test_jsx |
 | § 7.3 | forbidden back-references (op. cit., tamże…) fail the build | srom-kanon linter via build.py | test_lint, test_docx_in |
 | § 7.4 | multi-paragraph footnote kept, flagged [14] | srom_post.lua | test_e2e |
 | § 8.6 | hyperlinks → plain text [12] | srom_post.lua, build.py (verification) | test_e2e |

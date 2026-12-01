@@ -74,9 +74,8 @@ frame (Place, with "Replace Selected Item").
 ## After final layout: Ibidem, asterisks, bookmarks, DOI links
 
 `<article>_ibidem.jsx` and `<article>_gwiazdki.jsx` report first, then ask whether to make the changes themselves
-(MB, 02.10.2026): Ibidem notes on a page or column turn are retyped in full (italics as character style), and a note
-retyped earlier goes back to Ibidem once the layout has taken it back into its predecessor's column (01.12.2026); markers
-and asterisk notes get their asterisks. One undo step each; run again after reflow. Moving the asterisk notes above
+(MB, 02.10.2026): a note retyped in full at a page turn under the old same-column rule goes back to Ibidem (01.12.2026);
+markers and asterisk notes get their asterisks. One undo step each; run again after reflow. Moving the asterisk notes above
 the numbered notes of their page stays by hand.
 `indesign/srom_zakladki.jsx` (general, in the panel): PDF bookmarks from Tytuł / Śródtytuł / Śródtytuł MAŁE; a rerun
 replaces its own bookmarks. Export the PDF with General ▸ Include ▸ **Bookmarks** ticked.
@@ -95,7 +94,7 @@ master row; a placeholder DOI is left out and named).
 
 ## After final layout: `indesign/srom_final_pass.jsx` (Kanon § 3.6)
 
-Run it once the pages are final (after `_ibidem.jsx` and `_gwiazdki.jsx`) and again after any reflow. It checks
+Run it once the pages are final (after `_gwiazdki.jsx`) and again after any reflow. It checks
 the story with the text cursor, or every story. Footnotes are checked too: a split note is a paragraph.
 
 | Report | What it means | Fix mode |
@@ -147,15 +146,15 @@ the whitelist, no foreign character styles, **zero paragraphs with overrides** (
 quotes / double spaces / em dash / "..." / “, the asterisk markers and notes as counted by the build, and
 no "– przyp. tłum./red." note among the numbered footnotes.
 
-## After final layout: `<article>_ibidem.jsx`
+## Only on a layout made before 01.12.2026: `<article>_ibidem.jsx`
 
-Kanon §7.3: *Ibidem* only when the previous note is the same work **and in the same column**. The build
-already printed the short form wherever *Ibidem* would be ambiguous or ungrammatical (listed in the
-build report); only the layout knows the column. The script checks every CSL *Ibidem* against the
-note before it (page, text frame, column) and prints `REPLACE … with: Ficowski, *Cyganie…*, s. 17.` —
-type that text, `*…*` in the italic character style, and run the script again until `RESULT: OK`.
-Report file `<document>_ibidem.txt` is saved next to the INDD. Literal (non-CSL) Ibidem notes are
-listed in the build report — check them by eye. Re-run after any reflow.
+Kanon §7.3 since 01.12.2026 (MB): *Ibidem* whenever the previous note is the same work, also at the top of a page
+or column; nothing to check after layout (the same-column rule broke on every reflow, [Paszko]). The build still
+prints the short form wherever *Ibidem* would be ambiguous or ungrammatical (listed in the build report). The script
+finds a note that its older version retyped in full at a page turn and offers to put the Ibidem back (`BACK TO IBIDEM`,
+lower case after a lead-in); it also reports a note count that differs from the build and an Ibidem edited away.
+Report file `<document>_ibidem.txt` is saved next to the INDD. Literal (non-CSL) Ibidem notes are listed in the build
+report — check them by eye.
 
 ## After final layout: `<article>_gwiazdki.jsx` (only if the article has non-author notes)
 

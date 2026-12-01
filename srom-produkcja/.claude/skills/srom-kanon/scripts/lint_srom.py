@@ -235,7 +235,6 @@ def render_text(issues, counts, path):
     out += ["", "--- counts (interpret by zone; RULES.md §J) ---"]
     out += [f"  {k}: {v}" for k, v in counts.items()]
     out += ["", "Not checkable here:",
-            "  · Ibidem legality (same page) — proofs.",
             "  · Short-title consistency; note↔bibliography coverage.",
             "  · Metryczki anonymisation — editor's call.",
             "  · Initials in notes / full names in bibliography.",

@@ -42,7 +42,7 @@ the DOCX reader; the tests are what proves the toolchain still does what this fi
 | 5 Word | `python3 $S/export_work.py art.md -o art_robocza.docx` → you edit in Word → `docx_in.py art_robocza.docx -o art.md` (lossless; an author's copy: clear only creator and lastModifiedBy; a copy cleared further is still recognised) | `IMPORT OK` | the Word file is the master once exported; proof: `build.py --proof` |
 | 5a Korekta (MB asks for the "korekta" / proofreader copy) | see **Korekta** below → `work/<id>/<id>_korekta.docx` | report: `Errors` none | – |
 | 6 build | `python3 $S/build.py art.md --refs refs.json --out build/` | `PASS` / `FAIL` + `_report.md` | warnings; **`_pytania.md/.csv`** = the query sheet for author and editor; final build: copy `build/<stem>_citations.json` (the printed bibliography) to `volumes/<vol>/citations/<article_id>.json` for the Crossref deposit (srom-quant) |
-| 7 InDesign | start from `SROM_szablon_v3.idml`; place DOCX with preset "SROM – pandoc", run `_postimport.jsx`, after layout `_ibidem.jsx` (and `_gwiazdki.jsx` if written), then `srom_final_pass.jsx`; right before the PDF export `srom_zakladki.jsx` and `_doi.jsx` (if written: invisible DOI links, export with Hyperlinks ticked) | `RESULT: OK` | per `references/indesign.md` |
+| 7 InDesign | start from `SROM_szablon_v3.idml`; place DOCX with preset "SROM – pandoc", run `_postimport.jsx`, after layout `_gwiazdki.jsx` if written (`_ibidem.jsx` only on a layout made before 01.12.2026), then `srom_final_pass.jsx`; right before the PDF export `srom_zakladki.jsx` and `_doi.jsx` (if written: invisible DOI links, export with Hyperlinks ticked) | `RESULT: OK` | per `references/indesign.md` |
 | 8 volume lists | `python3 $S/volume_lists.py noty volumes/<vol>/srom_master_v3.csv --authors volumes/autorzy.tsv -o noty.docx` ("Noty o autorach"; placed like an article) | `NOTY OK/CHECK n` + report |
 
 Before steps 1b, 3 and 4b read `references/rip-pitfalls.md` (traps that cost earlier rips time).
@@ -100,8 +100,8 @@ gives the `translators_struct` value for the master CSV). Never MarkItDown: it l
   direct formatting, no Word footnote-reference style, no `w:lang`, no hyperlinks, tabs as real tabs
 - first citation / short form / *Ibidem* computed by `csl/srom.csl` (kanon §7.2–7.3). *Ibidem* is
   replaced by the short form at build time wherever it would be ambiguous or ungrammatical (inside a
-  sentence; next to a literal archival reference in the same or the preceding note); the rest are
-  checked for "same column" by `_ibidem.jsx` after layout
+  sentence; next to a literal archival reference in the same or the preceding note); the rest stand
+  wherever the layout puts them, also at the top of a page (no check after layout; MB, 01.12.2026)
 - forbidden forms (op. cit., tamże, idem…) cannot come out of CSL, and the srom-kanon linter fails the
   build on any in literal notes
 - bibliography sections I–VI assembled, empty ones omitted, renumbered, Polish collation, surnames
@@ -130,7 +130,6 @@ gives the `translators_struct` value for the master CSV). Never MarkItDown: it l
 - Never hand-edit the DOCX. Fix the SROM-MD or refs.json and rebuild.
 - Style names in `config/styles.json` must equal the template's names exactly; they are defined in
   `indesign/style_spec.json` (house style v3) and set up in InDesign by `srom_style_setup.jsx`.
-- *Ibidem* legality depends on layout (same column): always run `_ibidem.jsx` on final pages.
 
 ## Tests
 

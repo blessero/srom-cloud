@@ -33,7 +33,7 @@ Missing year, page or publisher, or an illegible/ambiguous element → **do not 
 
 ## Highest-frequency corrections
 
-1. `op. cit.`, `dz. cyt.`, `idem`, `tenże`, `tamże` → short title: `Ficowski, *Cyganie na polskich drogach…*, s. 51.` `*Ibidem*` only in the same column as the preceding note (after layout), never in a non-author note (§ 7.3).
+1. `op. cit.`, `dz. cyt.`, `idem`, `tenże`, `tamże` → short title: `Ficowski, *Cyganie na polskich drogach…*, s. 51.` `*Ibidem*` whenever the preceding note cites the same work, also at the top of a page; never in a non-author note (§ 7.3).
 2. Journal: comma after title, commas throughout, page last — `„Dzieje Najnowsze”, 1947, t. 1, z. 2, s. 310.`
 3. `w:` not `[w:]`; `tłum.` not `przeł.`; arabic `wyd. 3`, `t. 2`.
 4. Apparatus dates `dd.mm.rrrr`, no `r.` after them: `04.03.1937`, `[dostęp: 18.03.2025]`. Legal acts keep official wording (`Ustawa z dnia 6 stycznia 2005 r.`). Body text: words (`12 marca 1943 roku`).

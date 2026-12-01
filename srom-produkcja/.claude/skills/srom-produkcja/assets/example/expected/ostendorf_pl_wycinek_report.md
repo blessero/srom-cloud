@@ -4,7 +4,7 @@
 
 - footnotes: 7 · citation keys used: 16 · bibliography sections: {'VI': 16}
 - pandoc 3.8.3 · CSL srom.csl · config styles.json · linter <skills>/srom-kanon/scripts/lint_srom.py (Kanon v1.21)
-- Ibidem notes to check after layout: 0 (run ostendorf_pl_wycinek_ibidem.jsx)
+- Ibidem notes: 0 (Ibidem also at the top of a page, no layout check; Kanon § 7.3)
 - DOI links (online PDF, not printed): 4 citations in notes, 4 bibliography entries, 4 works with a DOI (run ostendorf_pl_wycinek_doi.jsx last, before the PDF export)
 
 ## Errors
@@ -38,7 +38,7 @@
 ## Ibidem replaced by the short form at build time (§7.3)
 - none
 
-## Ibidem map (note → form to use if it lands on a different column)
+## Ibidem map (note → its full form)
 - none
 
 ## Lint (srom-kanon lint_srom.py on rendered text)
@@ -57,7 +57,6 @@ No mechanical issues found.
   ascii_apostrophe_inside_word (soft sign?): 0
 
 Not checkable here:
-  · Ibidem legality (same page) — proofs.
   · Short-title consistency; note↔bibliography coverage.
   · Metryczki anonymisation — editor's call.
   · Initials in notes / full names in bibliography.

@@ -8,7 +8,7 @@ Outputs in --out:
     <stem>.docx                 import into InDesign with the "SROM – pandoc" Word import preset
     <stem>_report.md            what was built, warnings, flags, verification results
     <stem>_postimport.jsx       run right after placing the DOCX: styles/overrides/footnote count
-    <stem>_ibidem.jsx           run after final layout: Ibidem on the same column as the preceding note (§7.3)
+    <stem>_ibidem.jsx           on a layout made before 01.12.2026: puts back an Ibidem retyped in full at a page turn (§7.3)
     <stem>_gwiazdki.jsx         (only with non-author notes) after layout: asterisks per page for the * series (§7.1)
     <stem>_doi.jsx              (only if a printed work has a DOI) last, before the PDF export: invisible DOI links (SYS-5)
     <stem>.txt                  plain text (for linting / proofreading diff)
@@ -558,7 +558,7 @@ def verify_docx(path, cfg, id2name, expected_notes, report, expected_ast=(0, 0))
 
 # locator labels after Ibidem (Kanon § 7.2: s., k. S2r, t., szp., przyp., ks. 11, rozdz. 2, akt 4, sc. 1, w. 883)
 IBID_LOC = r"(?:(?:s|k|t|szp|przyp|ks|rozdz|sc|w)\.|akt\b)"
-# ------------------------------------------------------------------ ibidem map (§7.3: Ibidem only on the same column)
+# ------------------------------------------------------------------ ibidem map (§7.3; the full forms an older _ibidem.jsx typed)
 SOURCE_TYPO_VERIFY = {"no em dash", "no English quotes “", "no ASCII ellipsis"}
 SOURCE_TYPO_LINT = {"EMDASH", "NOTE-AFTERDOT", "QUOTE-EN-IN-PL", "RANGE-SHORT", "SPACE-BEFOREPUNCT", "ELLIPSIS-DOTS"}
 
@@ -1190,7 +1190,7 @@ def main():
            f"**RESULT: {rep_head if a.proof else ('PASS — ready for InDesign' if success else 'FAIL — do not typeset')}**", "",
            f"- footnotes: {len(notes)} · citation keys used: {len(cited)} · bibliography sections: {report.get('bib_sections')}",
            f"- pandoc {PANDOC_VERSION} · CSL {os.path.basename(CSL)} · config {os.path.basename(a.config)} · linter {report.get('linter') or 'none'}",
-           f"- Ibidem notes to check after layout: {len(rows)} (run {stem}_ibidem.jsx)"
+           f"- Ibidem notes: {len(rows)} (Ibidem also at the top of a page, no layout check; Kanon § 7.3)"
            + (f"; literal (non-CSL) Ibidem notes, check by hand: {literal_ibid}" if literal_ibid else ""),
            f"- DOI links (online PDF, not printed): {sum(len(v) for v in links['notes'].values()) + len(links['ast'])} "
            f"citations in notes, {len(links['bib'])} bibliography entries, {links['works']} works with a DOI"
@@ -1207,7 +1207,7 @@ def main():
                 f"`{integrity.translators_struct(report['header'])}` (given name | surname split at the last space — check)"]
     rep += ["", "## Ibidem replaced by the short form at build time (§7.3)"]
     rep += [f"- {i}: {y}  — {why}" for i, x, y, why in forced] or ["- none"]
-    rep += ["", "## Ibidem map (note → form to use if it lands on a different column)"]
+    rep += ["", "## Ibidem map (note → its full form)"]
     rep += [f"- {i}: {x}  ⇒  {y}" for i, x, y in rows] or ["- none"]
     rep += ["", "## Lint (srom-kanon lint_srom.py on rendered text)", "```", lint_out.strip()[:6000], "```"]
     open(os.path.join(a.out, stem + "_report.md"), "w", encoding="utf-8").write("\n".join(rep) + "\n")

@@ -106,7 +106,7 @@ Initial + surname (`R.L. Turner`) for **every person in a note**: author, editor
 
 ### 7.3. Subsequent citations
 `Ficowski, *Cyganie na polskich drogach…*, s. 51.` Short title fixed once; `…` when truncated, a short enough title given in full without `…`. Multi-author: `Mróz, Bartosz, *Tytuł…*`; 4+ `Fiałkowska i in., *Tytuł…*`; edited volume or other work without an author: the short title alone (`*Tytuł tomu…*, s. 90`).
-`*Ibidem*, s. 52.` only if the immediately preceding note cites the same work **and stands in the same column** (checked after layout). Never inside a sentence; never when this or the preceding note also cites a non-bibliographic source (archival unit, press issue, legal act); never in a non-author note, nor in the author's note right after one — short form instead. After a lead-in (`zob.`, `zob. też`, `por.`, `np.`) it is lower case: `zob. ibidem, s. 5`.
+`*Ibidem*, s. 52.` only if the immediately preceding note cites the same work, also when the note opens a new page or column (no check after layout; MB, 01.12.2026). Never inside a sentence; never when this or the preceding note also cites a non-bibliographic source (archival unit, press issue, legal act); never in a non-author note, nor in the author's note right after one — short form instead. After a lead-in (`zob.`, `zob. też`, `por.`, `np.`) it is lower case: `zob. ibidem, s. 5`.
 **Forbidden:** `op. cit.` `dz. cyt.` `idem` `eadem` `tenże` `taż` `tamże` `loc. cit.` `passim` (as locator), year letters (`2012a`).
 
 ### 7.4. Substantive notes
@@ -239,17 +239,16 @@ Record: DOI · titles · authors + ORCID + affiliation (**no capitals in surname
 
 1. Short titles identical at every recurrence.
 2. Note ↔ bibliography coverage, both directions.
-3. `Ibidem` in the same column as the preceding note — after layout.
-4. Metryczki: could town + group + birth year + role identify someone? Flag, never decide.
-5. Register: `1943 r.` in body, or `w 1943 roku` in a caption.
-6. Italics: common noun vs proper name; foreign exonym vs endonym (check the kartoteka).
-7. Group-name spelling consistent; variants in the authority file; keywords in standard form.
-8. Footnote names = initials; bibliography names = full.
-9. Editor placement: always after the title (`red. A. Kowalski`), never in the author's place.
-10. Cyrillic: body transcribed per PWN/KSNG; apparatus ALA-LC; `ʹ ʺ` not `' "`; Cyrillic institutions transcribed in body, not translated.
-11. Imprint places match the title page.
-12. Legal acts and rulings in official wording.
-13. Captions: structure complete, register dry, only axis-relevant attributes; metryka by the § 10.3 formula (holder, not aggregator; rights only when required).
-14. CSV: surnames not capitalised, all authors present, DOIs resolve, ranges complete.
-15. Page-less citations: a quotation without a page is a query; a whole-work reference is confirmed by the editor.
-16. Non-author notes: every `– przyp. tłum./red.` note is in the asterisk series, not numbered; the title note takes the first `*` on page one.
+3. Metryczki: could town + group + birth year + role identify someone? Flag, never decide.
+4. Register: `1943 r.` in body, or `w 1943 roku` in a caption.
+5. Italics: common noun vs proper name; foreign exonym vs endonym (check the kartoteka).
+6. Group-name spelling consistent; variants in the authority file; keywords in standard form.
+7. Footnote names = initials; bibliography names = full.
+8. Editor placement: always after the title (`red. A. Kowalski`), never in the author's place.
+9. Cyrillic: body transcribed per PWN/KSNG; apparatus ALA-LC; `ʹ ʺ` not `' "`; Cyrillic institutions transcribed in body, not translated.
+10. Imprint places match the title page.
+11. Legal acts and rulings in official wording.
+12. Captions: structure complete, register dry, only axis-relevant attributes; metryka by the § 10.3 formula (holder, not aggregator; rights only when required).
+13. CSV: surnames not capitalised, all authors present, DOIs resolve, ranges complete.
+14. Page-less citations: a quotation without a page is a query; a whole-work reference is confirmed by the editor.
+15. Non-author notes: every `– przyp. tłum./red.` note is in the asterisk series, not numbered; the title note takes the first `*` on page one.

@@ -15,7 +15,6 @@ SROM canon check — input/pahulich_akapit.md
   ascii_apostrophe_inside_word (soft sign?): 0
 
 Not checkable here:
-  · Ibidem legality (same page) — proofs.
   · Short-title consistency; note↔bibliography coverage.
   · Metryczki anonymisation — editor's call.
   · Initials in notes / full names in bibliography.

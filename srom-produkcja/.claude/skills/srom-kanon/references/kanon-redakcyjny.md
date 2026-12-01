@@ -234,7 +234,7 @@ Forma skrócona: `Ficowski, *Cyganie na polskich drogach…*, s. 51.` Skrócony 
 
 Prace wieloautorskie: dwóch lub trzech autorów – nazwiska po przecinku (`Mróz, Bartosz, *Tytuł pracy…*`); czterech i więcej – `Fiałkowska i in., *Tytuł pracy…*`; praca zbiorowa i inne dzieło bez autora – sam tytuł skrócony (`*Tytuł tomu…*, s. 90`). W bibliografii wymienia się zawsze wszystkich autorów (§ 9.1).
 
-**`Ibidem`** – wyłącznie gdy przypis bezpośrednio poprzedzający odsyła do tego samego dzieła **i stoi na tej samej kolumnie**; kontrola po złamaniu. Nie stosuje się go wewnątrz zdania ani wtedy, gdy ten sam lub poprzedzający przypis przywołuje także źródło inne niż opis bibliograficzny (jednostkę archiwalną, numer prasy, akt prawny); nie występuje też w przypisach nieautorskich ani w przypisie autora następującym bezpośrednio po przypisie nieautorskim. W tych przypadkach – forma skrócona. **Po odesłaniu** (`zob.`, `zob. też`, `por.`, `np.`) – małą literą: `zob. ibidem, s. 5`.
+**`Ibidem`** – wyłącznie gdy przypis bezpośrednio poprzedzający odsyła do tego samego dzieła – także wtedy, gdy przypis z `Ibidem` otwiera nową stronę lub kolumnę (bez kontroli po złamaniu). Nie stosuje się go wewnątrz zdania ani wtedy, gdy ten sam lub poprzedzający przypis przywołuje także źródło inne niż opis bibliograficzny (jednostkę archiwalną, numer prasy, akt prawny); nie występuje też w przypisach nieautorskich ani w przypisie autora następującym bezpośrednio po przypisie nieautorskim. W tych przypadkach – forma skrócona. **Po odesłaniu** (`zob.`, `zob. też`, `por.`, `np.`) – małą literą: `zob. ibidem, s. 5`.
 
 **Zakazane:** `op. cit.`, `dz. cyt.`, `idem`, `eadem`, `tenże`, `taż`, `tamże`, `loc. cit.`, `passim` jako zamiennik lokalizacji; oznaczenia literowe przy latach (`2012a`).
 
@@ -687,7 +687,6 @@ Pozycje bibliograficzne deponuje się w Crossref **strukturalnie**. Źródłem d
 - [ ] **W CSV nazwiska bez wersalików**
 
 **Po złamaniu**
-- [ ] `Ibidem` na tej samej kolumnie co przypis poprzedzający
 - [ ] Przypisy nieautorskie nad przypisami numerowanymi; gwiazdki liczone od nowa na każdej stronie, na pierwszej stronie pierwsza dla przypisu do tytułu
 - [ ] Kapitaliki prawdziwe; znaki transliteracji wyświetlają się poprawnie
 - [ ] Wcięcia po cytatach blokowych
@@ -727,5 +726,6 @@ Pozycje bibliograficzne deponuje się w Crossref **strukturalnie**. Źródłem d
 | 1.21, uzup. 27.11.2026 | Rozstrzygnięcie z 27.11.2026 (MB, recenzje A. Paszki: *Płeć po romsku*, *Od Cygana do Roma*): § 6.1: `Cygan`, `Cyganie`, `Cyganka` dopuszczalne w tekście autora, pismem prostym, bez cudzysłowu i bez obowiązkowego przypisu wyjaśniającego (nazwa w użyciu w dyskursie i w tytułach prac); uchyla ograniczenie do cytatów, tytułów, kategorii źródłowej i autoidentyfikacji. Przekład bez zmian (§ 12.2.6: przypis tłumacza przy pierwszym wystąpieniu). |
 | 1.21, uzup. 01.12.2026 | Rozstrzygnięcie z 01.12.2026 (MB, Ndiaye, edycja przekładu): § 3.5: pierwsza i druga dekada stulecia – słownie (`w pierwszej dekadzie`, `w połowie drugiej dekady XXI wieku`), nie `lata 0.` / `lata 10.`; pozostałe dekady bez zmian (`w latach 20. XX wieku`). |
 | 1.21, uzup. 01.12.2026 (2) | Rozstrzygnięcie z 01.12.2026 (MB, recenzja A. Paszki *Od Cygana do Roma*): § 6.1: `Samudaripen` – termin domyślny redakcji, tylko w tekście redakcji; w tekście autora i w przekładzie – termin autora (`Porajmos`, `Samudaripen`, `Zagłada`), ujednolicana jest wyłącznie pisownia wariantu (`Porrajmos` → `Porajmos`); wszystkie trzy pismem prostym. Dotychczasowy zapis wymieniał trzy nazwy bez wskazania pierwszeństwa. |
+| 1.21, uzup. 01.12.2026 (3) | Rozstrzygnięcie z 01.12.2026 (MB, recenzja A. Paszki *Od Cygana do Roma*: przypisy przepisane w pełnym brzmieniu na granicy stron wróciły po przełamaniu pod przypis poprzedzający): § 7.3: `Ibidem` także na początku strony lub kolumny; uchyla warunek tej samej kolumny i kontrolę po złamaniu (wersja 1.0). Pozostałe ograniczenia § 7.3 bez zmian. |
 
 Zmiany wchodzą w życie od kolejnego tomu. Tomy opublikowane nie podlegają retroaktywnemu ujednoliceniu.
