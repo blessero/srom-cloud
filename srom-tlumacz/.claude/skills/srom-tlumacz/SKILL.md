@@ -65,6 +65,9 @@ later": then collect his decisions, never wait for them, and say which choice th
   up pages and wordings in his own books: each becomes an S-item. **Titles too:** the title of a Polish edition goes in
   only after the BN record (and a second source) confirms it; until then an S-item, never set as if confirmed (Ndiaye
   30.11.2026: *La gitanilla* drafted as „Cyganiątko” in 5 places; BN and the 1976 edition have „Cyganeczka”).
+- **Period quotations** (written before about 1800, any language, no Polish edition): read
+  `references/dawne-teksty.md` and give each one an intake line: genre, Polish register, the words the author's
+  argument rests on, period senses checked in a dictionary, cruxes as S-items.
 - **Names:** group names from the kartoteka (a missing form → a proposed row in the notes sheet and a question in
   `MB-decisions.md`; the kartoteka belongs to srom-kanon and changes only with MB's approval); place
   names from candidates in `sources/prng/`, chosen per passage by chronology, geography and politics, never by a fixed
@@ -109,7 +112,8 @@ for Jacobean / Caroline = „za Jakuba I / Karola I”; *widowiskowy* (= showy) 
 period senses in old quotations: 1617 *abuse* = deceive, *frame* = devise; Ndiaye, MB 28–30.11.2026) or carries a slur (*cygaństwo* ← *cyganić*);
 **reported theses** — a third party's claim in reported speech (German Konjunktiv) keeps a Polish marker (*miał*,
 *podobno*, *jakoby*), so it never reads as the author's; **who renders what** — a sentence saying how someone rendered
-a word credits that person with their word, not with ours.
+a word credits that person with their word, not with ours. **Period quotations**: the re-read list in
+`references/dawne-teksty.md` § 8.
 
 **4a. Second reader (optional)** — a blind comparison with another translation (e.g. an English reading draft) finds
 real errors, but each point is settled against the source before anything changes: a version from the same pipeline
@@ -180,6 +184,7 @@ tracked changes in a `_v<n+1>` copy with a reply to each of his comments (`refer
 - `references/tlumacz-tb-schema.md` — fields, statuses, standing, admission, decision rule, evidence standard
 - `references/tlumacz-decisions.md` — MB's dated termbase and house decisions (append-only)
 - `references/polonizacja.md` — the second pass (polonizacja), § Two passes: rules against over-editing and drift, suspects list, calibration test
+- `references/dawne-teksty.md` — pre-1800 quotations in any language: register by genre, how much to archaise, verse, period senses, dictionaries
 - `references/tlumacz-rasa.md` — race, racialisation and surroundings: per-case decisions, clusters B1–B10, Polish editions
 - `scripts/tlumacz-check_tb.py` — termbase integrity and evidence checks, `--selftest`
 - `scripts/tlumacz-draft_check.py` — draft checks (`<id>`, `--all`, `--selftest`)
