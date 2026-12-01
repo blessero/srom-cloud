@@ -1361,3 +1361,9 @@ wkład do badań romologicznych**,** stanowi połączenie…" (the inserted phra
 in InDesign. Porajmos stays: the author wrote "Porrajmos", the spelling was unified (Kanon § 6.1); no change to Samudaripen.
 Also from K90: the 05:05 PDF (`workspace/_archive/20261130/`) shows notes 5, 13, 18, 22, 27, 31 each opening a page; in the
 16:24 PDF each closes the page before. The retype was right at 05:05; the later reflow made it wrong.
+
+## K92 — [general] Ibidem also at the top of a page: the same-column rule is gone (01.12.2026 17:00)
+Commit `ff59931`; suite SUITE ALL PASS 32/32. MB, 01.12.2026 (Kanon § 7.3, 1.21 uzup. (3)). `_ibidem.jsx` no longer checks
+the layout: on a layout made before today it only puts back an Ibidem an older version retyped in full (`BACK TO IBIDEM`),
+so the rebuild asked for in K90 (b) gives paszko and paszkoroma that script; texts laid out from now on need no Ibidem run.
+Other vol. 19 texts already in InDesign (Bijak, Pahulich): rebuild their `build/` too and MB runs the script once.

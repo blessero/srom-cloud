@@ -806,3 +806,9 @@ SUITE ALL PASS 29/29.
     "marked as checked" (supersedes v1.8).
 - What touches you: in a translation, the date of a web source stays as the original has it; add nothing from the page.
   Please cite "Kanon v1.21" from now on.
+
+## T43 — [general] Kanon v1.21 supplements of 01.12.2026: Ibidem at the top of a page; Samudaripen (for information) (01.12.2026 17:00)
+Commits `2a6b539`, `ff59931`. § 7.3: *Ibidem* whenever the preceding note cites the same work, also at the top of a page or
+column; no check after layout (MB). § 6.1: Samudaripen in the editors' own text, a translator's note included; the
+author's term (Porajmos, Samudaripen, Zagłada) kept in translation, only variant spellings unified (Porrajmos → Porajmos);
+all roman. Nothing to change in delivered translations.
