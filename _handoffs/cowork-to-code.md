@@ -829,3 +829,6 @@ Run with: Sonnet · medium — a reader change plus a test; suite after.
 - 30.11.2026 15:15 status: K88 seen — STATUS.md 30.11.2026 14:39 line already records it.
 - K81 items 4–5: `ws2.json` no longer at the top of Redakcja (nothing to archive); `srom-naczelny` preflight 29/29 → 31/31 still waits for MB's next upload.
 - C69 still open for Code (Sonnet · medium).
+
+## C71 — re K89 [general] status line (01.12.2026 00:20)
+- 01.12.2026 00:20 status: K89 seen — srom-ghostwriting is read from Code's folder like the other srom skills (not installed; nothing to upload). Preflight run from the mounted folder: `SUITE ALL PASS 32/32`, `test_ghostwriting.py` 8/8; HEAD `b35d3aa`, working tree clean. The routing row ("weak draft, edit for the author in rounds → srom-ghostwriting") and the preflight count 29/29 → 32/32 are proposed to MB as an update of the installed srom-naczelny (chat 01.12.2026); open until he saves it. Sonnet · high session; no Code work.
