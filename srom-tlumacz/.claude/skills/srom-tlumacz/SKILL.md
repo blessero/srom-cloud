@@ -1,6 +1,6 @@
 ---
 name: srom-tlumacz
-description: EN→PL scholarly translation for Studia Romologica (SROM), stage TRANS between srom-produkcja's RIP and INJECT, in two separate passes. First pass (any request to translate a text): frozen English source → Polish SROM-MD, notes sheet, queries, quotation sheet, Polish front matter, Word copy; termbase upkeep; the editor's Word master taken back. Second pass, only when MB asks for "polonizacja" (or "szlif językowy", "language pass") of a text, in its own session: native-Polish language pass in parts. Use for translating or re-checking an SROM article from English, Polish terms (termbase, HOUSE rows, race vocabulary, group and place names), Polish editions of quotations, translator's notes; also PL→EN keywords. Triggers: "przekład", "tłumaczenie", "przetłumacz", "TRANS", "termbase", "polonizacja". Not for extraction, building or InDesign (srom-produkcja), house rules (srom-kanon) or metadata (srom-quant).
+description: EN→PL scholarly translation for Studia Romologica (SROM), stage TRANS between srom-produkcja's RIP and INJECT. First pass (any request to translate a text): frozen English source → Polish SROM-MD, notes sheet, queries, quotation sheet, Polish front matter, Word copy; termbase upkeep; the editor's Word master taken back. Separate passes, each only when MB names it, in its own session: "polonizacja" ("szlif językowy", "language pass"), the native-Polish language pass; "retro" ("retro trans", "retro translation", "dawne teksty"), pre-1800 quotations re-checked for period sense and Polish. Use for translating or re-checking an SROM article from English, Polish terms (termbase, HOUSE rows, race vocabulary, group and place names), Polish editions of quotations, translator's notes; also PL→EN keywords. Triggers: "przekład", "tłumaczenie", "przetłumacz", "TRANS", "termbase", "polonizacja", "retro". Not for extraction, building or InDesign (srom-produkcja), house rules (srom-kanon) or metadata (srom-quant).
 ---
 
 # srom-tlumacz — EN→PL translation for Studia Romologica
@@ -152,6 +152,21 @@ tracked changes in a `_v<n+1>` copy with a reply to each of his comments (`refer
    - **State in STATUS.md** (the text's section): parts polished, parts left, stretches MB has edited (protected).
    - A request to translate a text whose first pass is done does not restart it: report the state and how to start
      the second pass. A polonizacja request for a text whose first pass is not done is refused with the state.
+
+## Retro pass: pre-1800 quotations (on request)
+
+In a first pass, period quotations follow `references/dawne-teksty.md` from intake on (step 1). The retro pass is
+for a text whose first pass is done. It runs **only when MB asks by name**: „retro: Ndiaye”, „retro trans”,
+„retro translation”, „dawne teksty” + the text.
+- **A fresh session** reads `references/dawne-teksty.md`, MB's master `<id>_robocza.docx` (imported in a temp dir,
+  never the md by hand), `src/<id>_src.md`, the quotes sheet, the notes sheet and the text's STATUS section.
+- **Scope: the quotations written before about 1800 only**, MB-edited stretches included (he asked for this pass).
+  For each one: the intake line (dawne-teksty § 8), then the re-read list. Prose around the quotations is left alone.
+- **Delivery** as in `references/outputs.md` § Back, step 5: tracked changes (author „Claude”) in the next free
+  `<id>_robocza_v<n>.docx`, never over an existing file or the master. The notes sheet gets one line per change with
+  its note number and reason (sense, period word, archaism, metre, rhyme). Each crux gets an S-item with both readings,
+  and a tracked change only for the reading recommended. Then re-import a copy in a temp dir → `CHECK OK`, and add a
+  line to the text's STATUS section.
 
 ## Terminology (full rule: `references/tlumacz-tb-schema.md`)
 

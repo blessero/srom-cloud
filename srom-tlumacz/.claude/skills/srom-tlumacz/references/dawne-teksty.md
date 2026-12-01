@@ -117,6 +117,7 @@ check the Polish edition's title in BN (*La gitanilla* = „Cyganeczka”, not �
 - **Intake** (step 1), § 2 of the intake, one line per period quotation: date, genre, chosen register (§ 2 above),
   load-bearing words, period senses found (with the dictionary), cruxes (each an S-item).
 - **Draft** (step 2): translate under § 0–5. A crux goes in a `DO SPRAWDZENIA` comment with both readings.
+- **On its own**: the retro pass on request („retro: <text>”), SKILL.md § Retro pass.
 - **Re-read** (step 4), per quotation: senses from the intake applied; load-bearing words recognisable; line count
   equal; rhyme only where the source rhymes; syllables counted for the metre chosen (or free lines on purpose);
   archaisms attested, no stacking, no clashing senses; modern spelling.
