@@ -63,6 +63,8 @@
   /* rights flag, key, hints, § notes, jumps (MB 09.11.2026) */
   .rflag { display:inline-block; font-size:11.5px; font-weight:600; border:1px solid currentColor; border-radius:4px; padding:0 5px; margin-left:6px; color:var(--D); }
   .rflag.E { color:var(--E); } .rflag.F { color:var(--F); } .rflag.C { color:var(--C); }
+  .nocrop { position:relative; display:inline-block; margin-left:6px; font-size:15px; line-height:1; color:var(--C); cursor:help; }
+  .nocrop::after { content:""; position:absolute; left:-2px; right:-2px; top:50%; border-top:2px solid #c62828; transform:rotate(-40deg); }
   .c.need { box-shadow:inset 4px 0 0 var(--D); } .c.need.E { box-shadow:inset 4px 0 0 var(--E); } .c.need.F { box-shadow:inset 4px 0 0 var(--F); } .c.need.C { box-shadow:inset 4px 0 0 var(--C); }
   nav button .cls { margin-right:5px; } nav button small { color:var(--mute); margin-left:3px; }
   #key { padding:0 24px 6px; color:var(--mute); font-size:12.5px; }
@@ -187,10 +189,12 @@ function inView(i) {
   if (view === "none") return !s;
   return true;
 }
-/* rights flag: D, E, F always; C only when no-derivatives (no crop or detail) */
+/* rights flag: D, E, F always; C only for CC ND 3.0 (no "in part" wording: no crop, no detail) shown as a crossed-out pair of scissors.
+   ND 4.0 ("in whole or in part") and ND without a stated version are not flagged (MB 02.12.2026: a plain crop of ND 4.0 is sharing in part; an unversioned ND is taken as not 3.0). Only an explicit 3.0 is marked. */
+const ND3 = /(?<!bez |no |without )\bND(?:\s|-| )*3\.0\b|NoDerivs?(?:\s|-| )*3\.0\b/i;
 function rflag(i) {
   if (RFLAG[i.cls]) return `<span class="rflag ${i.cls}" title="Klasa ${i.cls}: ${CLS_LABEL[i.cls]}">● ${RFLAG[i.cls]}</span>`;
-  if (i.cls === "C" && /(?<!bez |no |without )\bND\b|NoDeriv|-ND\b/.test([i.metryka, i.why, i.holder].join(" "))) return `<span class="rflag C" title="Bez utworów zależnych: nie kadrować">● ND: bez kadrowania</span>`;
+  if (i.cls === "C" && ND3.test([i.metryka, i.why, i.holder].join(" "))) return `<span class="nocrop" role="img" aria-label="ND 3.0: bez kadrowania i detali" title="CC ND 3.0: bez kadrowania i detali (licencja nie dopuszcza „w części”). Przed kadrem zapytać właściciela.">✂</span>`;
   return "";
 }
 const needs = i => !!rflag(i);
@@ -417,7 +421,7 @@ counts(); setOn();
 { const nf = DATA.items.filter(needs).length, nr = DATA.items.filter(i => i.rec).length;
   $("key").innerHTML = `${nr ? `<span class="dot p1"></span><b>główne</b> = muszą iść z tekstem, <span class="dot p2"></span><b>dodatkowe</b> = mocna rezerwa: na start moja propozycja (${nr}); klikaj, żeby zmienić, <b>archiwum</b> chowa kandydata z widoku. ` : `Wybór: <span class="dot p1"></span>główne, <span class="dot p2"></span>dodatkowe, archiwum chowa z widoku. `}` +
     `Zmiany pamięta ta przeglądarka${STORE_OK ? "" : " (<b>tu nie może: ten podgląd nie zapisuje; otwórz plik w przeglądarce</b>)"}; „Kopiuj wybór” → wklej w czacie, a zapiszę go w pliku na stałe. Zdjęcie: kliknij, potem ← → i klawisze 1 / 2 / A.<br>` +
-    `Przyciski klas = filtr praw. ${nf ? `<b>● ${nf}</b> kandydatów wymaga zgody, opłaty, ustalenia praw albo nie może być kadrowanych (ND); reszta jest do użycia od ręki. ` : "Wszystkie do użycia od ręki. "}` +
+    `Przyciski klas = filtr praw. ${nf ? `<b>● ${nf}</b> kandydatów wymaga zgody, opłaty, ustalenia praw albo jest ✂ (ND 3.0: bez kadrowania i detali); reszta jest do użycia od ręki. ` : "Wszystkie do użycia od ręki. "}` +
     `Skróty: n. 36 / przyp. 36 = przypis tekstu · n5 przy skanie = 5. karta skanu · S3-a = inny kandydat tego arkusza (kliknij) · ² = slot drugorzędny` +
     (Object.keys(NOTES).length ? " · § 5 / § 6 = kliknij: zapis z ikonografia.md (wyszukiwania bez wyniku / wątpliwości)." : "."); }
 document.addEventListener("DOMContentLoaded", () => render());

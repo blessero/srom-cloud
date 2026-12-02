@@ -17,6 +17,9 @@ t("template: local thumbnails come from the MINI block, rendered after it loads"
   and html.index("var MINI = {}") > html.index("DOMContentLoaded"))
 t("template: better copy (alt) and also-in fields rendered", "Lepsza kopia:" in html and "Też w:" in html)
 t("template: size toggle and enlarged view", '"duże"' in html and 'id="lb"' in html)
+t("template: no-crop scissors only for ND 3.0 (not ND 4.0, not version-less ND)",
+  'class="nocrop"' in html and "ND3 = " in html and r"3\.0" in html.split("const ND3 = ")[1].split("\n")[0]
+  and "4.0" not in html.split("const ND3 = ")[1].split("\n")[0] and "● ND: bez kadrowania" not in html)
 t("record template: § 7 footnote leads and the zgody.md pointer",
   "## 7. Footnote leads" in rd("assets", "template", "ikonografia.md") and "zgody.md" in rd("assets", "template", "ikonografia.md"))
 rec = rd("assets", "template", "ikonografia.md")
