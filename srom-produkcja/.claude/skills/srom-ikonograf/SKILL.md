@@ -44,7 +44,7 @@ records it. What was weighed and left out goes in § 5, one line with the reason
 | where to search: repositories by tier, query templates, what was tested from Cowork and from Code | `references/sources.md` |
 | rights classes, credits, finding the contact, permission letters (EN; PL/ES/FR on request) | `references/rights.md` |
 | downloads for Cowork runs, done on the Mac (§ Where it runs) | `scripts/pobierz.py`, `scripts/pl.srom.ikonograf-pobierz.plist` |
-| triage and known-item tools (§ Known-item search): OCR page finder for Internet Archive books; bulk Commons thumbnails; contact montages | `scripts/ia_find.py`, `scripts/commons_pages.py`, `scripts/montage.py` (Pillow) |
+| triage and known-item tools (§ Known-item search): OCR page finder for Internet Archive books; bulk Commons thumbnails; contact montages; local receiver for images the browser pane fetches (Gallica) | `scripts/ia_find.py`, `scripts/commons_pages.py`, `scripts/montage.py` (Pillow), `scripts/recv.py` |
 | per-text record and contact sheet (templates) | `assets/template/ikonografia.md`, `assets/template/kontaktowka.html` (the renderer; never copied by hand; gallery hands from `assets/img/`, embedded) |
 | MB's view of a record (sheet's „Zapis” panel, Biurko); Markdown → HTML (no dependencies) | `scripts/ikonografia_view.py`, `scripts/md_html.py` |
 | the contact sheet, built from its rows file (step 5) | `scripts/kontaktowka_build.py` |
@@ -152,7 +152,8 @@ than a missing one. The order that worked, and what failed:
 2. **Brief** (`ikonografia.md` § 1). Slots, each tied to a passage (page or heading + a few words): type (cited
    source, place/map, building, person, event, document/archive, ethnographic image, comparative addition), the idea
    in one line, the angle (documentary / immersive / argument / extension), search terms. Size: the **printed target**
-   stays about **8 images for an average-length article**, more for long ones, about **4** when they supplement what
+   stays about **15 images for an average-length article** (MB 02.12.2026: average vol. 18 articles carry roughly 15;
+   the old 8 was far too low), more for long ones, about **4** when they supplement what
    the author supplied (patterns § 1). What is proposed is about **twice the target**: core slots (≈1.5× the target)
    plus **secondary slots**, marked ², for less obvious angles, comparative material and images that might inspire a
    choice MB had not planned. Mark extensions beyond the text (patterns § 8) as such, and only where the author
@@ -216,7 +217,7 @@ than a missing one. The order that worked, and what failed:
    the last build so that copy is current at once; from Cowork the Mac job makes it within 5 minutes.
    **Proposal and choice** (MB 21.11.2026). Every run ends with a clear proposal on the sheet: `rec` "1" (**główne**,
    green: must go with the text, as many as the text needs, the print target only a guide) and "2" (**dodatkowe**,
-   amber: a short reserve, about 3–8); the record's **§ 0 Na start** holds „Propozycja wyboru” (one line per core pick)
+   amber: a reserve, about 5–15); the record's **§ 0 Na start** holds „Propozycja wyboru” (one line per core pick)
    and at most 3–4 lines „Warto wiedzieć”. **MB reads the record through its view** (`scripts/ikonografia_view.py`, on
    the sheet and in Biurko): § 0, slots with their candidates, § 6, § 4, § 3 once it has rows, § 7, § 5 last; the header,
    § 1 prose and § 2 are the log, for sessions, never shown to him (MB 21.11.2026: „just give me what I need”). MB
@@ -270,10 +271,13 @@ than a missing one. The order that worked, and what failed:
 MB's chosen images (główne + dodatkowe) shown to the author in English, for votes that come back by email. Run with Opus · medium.
 1. Check the picks are recorded: `pick` in `kontaktowka.json` (from MB's „Kopiuj wybór” paste). None recorded → ask MB to paste his choice first.
 2. High-res copies into `work/<id>/ikonografia/author_review/src/` (IIIF `full/2400,/`, Commons `?width=2400`, local print files first;
-   pace as in § Limits), then `sips -Z 2600` → `img/<id>.jpg` and `sips -Z 900` → `img/<id>.t.jpg`.
+   pace as in § Limits; Gallica: `scripts/recv.py`), then `sips -Z` to 2600 → `img/<id>.jpg` and 900 → `img/<id>.t.jpg`, each
+   capped at the file's own long side: `sips -Z` enlarges a smaller file, and the page then shows a blown-up 700 px scan.
 3. `author_review/review.json` in English (shape: `workspace/gen/author_review/build.py` header; example: Pahulich). Per image: the
    author's own sentence quoted from the frozen English source with its note number (never the Polish numbering), maker or `makerLabel`
    "Source" for documents, date, holder, why, what to look at, links. No tiers, rights classes or licences. Order by the article's sections.
+   Ask the author only what no record settles (which of two paintings she means); a date or edition that the holder's record or the
+   cited edition confirms is corrected (standing ruling R1) and told in the letter, not asked on the page (MB 02.12.2026).
 4. `python3 "$W/gen/author_review/build.py" <author_review dir>` → `REVIEW OK n images`; publish `index.html` as a new Artifact with
    `files` = every `img/*.jpg`; MB shares it from the Share menu (public link: no account needed).
 5. Put the URL in `kontaktowka.json` as `review_url`, rebuild the sheet (it shows „Link dla autora”), run `desk_sync.py` and push Biurko

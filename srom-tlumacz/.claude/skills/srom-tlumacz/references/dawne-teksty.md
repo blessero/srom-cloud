@@ -91,8 +91,8 @@ or temperament · *sanguine* = blood-red, the humour · *properties* = qualities
 *promotion* = advancement, preferment · *injury* = wrong, harm (*krzywda*) · *glass* = mirror · *smutty*, *smooty* =
 blackened with soot · *frame* = form, fashion, devise (not *oprawiać*) · *abuse* = deceive · *counterfeit* =
 disguised, feigned · *rogue*, *vagabond* = **legal categories** (Elizabethan vagrancy acts), not just "scoundrel" ·
-*husbandry* = thrift, management · *unhappy*, *unhappily* = unlucky **or** mischievous, roguish, ill-boding: a frequent
-crux, make it an S-item · *gipsy*, *Egyptian*, *moon-men* → kartoteka and Kanon § 12.2.6; „Egipcjanie” (D13) ·
+*husbandry* = thrift, management · *unhappy* (adj.) = unlucky **or** mischievous, roguish; *unhappily* (adv.) = unfortunately, calamitously, to one's
+misfortune (Johnson 1755, Webster 1828; no roguish sense found): a frequent crux, make it an S-item · *gipsy*, *Egyptian*, *moon-men* → kartoteka and Kanon § 12.2.6; „Egipcjanie” (D13) ·
 *Moor*, *Blackamoor*, *negro*, *tawny* → `tlumacz-rasa.md` (D11 (4); 01.12.2026: *negro* next to *Blackamore* →
 „czarny”).
 **French (17th c.)**: *ennui* = torment, despair · *étonner* = stun, thunderstrike · *gêne* = torture · *charme* =
@@ -130,8 +130,8 @@ What this file would have flagged in `ndiaye_pl.md` (for MB to accept or reject)
 - n. 102 *the art to frame* → „oprawiania sztukę”: MB rejected „układania” and kept „oprawiania” (STATUS 01.12.2026
   06:20). Still worth questioning with the evidence: *frame* = form, fashion (§ 6).
 - n. 102 „w którymż”, „byłci wszak”: particles stacked or out of place (§ 3).
-- n. 107 *Unhappily* → „Niestety”: the modern sense only; „na złe”, „złowieszczo” or „figlarnie” are just as
-  possible. Crux, S-item (§ 6).
+- n. 107 *Unhappily* → „Niestety”: the modern sense only; „na złe”, „złowieszczo”, „na nieszczęście” are just as
+  possible (02.12.2026 retro: „Na nieszczęście”). Crux, S-item (§ 6).
 - n. 30 *a counterfeit kinde of roagues* → „fałszywy rodzaj łotrów”: *rogue* is the legal category of vagrant and
   *counterfeit* means disguised ("counterfeit Egyptians"). Something like „rodzaj przebranych włóczęgów” (§ 2, § 6).
 - Good as they are: „zwierciadło” (*Glass*), „dzieło osmalone” (*smooty piece*), „wywieszczyć”, „w pływającym

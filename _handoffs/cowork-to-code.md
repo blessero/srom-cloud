@@ -840,3 +840,17 @@ Run with: Sonnet · medium — a reader change plus a test; suite after.
 - Proofreader copies of paszko and paszkoroma rebuilt from the masters (Errors none). Scripts panel check: none of the four texts' scripts is linked; MB runs `install_scripts.sh` (PAS-103).
 - No Code work. C69 still open for Code (Sonnet · medium).
 - 01.12.2026 22:41 status: K93 (Pahulich marks) — nothing to restore: S1, S8 and S10 were settled and their Word comments deleted on MB's word (30.11.2026; `workspace/srom-produkcja/work/pahulich/pahulich_uwagi.md` § 2, „Komentarze w Wordzie”; S1, S8 in `pahulich_uwagi_log.md`); S11 (Browne) never had a comment and waits on PAH-108. `draft_check` 7≠11 is expected while it counts closed S-marks. K94 seen.
+
+## C73 — Cowork checkup 01.12.2026: K94 status; two small tool items; skill text behind the standing rulings [general/Steiner] (01.12.2026 23:20)
+- 01.12.2026 23:20 status: K94 seen — TIDY.md read; `desk_sync.py --tidy` run here: 1 finding (Pahulich "- MB:" line did not name PAH-110), fixed in STATUS.md.
+- Review: `workspace/reviews/review-01.12.2026.md` (Cowork checkup; suite 32/32 at 18638d3, every text checked on temp copies).
+1. **Skill text still contradicts MB's standing rulings R1–R6 (13.11.2026; STATUS § For the skills, the one line left unticked, "No C-item yet").** srom-tlumacz `SKILL.md` l. 126 (step 5: "one question per call in `MB-decisions.md`"), `references/outputs.md` (the `_uwagi.md` skeleton: "each item that needs MB also gets its question in `MB-decisions.md`"), srom-produkcja `references/stages.md` l. 26 (RIP output: MB's questions in `MB-decisions.md`, i.e. the B-list corrections). Cheapest fix: one sentence at each place pointing to workspace `CLAUDE.md` § Standing rulings (R1–R8: what is settled without an item; what is always asked).
+   Run with: Sonnet · low — three doc lines in three files, no code; the risk is wording that re-opens what R1–R6 settle.
+2. **`srom-produkcja/setup.sh` misreports pandoc on a fresh VM.** It installs 3.8.3 into `~/.local/bin` but line 29 prints the version of the pandoc the shell had already looked up (`/usr/bin/pandoc` 2.9.2.1), so the first run says "pandoc: pandoc 2.9.2.1" though 3.8.3 is in place (seen 01.12.2026 22:56; `which -a pandoc` then: 3.8.3 first). Fix: `hash -r` after the install. Cosmetic, but it reads as a failed setup.
+   Run with: Haiku · low — one line in a shell script; run setup.sh twice to see the line.
+3. **`mutate_keyed.py` on Steiner: 39/40, one MISSED** (note 62, dropping the last of five same-author keys `@hanzal2010b` from a `[@hanzal2004…; @hanzal2010b]` list; the 13.10 log had 38/40, 2 undecidable). A same-author list where only a year (and letter) tells the works apart. Steiner is not in vol. 19, so nothing waits on it; worth a test case in `check.py --keyed` before the next text with such lists.
+   Run with: Sonnet · medium — a check.py rule plus a test; suite after. Low priority.
+
+## C74 — srom-tlumacz dawne-teksty.md: *unhappily* sense corrected [Ndiaye] (02.12.2026 18:54)
+- Files: `srom-tlumacz/references/dawne-teksty.md` (§ 6 one line, § 9 one note). Text only; HANDOFF CONTRACT 35/35 run here. Please commit.
+   Run with: Haiku · low — two text lines in one reference file, no code.

@@ -6,7 +6,7 @@ plus one or two he would not have thought of.
 
 ## Principles
 
-1. **Images are part of the reading.** About 8 for an average-length article, more for long ones; about 4 when they
+1. **Images are part of the reading.** About 15 for an average-length article (MB 02.12.2026, from vol. 18), more for long ones; about 4 when they
    supplement what the author supplied. Each one earns its place by what it shows about the text.
 2. **Immersion is welcome.** Scholarly as SROM is, a justified emotional factor makes history present: add striking,
    dramatic images (people in action, the scene, the protagonists, perpetrators too) to the factual but often visually
@@ -20,6 +20,8 @@ plus one or two he would not have thought of.
    show it: the *Congressional Globe* of 30 May 1866, the *Code noir*, a passenger list to the colonies, an
    interrogation record. Mine the footnotes for these first, and ask the author: an archival historian may hold the
    only usable photograph of a record (Ostendorf's of the 1779 marriage act).
+   **The quoted page before the title page** (MB 02.12.2026, Ndiaye): a page that carries the very sentence the text quotes
+   beats the book's title page or cover, even when the cover looks better; a title page is a reserve or a pair.
 5. **Abstract ideas, documentary images.** In theoretical papers, or papers with important theory, an abstract idea
    can occasionally be depicted, but only through an image with documentary value of its own: the real archive of a
    celebrated institution (NYPL) for Ostendorf's *u-nieobecnianie*, the silence of archives and historians; never a
@@ -92,3 +94,14 @@ Louisiana purchase exposition* (Chicago 1904), LoC copy on Internet Archive, lea
 period books, after the Missouri Historical Society albums and the library catalogues had yielded only the excluded
 portraits. Note for taste: MB's memory said „performing”; the caption says walking to the camp, so the answer was
 reported with that difference first. The fair's „Gypsies” were the people of two concessions (Spanish, Streets of Seville; Egyptian, Streets of Cairo); no source found says they were Romani, and the albums call the Seville dancers „Spanish actors”: say so in any caption (Kanon § 10.1) and keep the open question in § 6.
+
+### Ndiaye, „Black Roma” (vol. 19; picks 02.12.2026, made by Code at MB's request and revised after his notes)
+- Out when the image cannot show what the passage argues: Callot's etching for „pale brunettes” (an etching has no skin
+  colour). In when it shows it plainly: Vouet's two Romani women of different complexion, Régnier's dark fortune-teller.
+- Alternatives of one idea go to print as one pair, the other as the alternative: Cordier's two full figures, or the two
+  heads (the heads put the hair, the bodily mark, at the centre).
+- Visually strong but untied images stay out (Mignard's Kéroualle: the text names no black pages; Rua Nova); an evocative
+  extension with an honest caption may wait in reserve (the Lisbon Chafariz beside the sentence on Spanish dance culture).
+- A `why` once said a gouache showed „an allegory of Africa”; neither the picture nor the article it came from showed or
+  said so. Say where a claim about the picture comes from, and look before writing it.
+- MB asked for a lead only „if it spells out «Entrée des Mores»”: paged the 148-leaf autograph and found the heading (p. 57).
