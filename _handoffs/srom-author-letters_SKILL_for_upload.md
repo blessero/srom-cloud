@@ -69,6 +69,15 @@ Always: "with full credit and the DOI"; if a publisher may hold rights: "If [Pre
 
 ## 5. Follow-up letter (after a yes, or mid-thread)
 
+**Shape of a follow-up (MB's sent Ndiaye letter, 02.12.2026; model: `srom-produkcja/work/ndiaye/ndiaye_listy-do-autorow.md`). This overrides § 3 and the "not clipped or telegraphic" line of § 4 for a second or later letter.**
+- One opening line, no who-we-are: "Your text is nearly ready to be designed up, just a few things that need your feedback, if I may."
+- Bullets are fragments, label first: "Keywords we suggest: …", "Two dates: X is dated 1662 in the text and cited from a 1657 edition in note 40 – which is right?", "Small slips corrected in the translation: …". Note numbers, an en-dash, a yes/no question. Cut "could you correct or approve", "our translator proposed", the reason behind a query, speculative asides, edition hypotheses.
+- Record corrections ride in the "slips" bullet, one clause each, no table. A query may end self-deprecating ("or are we indeed wrong?").
+- After the bullets, one plain paragraph on how we translated and which footnotes cover a discrepancy (e.g. Boy-Żeleński's names, "Cyganie" for Égyptiens). Facts only.
+- Author note: English only, "approve or correct/expand … from what is public"; no Polish draft, no "cut or replace" paragraph.
+- Illustrations last and optional, honest numbers ("Still at 40 (out of 15 or slightly more…), many are alternatives"), "I understand you may not have time"; instructions sit on top of the review document, not in the email.
+- Repeat nothing from the first email (intro, thematic-part sentence, CC BY line, volume offer). Their absence from a sent letter is not a cut by MB: ask or check the record before inferring an edit. Put "not repeated" in the file header.
+
 **Read the thread first.** Before a second letter, ask for (or read) the exchange since the first one: the draft must fit where the correspondence now stands, not the plan of weeks ago (Davis 22.11.2026: the old letter 2 thanked them "for agreeing" when they had not yet agreed, asked CC BY consent MB had since waived, and repeated the petition already sent). Do not repeat what an earlier letter said; do not reopen what Michał has settled in his own reply (licence, deadline).
 **Once on first-name terms** (they sign with first names): "Dear Sacha and Johanna", sign "Best wishes, Michał", lighter and conversational, still full sentences.
 **When the authors have not decided yet** (time, workload): say plainly that nothing in the letter is a condition or needs an answer now, and that it is sent so they can judge the work; most points are already settled on our side.
