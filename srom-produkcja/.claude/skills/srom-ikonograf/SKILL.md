@@ -116,7 +116,10 @@ than a missing one. The order that worked, and what failed:
    fetch tool; it returns JSON (`identifier`, `page_num`, a highlighted snippet per hit). Control: `"Spanish Gypsies on the Pike"`
    returns `jacksonsfamousph01jack` and `jacksonsfamousph00jack` (two LoC copies of the book). It finds exact phrases in the OCR
    only, so use it as a pre-filter once step 2 has given the period's phrase; `ia_find.py` still gives the leaf and saves the
-   page. Not reachable by curl from Cowork's shells (archive.org is off the allowlist there); from Code on the Mac: untried.
+   page. Not reachable by curl from Cowork's shells (archive.org is off the allowlist there); from Code on the Mac it works by curl (tested 02.12.2026; add `&hits_per_page=60`; each hit has `identifier`, `year`, `title`,
+   `page_num` and the highlighted snippet). Beyond known items it finds **period pictures of a subject**: the subject's period
+   phrase over the periodicals hits exhibition reviews, adverts and illustrated weeklies that name the picture (Tittel S14-e:
+   „a Lincolnshire gang” → Macbeth's 1876 painting → its engraving in *The Graphic*).
    An item's catalogue data (LCCN, OCLC, copyright note, IA's `call_number` field, a bare number such as `6315092`, which
    is not a classification mark: the library's own record has the call number) is at `https://archive.org/metadata/<id>/metadata`, also by the Exa fetch tool.
 4. **Albums of original prints (Missouri Historical Society, 867 pages on Commons) have handwritten captions: no OCR,
@@ -148,7 +151,9 @@ than a missing one. The order that worked, and what failed:
    nothing they already logged as failed. An image another text already proposes is **proposed again** where it fits
    this text, with `also` on the contact sheet ("Tittel S1-a"; another edition or page of the same work too, saying
    so) and the same note added to the other sheet: MB decides which text it serves better (MB, 24.10.2026). Once he
-   has chosen it for one text, the other sheet's row says so.
+   has chosen it for one text, the other sheet's row says so. If he keeps it in both for now, both rows say so in `hint`
+   and `also` („w obu do decyzji”) and the choice goes to MB as a decision item: it must never reach print in both
+   (Tittel S5²-b / Pahulich S2-j, 02.12.2026).
 2. **Brief** (`ikonografia.md` § 1). Slots, each tied to a passage (page or heading + a few words): type (cited
    source, place/map, building, person, event, document/archive, ethnographic image, comparative addition), the idea
    in one line, the angle (documentary / immersive / argument / extension), search terms. Size: the **printed target**
@@ -223,7 +228,9 @@ than a missing one. The order that worked, and what failed:
    § 1 prose and § 2 are the log, for sessions, never shown to him (MB 21.11.2026: „just give me what I need”). MB
    clicks główne / dodatkowe / archiwum on the cards or in the gallery (← →, keys 1 / 2 / A); his clicks live in his
    browser until he pastes „Kopiuj wybór” in a chat, then write them into the rows as `pick` ("1", "2", "x" archive,
-   "0" no tier) and the chosen images into § 3. The sheet's „Zapis” button shows the whole `ikonografia.md` beside it.
+   "0" no tier) and the chosen images into § 3. Check the paste against his earlier rulings (rows' `also`, the record's
+   § 0) and flag what it leaves out (Tittel S8-a, 02.12.2026). When he calls his picks tentative and asks for a judgement,
+   keep them as `pick` and put the revised proposal in `rec`, so the sheet shows both side by side. The sheet's „Zapis” button shows the whole `ikonografia.md` beside it.
    **Metryka draft** per candidate (`metryka` field), by Kanon § 10.3 from the data already on the row (no extra
    lookups): it shows MB what the caption would carry and catches a missing holder or shelfmark early. It is a draft,
    unchecked; the sheet labels it so.
@@ -233,7 +240,10 @@ than a missing one. The order that worked, and what failed:
    broken one twice before dropping it: Internet Archive renders page images on demand and can take over 5 s
    (q-stlouis1904's S1-a counted as broken once and loaded on the second count, 26.10.2026). Open the key
    pages (a cited source's title page, the quoted page) at size, in a montage of thumbnails if there are many, to see
-   that each shows what its row says: a scan's first leaf is often a cover or a blank.
+   that each shows what its row says: a scan's first leaf is often a cover or a blank. An album or a book of plates is shown
+   by its best inner image, never its cover: page through it before writing the row (Tittel X1²-d: a cover hid 37 plates
+   of named portraits, one of them the woman already on the sheet). A thumbnail made by hand (two halves joined, a PDF page)
+   goes in `miniatury/<id>.jpg`; the build picks it up for a row with no `thumb`.
 6. **The register** (`ikonografia.md` § 3): one row for every image going to print, whatever its origin: an image MB
    chose from the sheet, one the author sent, one MB brought, one found elsewhere (origin column). Per image: `Il. n`
    (once the order is known), file name `<id>_il<nn>_<slug>.<ext>` in `pliki/`, the rights class, the permission

@@ -19,6 +19,8 @@ Each build takes the renderer from the skill's current template, writes `kontakt
     getty:<uuid>              media.getty.edu IIIF, `!700,700`
     mini:<url>                downloaded once to miniatury/<id>.jpg (browser User-Agent: some servers send curl a
                               placeholder), 800 px, embedded; from Cowork use a `miniatura` row in pobierz.tsv instead
+    (any row)                 a row with no `thumb` takes miniatury/<id>.jpg when that file exists (a hand-made
+                              local thumbnail: two microfilm halves joined, a page rendered from a PDF)
 Checks: duplicate ids, a slot not in `slots`, an unknown class or `src` kind stop the build (exit 1); rows without a
 thumbnail, holder or metryka are listed. The metryka stays hand-written (Kanon § 10.3 needs technique and Polish date
 forms the fields do not carry); the build only reports where it is missing.
@@ -57,7 +59,12 @@ def q(name):
 
 
 def resolve(item, d, info):
-    """Fill thumb/full/page/size from src; return an error string or ''."""
+    """Fill thumb/full/page/size from src; return an error string or ''.
+    A row with no thumbnail of its own takes miniatury/<id>.jpg when that file exists (a hand-made local
+    thumbnail, e.g. two microfilm halves joined: Tittel S14-e, 02.12.2026), whatever its src."""
+    local = d / "miniatury" / f"{item.get('id')}.jpg"
+    if not item.get("thumb") and local.exists():
+        item["thumb"] = f"miniatury/{local.name}"
     src = item.get("src", "")
     if not src:
         return ""

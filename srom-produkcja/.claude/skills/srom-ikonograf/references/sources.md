@@ -30,6 +30,11 @@ Internet Archive notes (tested from Code): a periodical volume is found by its `
 `leafNum` in `<id>_page_numbers.json`: open the page and read its printed number before citing it; the OCR text
 (`<id>_djvu.txt`) finds the passage. Covers: `https://archive.org/services/img/<id>`. Lending-library items (`…0000…`
 ids) answer 403 to search-inside: check a cited monograph's list of plates in the browser.
+Periodicals filmed for the „sim_” collections (`sim_harpers-bazaar_1876-08-19_9_34`, *The Leisure Hour*, *Athenaeum*, *Spectator*) are
+free to download, with OCR: good for finding and dating an engraving, poor for print (microfilm, dark, a double page split by the
+gutter: join the two leaves to look). Page images take any width (`page/n<k>_w1600.jpg` worked, 02.12.2026). *The Graphic*
+(1869–1932) was not found on Internet Archive: Look and Learn sells high-resolution scans of all its illustrations (1870–1902;
+licence fee, class D; its pages refuse curl), HathiTrust and Google Books hold the volumes (MB's Chrome).
 Search inside one item (tested, Tittel run): `https://<server>/fulltext/inside.php?item_id=<id>&doc=<doc>&path=<dir>&q=<word>`
 (`server` and `dir` from `https://archive.org/metadata/<id>`, `doc` = the name of its `_djvu.xml` file without that
 ending) returns the matching leaves with a snippet: the fastest way to the page a footnote cites. The leaf it gives
@@ -163,7 +168,7 @@ holder's own resize service for it; nothing is downloaded and no tokens are spen
 |---|---|
 | IIIF (BSB, MPG dlc, MDC, ÖNB `iiif.onb.ac.at/images/ABO/<id>/<page>/…`, Wellcome, e-codices, Gallica) | `…/full/700,/0/default.jpg` (ÖNB: `native.jpg`); `!800,800` for tall pages |
 | Internet Archive page | `https://archive.org/download/<id>/page/n<k>_w700.jpg` (`services/img/<id>` is a small cover: use a page) |
-| Wikimedia Commons | `https://commons.wikimedia.org/wiki/Special:FilePath/<file>?width=960` (resolves by name and redirects to the standard thumbnail: no hand-built hash path, which is easy to get wrong), or `…/commons/thumb/<a>/<ab>/<file>/960px-<file>`: Commons serves only standard widths (500 and 960 work; 700 is refused and 330 is too small, tested 24.10.2026); a file narrower than 960 px: the original URL |
+| Wikimedia Commons | `https://commons.wikimedia.org/wiki/Special:FilePath/<file>?width=960` (resolves by name and redirects to the standard thumbnail: no hand-built hash path, which is easy to get wrong), or `…/commons/thumb/<a>/<ab>/<file>/960px-<file>`: Commons serves only standard widths (500 and 960 work; 700 is refused and 330 is too small, tested 24.10.2026; 1280 works, 1600 and 1800 return an error page, 02.12.2026); a file narrower than 960 px: the original URL. A page of a PDF or DjVu on Commons (an album, a book): `https://thumb.wikimedia.org/wikipedia/commons/thumb/<a>/<ab>/<file>/page<N>-1280px-<file>.jpg` (the path from `prop=imageinfo&iiurlparam=page1-500px`) |
 | loc.gov | `…v.jpg` (about 1024 px), not `…t.jpg` or `_150px` |
 | Europeana | the thumbnail API stops at `w400`: use the provider's own image (`edmIsShownBy`) as below. A thumbnail of exactly 293×293 px is Europeana's placeholder, not the image (Polona and some culturalia items): blank it |
 

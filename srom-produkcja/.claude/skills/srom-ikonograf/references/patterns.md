@@ -12,6 +12,13 @@ plus one or two he would not have thought of.
    dramatic images (people in action, the scene, the protagonists, perpetrators too) to the factual but often visually
    flat material. Where a text is short on substance, they can carry more of the page (Gontarek), but that is the
    exception, not the model.
+   **In a text made mostly of documents and printed pages** (Tittel: Kant's and Marx's pages, edicts, Acts), a visually
+   striking image that is still tied to the text (a woodcut, an engraved scene, a police photograph) weighs more in the
+   choice than it would elsewhere: valuable pages are what counts, but page after page of print gets dull (MB 02.12.2026).
+   Relevance still comes first; striking alone never qualifies.
+   **Portraits of authors and thinkers** (Kant, Marx, Biester) are of little use on their own; they earn a place only
+   when the image puts them in a context the text discusses: Doerstling's *Kant and his table companions*, with Kraus at
+   the table, over a bare portrait of Kant (MB 02.12.2026).
 3. **Licentia poetica, truthful caption.** An image from another moment or a neighbouring place is acceptable when it
    shows the thing more strongly: the Admiralicja damaged in 1939 with German soldiers beside it, for the fighting of
    1944; insurgents in Śródmieście, for Ochota. The caption always states the real date and place (Kanon § 10.1);
@@ -22,6 +29,11 @@ plus one or two he would not have thought of.
    only usable photograph of a record (Ostendorf's of the 1779 marriage act).
    **The quoted page before the title page** (MB 02.12.2026, Ndiaye): a page that carries the very sentence the text quotes
    beats the book's title page or cover, even when the cover looks better; a title page is a reserve or a pair.
+   **A quotation that runs across a page break is one image** (MB 02.12.2026, Tittel): the bottom of one page and the top
+   of the next, cropped to the passage, set as one figure. Before proposing it, check in the OCR (`_djvu.txt`, with its
+   page numbers) that the two pages follow each other and where the passage starts and ends: Tittel's S11-b (p. 719) was
+   paired with p. 721, but the text running on from 719 is on 720; „Zigeunerthum” is the last line of p. 685 and its
+   sentence ends on 686. Two sides of one leaf (pp. 213/214) can be joined the same way.
 5. **Abstract ideas, documentary images.** In theoretical papers, or papers with important theory, an abstract idea
    can occasionally be depicted, but only through an image with documentary value of its own: the real archive of a
    celebrated institution (NYPL) for Ostendorf's *u-nieobecnianie*, the silence of archives and historians; never a
@@ -43,6 +55,11 @@ plus one or two he would not have thought of.
    African, details of paintings showing how differently artists coloured Roma (La Tour, Hals, Rousseau). Few,
    grouped on one page or spread, with long analytic captions. Propose them as a separate, marked group; never as
    the bulk of a brief.
+   **Extensions also tell the reader what the article had no room for** (MB 02.12.2026): illustrations both illustrate the
+   text and, within a strict radius of relevance, extend it. Tittel's Marx section turns on the agricultural gangs but
+   says nothing of the 1867 Agricultural Gangs Act, the state's answer, that same summer, to the very report Marx quotes:
+   its first page, with „Gangmasters hire Children, Young Persons, and Women” in the preamble, is such an extension.
+   The tie must still be one a reviewer could check (the same people, law or event, in the period discussed).
 9. **Compositions.** Pairs and sets that are read together on one page (*Po lewej / Po prawej / Od lewej*); details
    cut from paintings; a map cut from a larger sheet. Look for sets that compare (the same subject by different
    hands, the same classification in two empires).
@@ -105,3 +122,17 @@ reported with that difference first. The fair's „Gypsies” were the people of
 - A `why` once said a gouache showed „an allegory of Africa”; neither the picture nor the article it came from showed or
   said so. Say where a claim about the picture comes from, and look before writing it.
 - MB asked for a lead only „if it spells out «Entrée des Mores»”: paged the 148-leaf autograph and found the heading (p. 57).
+
+### Tittel, *Politische Theorie des Antiziganismus*, ch. 2 (vol. 19; re-evaluated 02.12.2026 under the ≈15 target)
+- MB's first picks were „not thought hard”, with his reasons in chat; the revision weighed both: his picks as `pick`,
+  the proposal as `rec`, on one sheet. His paste left out an image he had ruled on that morning on another sheet (S8-a,
+  „print it only here”): check a paste against the earlier rulings in the rows' `also` and the record.
+- The period image he asked for (a gang in the 1860s) came from the full-text search of period periodicals, not from
+  image catalogues: the phrase „a Lincolnshire gang” hit 1876 exhibition reviews naming Macbeth's painting, then the
+  wood engraving after it in *The Graphic* (15.07.1876) and its reprint in *Harper's Bazar*. An 1867 advertisement in the
+  same search named a lost full-page engraving („Cassell's Paper”, No. 29): recorded as a lead.
+- An album shown by its cover (Durheim's *Heimathlose*, 1853) hid 37 plates of named portraits; one plate held the very
+  woman whose photograph was already a candidate, and the photograph and its lithograph became a pair.
+- One image fitting two texts (the Gießen execution plate: Tittel and Pahulich) stays in both sheets until MB decides,
+  with a note on both rows and a decision item (TPA-121); it must not reach print twice.
+

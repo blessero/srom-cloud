@@ -144,6 +144,10 @@ os.makedirs(os.path.join(rec, "miniatury")); open(os.path.join(rec, "miniatury",
 kb(rec, "--outputs", o3); r = kb(rec, "--outputs", o3); s3 = open(h, encoding="utf-8").read()
 t("build: every rebuild embeds miniatury/*.jpg, once each (a rebuild can no longer drop them)",
   r.returncode == 0 and s3.count('MINI["miniatury/S1-a.jpg"]') == 1, r.stderr)
+by3 = {i["id"]: i for i in sheet_data(h)["items"]}
+t("build: a row with no thumbnail of its own takes miniatury/<id>.jpg when it exists (Tittel S14-e, 02.12.2026)",
+  by3.get("S1-a", {}).get("thumb") == "miniatury/S1-a.jpg" and by3.get("S2-d", {}).get("thumb") == "https://example.org/given.jpg",
+  {k: v.get("thumb") for k, v in by3.items()})
 t("build: MB's copy refreshed in 2. Output/Kontaktowki (--outputs)",
   open(os.path.join(o3, "Kontaktowka - X1.html"), encoding="utf-8").read() == s3)
 before = open(h, encoding="utf-8").read()
