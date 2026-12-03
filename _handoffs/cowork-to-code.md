@@ -854,3 +854,9 @@ Run with: Sonnet · medium — a reader change plus a test; suite after.
 ## C74 — srom-tlumacz dawne-teksty.md: *unhappily* sense corrected [Ndiaye] (02.12.2026 18:54)
 - Files: `srom-tlumacz/references/dawne-teksty.md` (§ 6 one line, § 9 one note). Text only; HANDOFF CONTRACT 35/35 run here. Please commit.
    Run with: Haiku · low — two text lines in one reference file, no code.
+
+## C75 — Knowledge base § Editorial team (Artur Paszko joins the Redakcja); status lines re K95–K99 [general] (03.12.2026 03:19)
+- Files: `srom-kanon/references/SROM_knowledge_base.md` (new § Editorial team, before § Structure and peer review). Text only; SUITE ALL PASS 32/32 run here after the change. Please commit.
+   Run with: Haiku · low — commit one reference file, no code.
+- 03.12.2026 03:19 status: K95 seen (STATUS § For the skills already ticked). K96 seen (its STATUS line taken in by K99.1). K97 seen — K97.1 Ndiaye ikonografia line applied in STATUS.md by Cowork. K98, K99 seen; K99.3: Cowork wrote a targeted push, not a full one (STATUS hand-off log 03.12.2026); a full push is still owed.
+- Code: `_handoffs/code-to-cowork.md` has K99 uncommitted (git status, 03.12.2026); commit it with this item.

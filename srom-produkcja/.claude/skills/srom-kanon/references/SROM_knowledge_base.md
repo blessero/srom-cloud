@@ -44,6 +44,24 @@ them. Update here, with the date. Facts confirmed by MB 03.10.2026 03:40.
   artefacts from the 1990s, the permanent Roma history exhibition). Provenance only: never in masthead or application
   metadata.
 
+## Editorial team (Redakcja)
+
+As on the site's Redakcja page (https://studiaromologica.pl/redakcja/, read 03.12.2026), names without degrees:
+Adam Bartosz — redaktor naczelny; Marcin Szewczyk — zastępca redaktora naczelnego; **Artur Paszko** — redaktor tematyczny
+(polityka publiczna) / Subject Editor (Public Policy) (MB, 03.12.2026; site updated); Natalia Gancarz — sekretarz redakcji; Michał Bartosz — redaktor prowadzący, tłumaczenia. Rada Naukowa:
+Huub van Baar (Amsterdam), Kimmo Granqvist (Sztokholm), Emilia Kledzik (Poznań), Elena Marushiakova (Sofia), Tatiana
+Podolinská (Bratysława). Reviewer lists: that page (Marushiakova's name corrected there by MB, 03.12.2026).
+- **Artur Paszko joined the Redakcja** (MB, 03.12.2026; on the site already, nowhere else yet). Dr (nauki
+  humanistyczne), Kraków; cultural studies and pedagogy at the Jagiellonian University; public-sector and regional-
+  development posts (MB's note, 03.12.2026; not checked against a catalogue). Already on the site as internal reviewer
+  for „Polityka polska” („dr Artur Paszko”), and author of two Part III reviews in vol. 19 (PAS, PAR), written before
+  he joined: Part III is not peer-reviewed, so no conflict to declare. Google Scholar `-GmBRyQAAAAJ`;
+  independent.academia.edu/ArturPaszko.
+- **Where the team must be current when the time comes:** the vol. 19 masthead (stopka redakcyjna, InDesign) — add
+  Paszko with his title; any editorial-board list in an application (ERIH+, DOAJ, ministry list, Ministry of Interior
+  grant); the Kodeks / policy pages if they name the team; his contributor note in vol. 19 if the volume prints notes
+  on authors. Crossref deposits do not carry the editors.
+
 ## Structure and peer review
 
 - **Part I–II:** scholarly articles, **peer-reviewed** (a minimal but genuine double-blind procedure).
