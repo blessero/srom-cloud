@@ -101,7 +101,8 @@ Leave out `--refs <id>_refs_tlum.json` while the translation adds no citation. L
 one by one.
 
 **4. Re-read against the source**, paragraph by paragraph (the error classes measured in the blind baseline):
-number and agent; negations, dates, figures; quotation boundaries exactly as the author's — never re-cut; a quotation
+number and agent; negations, dates, figures; qualifiers (*nur, noch, selbst, so … wie möglich*: each keeps a Polish
+home, but a plain negation needs no added „żaden”; MB 04.12.2026); quotation boundaries exactly as the author's — never re-cut; a quotation
 from another article of the same volume takes that article's Polish; modality never rewritten to avoid a gendered
 form; declined names in the right gender; titles of works translated at first mention (§ 4.3) and set per § 3.4; HOUSE
 terms applied (count them, and their `avoid` forms); every term chosen by the author kept apart (Gypsy ≠ Roma, § 12.2.6).

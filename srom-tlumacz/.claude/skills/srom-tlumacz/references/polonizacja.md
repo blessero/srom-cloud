@@ -68,7 +68,10 @@ The rules below exist to stop both.
    `_v<n+1>` copy, before any further pass. **Also read each changed sentence against the English for sense**, the
    errors a restructuring brings in: a negation lost („nie były rzadkością” → „należały do rzadkości”), a number or
    decade changed (mid-1610s → „pierwszej dekady”), a relative pronoun re-attached to another noun („która” →
-   the crew, not the girl), a qualifier dropped („w Anglii”), a verb or the main clause gone after a clause was
+   the crew, not the girl), a qualifier dropped („w Anglii”; *so viele wie möglich* → „największą” for „jak
+   największą”; MB 04.12.2026: check every qualifier against the source, restore it where the sense needs it, leave it
+   out where Polish says it anyway: a plain negation needs no added „żaden”, *keinen Ausweg* = „nie pozostawiały
+   wyjścia”, „żadnego” would be *keinerlei*), a verb or the main clause gone after a clause was
    rebuilt (Ndiaye ¶ 24–49, 30.11.2026: six such in one round). Fix them as tracked changes too, and list them first in
    the reply, apart from the slips: MB has to see them.
 
@@ -102,6 +105,14 @@ Polish markers: warto zauważyć | warto podkreślić | co istotne | istotne | c
   the reading she supports; when both readings converge, a „co” referring to the whole clause keeps both.
 - **Echoes and inconsistency:** one rendering per event or concept within a paragraph („wypędzenie”, not
   „wygnanie” then „wypędzenie”).
+- **Names repeated as subjects** (MB 04.12.2026; bad style, common in the sources too: „Kant … Kant … Kant”):
+  Polish carries a continuing subject in the verb alone, or in „on/ona” when the subject switches back to the person.
+  Cut the repeat only where the sentence gains and the referent stays plain. Keep the name when another person of the
+  same gender is in play (Kant and Grellmann, Marks and Malthus), right after a quotation (a pronoun catches its last
+  noun), and where the name marks reported speech („jak twierdzi Marks”). A pronoun needs a noun to point to: an
+  adjective made from the name („kantowska interpretacja”) is none, so rebuild that sentence („…jak pozycję
+  „cyganów” interpretował Kant. Podkreślał on…”) or keep the name. Class *echo*; in a round after MB's edit only when
+  he asks for it.
 - **Register is MB's, not the pass's.** Register and synonym lifts (≈30 of MB's edits on pp. 42–44: nie sposób,
   stanowi, bądź, tym samym…) stay out of the pass: that is where the 10.11.2026 pass over-edited. The gap is
   recorded, not to be "fixed" later (MB 15.11.2026, PAH-104).
