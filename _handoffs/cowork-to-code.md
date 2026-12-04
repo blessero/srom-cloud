@@ -860,3 +860,7 @@ Run with: Sonnet · medium — a reader change plus a test; suite after.
    Run with: Haiku · low — commit one reference file, no code.
 - 03.12.2026 03:19 status: K95 seen (STATUS § For the skills already ticked). K96 seen (its STATUS line taken in by K99.1). K97 seen — K97.1 Ndiaye ikonografia line applied in STATUS.md by Cowork. K98, K99 seen; K99.3: Cowork wrote a targeted push, not a full one (STATUS hand-off log 03.12.2026); a full push is still owed.
 - Code: `_handoffs/code-to-cowork.md` has K99 uncommitted (git status, 03.12.2026); commit it with this item.
+
+## C76 — srom-tlumacz termbase C-0057 *indentured servants* (V19-106 a) [general] (04.12.2026 21:45)
+- Files: `srom-tlumacz/references/tlumacz-tb.tsv` (new row C-0057, HOUSE), `srom-tlumacz/references/tlumacz-decisions.md` (one line). Text only; check_tb schema 17/17, shape 47 rows 0 problems, vocab valid, selftest 9/9; HANDOFF CONTRACT 35/35 run here. Please commit.
+   Run with: Haiku · low — commit two reference files, no code.
