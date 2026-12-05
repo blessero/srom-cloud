@@ -80,6 +80,15 @@ later": then collect his decisions, never wait for them, and say which choice th
   source. A credit with data the register lacks: a notes-sheet row, not a guess.
 - **Doubts in the source** (a wrong date, page, name, a garbled reference): list them with what you would do; never
   correct silently (§ 12.2.8).
+- **Weigh before writing it up** (MB, 05.12.2026, Tittel). Decide what a discrepancy is before choosing how much it
+  gets. An obvious slip, a whole word included, where the right sense is beyond doubt (*die Flucht des Herrn aus
+  Ägypten* for *nach*): rendered right, a slips line for the author, no note (§ 12.2.8, third bullet). A deviation that
+  leaves the author's point standing (her paraphrase of a chronicle slightly off): nothing. Only what bears on the
+  argument earns a note of ours, checked at source, with a short pointer (work, year, page), no apparatus beyond
+  what a reader needs to find it.
+- **Tone of a note that adds to or disagrees with the author** (MB, 05.12.2026): a gloss or curiosity that extends her
+  text opens „Można zauważyć, że…” / „Warto dodać…”; a gentle correction opens „Należy zauważyć, że…”. Never a bare
+  verdict that reads as collapsing her argument.
 
 **2. Draft** — `<id>_pl.md`, `<id>_front_pl.md`, `<id>_refs_tlum.json`, `<id>_pytania_tlum.csv`, `<id>_quotes.tsv`,
 notes in the text's one notes sheet, workspace `srom-produkcja/work/<id>/<id>_uwagi.md` (format: srom-produkcja `references/uwagi.md`); formats in `references/outputs.md`. Paragraph for paragraph; tokens and markers untouched;
