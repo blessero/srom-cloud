@@ -71,6 +71,9 @@ every line in its **Pass** row is printed (and the manual reads are done), and f
 
 ## 4. InDesign import — layout and PDF (MB, on his Mac; `references/indesign.md`)
 
+- **Image tagging (optional, when MB asks):** a fresh InDesign file with a marker where each picked image goes,
+  built by `image_tags.py` → `TAGS OK` (`references/image-tagging.md`); MB places the images.
+
 - **Input:** `build/<stem>.docx` and its `.jsx` scripts, the template `indesign/SROM_szablon_v3.idml` (saved as .indt),
   the Word-import preset "SROM – pandoc". The scripts reach InDesign's Scripts Panel with
   `sh tools/install_scripts.sh <build dir>` (this repository, Mac only).

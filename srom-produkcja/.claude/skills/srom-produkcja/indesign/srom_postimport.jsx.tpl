@@ -83,6 +83,8 @@ function scanParas(paras, where, st) {
 
 function selectedStory() {
   // text cursor or text frame selected -> that story; nothing usable selected -> null
+  // headless run on SROM_RUNDOC: the selection may sit in another open document (06.12.2026)
+  if (typeof SROM_RUNDOC !== "undefined") { return null; }
   try {
     if (app.selection.length) {
       var x = app.selection[0];
