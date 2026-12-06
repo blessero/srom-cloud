@@ -1408,3 +1408,4 @@ Suite SUITE ALL PASS 32/32 (test_check 110/110).
 1. New (commit 42c7003; SUITE ALL PASS 33/33): "assets / illustrations / photo tagging" = a fresh InDesign file of an article, no images, a marker `{tier code}` + square where each picked image goes. srom-produkcja `references/image-tagging.md`; `scripts/image_tags.py` (spec `work/<id>/sklad/tags.json`; `--check` runs anywhere, the build needs InDesign on the Mac). It never overwrites an .indd.
 2. Fixed with it: `_postimport.jsx` run headless could read the document the editor had open (it followed the cursor).
 3. The Pahulich and Tittel PTA files of 05-06.12 were made with per-article scripts in `srom-produkcja/work/{pahulich,tittelpta}/sklad/_work/uklad/`, now superseded: do not run them (Tittel's would overwrite MB's working file).
+3. Correction (06.12.2026 02:18): the image-tagging commit is 304a719, not the hash in point 1.
