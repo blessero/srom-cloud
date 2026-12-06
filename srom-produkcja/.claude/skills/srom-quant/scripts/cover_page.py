@@ -389,7 +389,7 @@ def header(pen, row):
     tr = translators(row)
     if tr:
         extra += p(*META, lab("Tłumaczenie", red=False) + esc(", ".join(tr)))
-    if row.get("is_translation") == "TAK" and (row.get("original_title") or row.get("original_source")):
+    if row.get("is_translation") == "TAK" and (row.get("original_source") or row.get("original_doi")):   # Kanon § 12.2.9: no first publication, no line
         od = row.get("original_doi", "")
         od = f"https://doi.org/{od}" if od and not placeholder(od) else ""
         orig = ", ".join(x for x in (ital(esc(row.get("original_title"))) if row.get("original_title") else "",

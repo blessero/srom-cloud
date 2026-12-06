@@ -445,6 +445,36 @@ t("cover_page: translation → translator, Pierwodruk linked to the original's D
                         "Użycie niekomercyjne – Bez utworów zależnych 4.0 (CC BY-NC-ND 4.0)"))
   and {"https://doi.org/10.3828/rs.2024.3", "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pl"} <= {l.get("uri") for l in d6[0].get_links()}
   and cite_y(d6[0]) <= cv.CITE_BOTTOM + 1, r.stdout + r.stderr + t6[:800])
+# Kanon § 12.2.9 (06.12.2026): an original sent to us in another language, first published in our translation:
+# is_translation=TAK, original_title in its language, original_source/original_doi empty, English title ours.
+# No „Pierwodruk” on the cover (PDF or IDML), no isTranslationOf; language="en" on the original title only for an English one.
+o9 = crow(7, is_translation="TAK", original_title="Los gitanos de Andalucía", title_en="The Gitanos of Andalusia")
+o9en = crow(8, is_translation="TAK", original_title="Roma in Poland", title_en="Roma in Poland and in Europe")
+o9dir = tempfile.mkdtemp(dir=os.path.dirname(cdir)); o9p = os.path.join(o9dir, "m.csv")
+with open(o9p, "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=ccols); w.writeheader(); w.writerows([o9, o9en])
+r = subprocess.run([sys.executable, CV, o9p, "SROM-19-2026-007", "--out", o9dir], capture_output=True, text=True)
+p9 = os.path.join(o9dir, "SROM-19-2026-007_okladka.pdf")
+t9 = flat(pymupdf.open(p9)[0]) if r.returncode == 0 and os.path.exists(p9) else ""
+_ci = importlib.util.spec_from_file_location("cover_idml", os.path.join(os.path.dirname(GEN), "cover_idml.py"))
+ci = importlib.util.module_from_spec(_ci); _ci.loader.exec_module(ci)
+st9 = ci.content(o9)
+t("Kanon § 12.2.9: original sent to us (title, no source, no DOI) → cover built, no PIERWODRUK, no translator; IDML no Pierwodruk frame",
+  t9 and "PIERWODRUK" not in t9 and "TŁUMACZENIE" not in t9 and "tlumaczenie" not in st9, r.stdout + r.stderr + t9[:400])
+out9, o9x = os.path.join(o9dir, "dep9.xml"), os.path.join(o9dir, "x.csv")
+o9base = dict(zip(cols, ["", "", "", "https://x.pl/a/", "https://x.pl/a.pdf", "19", "2026", "2026-12-15", "Tytuł", "Jan|Lis||",
+                         "abs", "abs", "1", "20", "pl", "https://creativecommons.org/licenses/by/4.0/", "2026-06-30"]))
+with open(o9x, "w", encoding="utf-8", newline="") as f:      # the deposit's own columns (cols above) + the translation ones
+    xc = cols + ["title_en", "is_translation", "original_title", "original_source", "original_doi"]
+    w = csv.DictWriter(f, fieldnames=xc); w.writeheader()
+    for n, o in ((7, o9), (8, o9en)):
+        w.writerow(dict(o9base, article_id=f"SROM-19-2026-00{n}", doi_suffix=f"ab3k9x2{n}", doi=f"10.12345/ab3k9x2{n}",
+                        **{k: o[k] for k in ("title_en", "is_translation", "original_title", "original_source", "original_doi")}))
+r = subprocess.run([sys.executable, GEN, o9x, out9], capture_output=True, text=True)
+x9 = open(out9, encoding="utf-8").read() if os.path.exists(out9) else ""
+t("Kanon § 12.2.9: deposit → no isTranslationOf; original title kept, language='en' only for the English original",
+  r.returncode == 0 and "isTranslationOf" not in x9 and "<original_language_title>Los gitanos de Andalucía</original_language_title>" in x9
+  and '<original_language_title language="en">Roma in Poland</original_language_title>' in x9, r.stdout + r.stderr + x9[:600])
 rwk = "Jan Kowalski, *Romowie w Polsce. Studium przypadku*, t. 1–3, red. A. Nowak, Warszawa: Wydawnictwo Naukowe, 2025, s. 412. " * 2
 crs += [crow(10, reviewed_work="Jan Kowalski, *Romowie*, Kraków 2025, s. 200."), crow(11, reviewed_work=rwk)]
 with open(ccp, "w", encoding="utf-8-sig", newline="") as f:

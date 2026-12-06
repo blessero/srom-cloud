@@ -502,7 +502,7 @@ Stosowane wyłącznie wtedy, gdy artykuł otrzymuje wersję angielską online po
 
 #### 12.2.1. Zakres i pierwszeństwo
 
-Paragraf dotyczy artykułów publikowanych w przekładzie na język polski z oryginału anglojęzycznego (w rekordzie: `is_translation` = `TAK`); przekłady z innych języków wymagają osobnej regulacji metadanych (§ 12.2.2). Pozostałe paragrafy kanonu stosuje się bez zmian, o ile niniejszy nie stanowi inaczej; w razie kolizji rozstrzyga § 12.2. § 12.1 nie stosuje się: wersją angielską artykułu tłumaczonego jest jego pierwodruk.
+Paragraf dotyczy artykułów publikowanych w przekładzie na język polski z oryginału anglojęzycznego (w rekordzie: `is_translation` = `TAK`); przekłady z innych języków wymagają osobnej regulacji metadanych (§ 12.2.2). Tekst nadesłany do czasopisma w języku obcym i publikowany po raz pierwszy w przekładzie redakcji – § 12.2.9. Pozostałe paragrafy kanonu stosuje się bez zmian, o ile niniejszy nie stanowi inaczej; w razie kolizji rozstrzyga § 12.2. § 12.1 nie stosuje się: wersją angielską artykułu tłumaczonego jest jego pierwodruk.
 
 #### 12.2.2. Metadane
 
@@ -573,6 +573,31 @@ Bibliografia (§ 9) obejmuje wydanie polskie, z którego pochodzą cytaty w sytu
 - Oczywiste omyłki pisarskie (literówka w nazwisku, przestawione cyfry numeru strony) – po sprawdzeniu w źródle poprawia się bez uzgadniania; każda poprawka trafia do wykazu pytań jako informacja.
 - Brak odpowiedzi autora – przekład zgodny z oryginałem; o przypisie tłumacza sygnalizującym problem decyduje redaktor prowadzący.
 - Skróty i pominięcia (np. ilustracji z przyczyn licencyjnych) – wyłącznie za zgodą autora i z informacją w nocie.
+
+#### 12.2.9. Oryginały nadesłane w języku obcym
+
+**Zakres.** Tekst nadesłany do czasopisma w języku innym niż polski (angielskim, hiszpańskim albo innym, uzgodnionym z redakcją), wcześniej niepublikowany, ukazujący się po raz pierwszy w przekładzie redakcji (np. E. Marushiakova, V. Popov, tom 18/2025). Brak pierwodruku: nie ma licencji pierwodruku, opisu pierwodruku ani relacji do niego. Stosuje się § 12.2.3–12.2.8 z poniższymi zmianami; ograniczenie § 12.2.1 do oryginałów anglojęzycznych nie obowiązuje.
+
+**Zasada.** Od autora wymaga się tylko tego, czego redakcja nie ustali sama (*Kodeks redakcyjny*, wersja angielska): dane, strony cytatów, bibliografia, materiały i zgody. Wydania polskie cytowanych dzieł, polskie brzmienie źródeł polskich, formy nazw, transkrypcję i uzupełnienia opisów bibliograficznych ustala redakcja; autora pyta się tylko o to, czego nie da się ustalić (np. brzmienie wypowiedzi rozmówców z wywiadów prowadzonych po polsku, gdy transkrypcja jest wyłącznie u autora). Pytania – w jednym liście po przyjęciu tekstu.
+
+**Podstawa przekładu.** Wersja przyjęta po recenzji i poprawkach autora (zamrożona na etapie RIP). Późniejsza zmiana autora – tylko w uzgodnieniu, jako nowa wersja źródła.
+
+**Objętość.** Artykuł w języku obcym – do 70 000 znaków ze spacjami, łącznie z przypisami (przekład polski jest dłuższy o ok. 10–15%); recenzja i inne teksty niebędące artykułami – do 10 500 znaków.
+
+**Metadane** (zamiast § 12.2.2):
+- tytuł, abstrakt i słowa kluczowe – od autora, w języku tekstu; wersje polską i, przy oryginale nieangielskim, angielską sporządza redakcja; wersję angielską i tytuł polski (z dosłownym oddaniem angielskim) zatwierdza autor;
+- oryginał angielski: wersja angielska rekordu – autorska; abstrakt dłuższy niż 1000 znaków (§ 1 pkt 7) – skróconą wersję proponuje redakcja, zatwierdza autor;
+- nota o autorze (tylko artykuły, § 1 pkt 12) – przekład noty autora, zatwierdzany przez autora;
+- rekord: `is_translation` = `TAK`, `original_title` – tytuł w języku oryginału, `original_source` i `original_doi` – puste; relacji `isTranslationOf` się nie deponuje.
+
+**Nota o przekładzie** (zamiast wzoru § 12.2.3; przypis do tytułu, gwiazdka): język oryginału, przekład redakcji, formuła o cytatach. Przekład redakcyjny nie jest podpisywany (§ 12.2.3). Licencja – licencja czasopisma (§ 13.2).
+> \* Artykuł napisany w języku angielskim; przekład redakcji. Cytaty ze źródeł obcojęzycznych, o ile nie wskazano inaczej, w przekładzie tłumacza artykułu.
+
+**Ingerencje** (§ 12.2.8). Poprawki uzgodnione z autorem wprowadza się bez oznaczania i bez wzmianki w nocie: nie ma pierwodruku, od którego przekład by się różnił. Przypis tłumacza korygujący autora – wyłącznie za jego zgodą.
+
+**Korekta autorska.** Autor sprawdza w składzie nazwy własne, liczby, daty, tabele i ilustracje; nie zatwierdza brzmienia polskiego.
+
+**Późniejsza publikacja oryginału.** Po ukazaniu się przekładu autor może opublikować wersję w języku oryginału gdzie indziej, jeżeli wydawca docelowy przyjmie ją ze świadomością publikacji w czasopiśmie, a publikacja ta odsyła do artykułu w „Studia Romologica” (z DOI) jako pierwszej publikacji (publikacja wtórna wg COPE). Umowa licencyjna obejmuje przekład tekstu i publikację przekładu; prawa do oryginału zostają przy autorze.
 
 ### 12.3. Pisownia
 
@@ -727,5 +752,6 @@ Pozycje bibliograficzne deponuje się w Crossref **strukturalnie**. Źródłem d
 | 1.21, uzup. 01.12.2026 | Rozstrzygnięcie z 01.12.2026 (MB, Ndiaye, edycja przekładu): § 3.5: pierwsza i druga dekada stulecia – słownie (`w pierwszej dekadzie`, `w połowie drugiej dekady XXI wieku`), nie `lata 0.` / `lata 10.`; pozostałe dekady bez zmian (`w latach 20. XX wieku`). |
 | 1.21, uzup. 01.12.2026 (2) | Rozstrzygnięcie z 01.12.2026 (MB, recenzja A. Paszki *Od Cygana do Roma*): § 6.1: `Samudaripen` – termin domyślny redakcji, tylko w tekście redakcji; w tekście autora i w przekładzie – termin autora (`Porajmos`, `Samudaripen`, `Zagłada`), ujednolicana jest wyłącznie pisownia wariantu (`Porrajmos` → `Porajmos`); wszystkie trzy pismem prostym. Dotychczasowy zapis wymieniał trzy nazwy bez wskazania pierwszeństwa. |
 | 1.21, uzup. 01.12.2026 (3) | Rozstrzygnięcie z 01.12.2026 (MB, recenzja A. Paszki *Od Cygana do Roma*: przypisy przepisane w pełnym brzmieniu na granicy stron wróciły po przełamaniu pod przypis poprzedzający): § 7.3: `Ibidem` także na początku strony lub kolumny; uchyla warunek tej samej kolumny i kontrolę po złamaniu (wersja 1.0). Pozostałe ograniczenia § 7.3 bez zmian. |
+| 1.21, uzup. 06.12.2026 | Rozstrzygnięcie z 06.12.2026 (MB, GEN-154, angielska wersja *Kodeksu redakcyjnego*): nowy § 12.2.9 – oryginały nadesłane w języku obcym i publikowane po raz pierwszy w przekładzie redakcji: od autora tylko to, czego redakcja nie ustali sama; podstawa przekładu – wersja przyjęta po recenzji; objętość 70 000 znaków (teksty niebędące artykułami – 10 500); metadane w języku tekstu, przekład polski i angielski redakcji, zatwierdzany przez autora; `is_translation` = `TAK` bez pierwodruku i bez relacji; nota o przekładzie bez opisu pierwodruku; korekta autorska – nazwy, liczby, daty, tabele, ilustracje; późniejsza publikacja oryginału jako publikacja wtórna z odesłaniem do czasopisma. § 12.2.1: odesłanie do § 12.2.9. |
 
 Zmiany wchodzą w życie od kolejnego tomu. Tomy opublikowane nie podlegają retroaktywnemu ujednoliceniu.

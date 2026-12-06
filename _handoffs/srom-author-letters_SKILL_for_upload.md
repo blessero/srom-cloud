@@ -120,6 +120,15 @@ Lessons from the Pahulich letter (22.11.2026): half the first list was wrong or 
 - **Weigh a discrepancy before writing it up** (MB, 05.12.2026, Tittel): first decide what it is, then how much it gets. A slip, a whole word included, where the right sense is beyond doubt ("die Flucht des Herrn aus Ägypten" for into Egypt): we print it right, one FYI clause in the slips list, no footnote. A deviation that does not touch her argument (her paraphrase of a 1424 chronicle slightly off, her point standing either way): nothing, neither note nor letter. Only what bears on her argument gets a note of ours and a line in the letter.
 - **Our corrective notes, as the letter reports them**: one or two lines each, what she has and what we print or note, plus just enough for her to find it: work, year, page ("is already in *Von den verschiedenen Racen der Menschen*, 1775, pp. 10-11"). No shelfmarks, folios, edition sigla ("A 10-11"), variant apparatus, which edition prints which version, no Latin beyond the words that matter, no reasoning chain: she can ask, and the notes sheet has it all. Certainty is checked at source before the note goes in, not displayed in the letter. Where a note disagrees with her, open gently ("we note that...", "it may be worth noting..."), never as a verdict.
 
+## 5b. An original sent to us, never published (Kanon § 12.2.9)
+
+The author wrote for us in English, Spanish or another language; we publish it first, in our Polish translation. No licence-of-original row of § 2: the journal's own licence agreement covers the translation (see the licence draft for vol. 19). The one letter after acceptance (R5) asks only what only the author can give (data, quotation pages, a missing bibliography entry, interview wording kept only by them): Polish editions of works they quote, the Polish wording of Polish sources, name forms and gaps in references we find ourselves and do not mention. It carries, for approval:
+- the Polish title, with a literal English rendering beside it ("Polish title: … - literally "…""), so the author can judge what we made of theirs;
+- for a non-English original, our English title, abstract and keywords (they go into the record and Crossref); for an English one, a shortened abstract only if theirs is over 1000 characters;
+- the author note, translated, to approve or correct;
+- one line on the proofs: they will see the layout to check names, numbers, dates, tables and figures; the Polish wording is ours and is not sent for approval.
+No mention of a first publication, of correction marks, or of a back-translation. If they ask about publishing the original later: yes, elsewhere, as a secondary publication citing ours with its DOI, once the publisher there accepts it.
+
 ## 6. Before handing over
 
 List, in three lines at most: the address to verify; the rank or title if unconfirmed; any fact in the letter that rests on an unverified file entry. Then record in the text's STATUS section that a letter was drafted (not sent).

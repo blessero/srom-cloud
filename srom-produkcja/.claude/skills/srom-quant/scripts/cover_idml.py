@@ -129,7 +129,7 @@ def content(row):
     tr = translators(row)
     if tr:
         t.append(para("Tlumaczenie", [r("Tłumaczenie", "Etykieta szara"), r("  " + ", ".join(tr))]))
-    if row.get("is_translation") == "TAK" and (row.get("original_title") or row.get("original_source")):
+    if row.get("is_translation") == "TAK" and (row.get("original_source") or row.get("original_doi")):   # Kanon § 12.2.9: no first publication, no line
         od = row.get("original_doi", "")
         runs = [r("Pierwodruk", "Etykieta szara"), r("  ")]
         if row.get("original_title"):
@@ -195,7 +195,7 @@ def geometry(row):
         except ValueError:
             pass
     cp.Pen.put = put0
-    orig = row.get("is_translation") == "TAK" and (row.get("original_title") or row.get("original_source"))
+    orig = row.get("is_translation") == "TAK" and (row.get("original_source") or row.get("original_doi"))
     names = ["info", "tytul_pl", "tytul_en"] + ["autor" if i == 0 else f"autor_{i + 1}" for i in range(len(authors(row)))] + (["tlumaczenie"] if translators(row) or orig else []) + ["cytowanie"] \
         + [f"{n}_{k}" for k in ("pl", "en") if row.get("abstract_" + k) for n in ("etykieta", "abstrakt")] + ["stopka_daty", "stopka_licencja"]
     assert len(names) == len(calls), (names, calls)

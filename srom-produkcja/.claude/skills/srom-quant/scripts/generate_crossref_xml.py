@@ -201,10 +201,16 @@ def article_xml(r, pub_y, pub_m, pub_d, cites=""):
     if r.get("abstract_en"):
         abstracts.append(f'    <jats:abstract xml:lang="en"><jats:p>{E(r["abstract_en"])}</jats:p></jats:abstract>')
 
-    # translated articles: original_language_title + isTranslationOf relation (if original DOI known)
+    # translated articles: original_language_title + isTranslationOf relation (if original DOI known).
+    # language="en" only when the original title is (the start of) the English title, letters and digits compared;
+    # otherwise (a German original, vol. 19; a Spanish one sent to us, Kanon § 12.2.9) no column names the language and
+    # the attribute, optional in 5.4.0, is left out rather than guessed.
     orig_title_xml = ""
     if r.get("is_translation") == "TAK" and r.get("original_title"):
-        orig_title_xml = f'\n      <original_language_title language="en">{E(r["original_title"])}</original_language_title>'
+        nt = lambda x: re.sub(r"\W+", "", (x or "").casefold())
+        ot, te = nt(r["original_title"]), nt(r.get("title_en"))
+        ola = ' language="en"' if ot and te and (te.startswith(ot) or ot.startswith(te)) else ""
+        orig_title_xml = f'\n      <original_language_title{ola}>{E(r["original_title"])}</original_language_title>'
     rel_xml = ""
     if r.get("original_doi"):
         rel_xml = (

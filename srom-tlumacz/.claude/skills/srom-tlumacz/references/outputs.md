@@ -32,7 +32,8 @@ paragraph; tokens, markers, locators and block lines copied unchanged.
   translations, MB's by default, are unsigned: no front matter, no „Tłumaczenie:” in the title note; MB 22.10.2026):
   `tlumaczenie: "Imię Nazwisko"` (a list for several). Never a body paragraph; not printed; the build reports it as
   `translators_struct` for the CSV; empty = build error.
-- One `::: przypis-tytulowy` block per article: the translation note first (Kanon § 12.2.3, its order and formula),
+- One `::: przypis-tytulowy` block per article: the translation note first (Kanon § 12.2.3, its order and formula;
+  an original sent to us, never published: § 12.2.9's formula, no first-publication line),
   the author's own title note as a further paragraph (§ 7.1).
 - Translator's notes `[^t<n>]`, ending `– przyp. tłum.`; supplements inside an author's note in `[… – przyp. tłum.]`
   (§ 12.2.7). They print as the asterisk series; after the Word round trip they come back numbered, the formula

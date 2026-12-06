@@ -18,6 +18,8 @@ every line in its **Pass** row is printed (and the manual reads are done), and f
 ## 1. RIP — preprocessing (srom-produkcja, SKILL.md steps 1–5; scenario C up to the hand-over)
 
 - **Input:** the author's PDF or DOCX, saved in `srom-produkcja/work/` (and the author's reference list, if separate).
+  An original sent to us in another language (Kanon § 12.2.9): the version accepted after review and the author's
+  revisions; a later change by the author only by agreement, as a new source version (new copy, new hand-off log line).
 - **Output** in `srom-produkcja/work/<id>/`: `<id>_src.md` (frozen SROM-MD, every reference a citation token, note
   labels = printed numbers), `refs.json`, `<id>_src_front.md` (the original's title, abstract, keywords),
   `<id>_src_robocza.docx` (Word copy for MB), `build/<id>_src_korekta.docx` and `build/<id>_src_pytania.md/.csv`

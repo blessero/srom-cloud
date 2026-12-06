@@ -18,7 +18,10 @@ them. Update here, with the date. Facts confirmed by MB 03.10.2026 03:40.
   abstracts, keywords, titles and contents are also given in English. The journal is not bilingual.
 - **Submissions** (MB, 11.11.2026): accepted in Polish, English and Spanish; another language by arrangement. A text accepted
   in another language is translated by the editors. Submission address for now michalbartosz@studiaromologica.pl
-  (redakcja@ planned, GEN-127). Author guide: *Kodeks redakcyjny. Wskazówki dla autorów* (workspace `gen/GEN-140_…`).
+  (redakcja@ planned, GEN-127). Author guide: *Kodeks redakcyjny. Wskazówki dla autorów*, and in English the *Editorial
+  Code* (06.12.2026; workspace `gen/wskazowki/`: `kodeks_en.md`, PDFs). Texts in another language: articles up to 70 000
+  characters with spaces, notes included; non-articles up to 10 500 (the Polish translation runs 10–15% longer). Rules for
+  such originals, first published in our translation: Kanon § 12.2.9 (MB, GEN-154).
 - **Translator:** unless stated otherwise, Michał Bartosz translates every translated text (MB, 06.10.2026). He is
   not named as translator anywhere public (MB, 22.10.2026; Kanon § 12.2.3, editorial translations are unsigned): no
   `tlumaczenie` front matter, no „Tłumaczenie:” in the title note or the article header, no line on the online cover,
