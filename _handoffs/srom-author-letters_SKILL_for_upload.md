@@ -122,7 +122,7 @@ Lessons from the Pahulich letter (22.11.2026): half the first list was wrong or 
 
 ## 5b. An original sent to us, never published (Kanon § 12.2.9)
 
-The author wrote for us in English, Spanish or another language; we publish it first, in our Polish translation. No licence-of-original row of § 2: the journal's own licence agreement covers the translation (see the licence draft for vol. 19). The one letter after acceptance (R5) asks only what only the author can give (data, quotation pages, a missing bibliography entry, interview wording kept only by them): Polish editions of works they quote, the Polish wording of Polish sources, name forms and gaps in references we find ourselves and do not mention. It carries, for approval:
+The author wrote for us in English or another language; we publish it first, in our Polish translation. No licence-of-original row of § 2: the journal's own licence agreement covers the translation (see the licence draft for vol. 19). The one letter after acceptance (R5) asks only what only the author can give (data, quotation pages, a missing bibliography entry, interview wording kept only by them): Polish editions of works they quote, the Polish wording of Polish sources, name forms and gaps in references we find ourselves and do not mention. It carries, for approval:
 - the Polish title, with a literal English rendering beside it ("Polish title: … - literally "…""), so the author can judge what we made of theirs;
 - for a non-English original, our English title, abstract and keywords (they go into the record and Crossref); for an English one, a shortened abstract only if theirs is over 1000 characters;
 - the author note, translated, to approve or correct;

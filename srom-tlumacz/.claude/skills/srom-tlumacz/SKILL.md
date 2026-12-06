@@ -207,8 +207,8 @@ done is refused with the state.
   version accepted after review; Polish editions of quoted works, Polish wording of Polish sources, name forms and
   bibliography gaps are ours to find, never the author's; only what no record settles goes to the one R5 letter. Title
   note per § 12.2.9 (no first-publication line); the English front matter is the author's (or ours, for approval, when
-  the original is not English); no correction marks for agreed changes. A non-English original (Spanish) has no
-  pipeline here: no Spanish termbase, checks or source-language rules; MB decides how such a text is translated.
+  the original is not English); no correction marks for agreed changes. A non-English original has no
+  pipeline here: no termbase, checks or source-language rules for that language; MB decides how such a text is translated.
 - Editing is a separate step after translation: apply only the translation-time §§ listed in step 1.
 - Translation never edits the frozen source, refs.json, the Kanon, the kartoteka or srom-quant's data: a change there is
   a stage-1 correction by srom-produkcja's procedure (new hand-off line) or, for the house rules, MB's approved

@@ -16,8 +16,8 @@ them. Update here, with the date. Facts confirmed by MB 03.10.2026 03:40.
   welcome. The test of an article's or a translation's fit.
 - **Language:** exclusively Polish: every article, translated ones included, is published in Polish. Only the
   abstracts, keywords, titles and contents are also given in English. The journal is not bilingual.
-- **Submissions** (MB, 11.11.2026): accepted in Polish, English and Spanish; another language by arrangement. A text accepted
-  in another language is translated by the editors. Submission address for now michalbartosz@studiaromologica.pl
+- **Submissions** (MB, 11.11.2026; languages 06.12.2026): texts in Polish and in other languages; a language other than
+  Polish or English is agreed with the editors first (peer review is on the original). The journal provides the translation. Submission address for now michalbartosz@studiaromologica.pl
   (redakcja@ planned, GEN-127). Author guide: *Kodeks redakcyjny. Wskazówki dla autorów*, and in English the *Editorial
   Code* (06.12.2026; workspace `gen/wskazowki/`: `kodeks_en.md`, PDFs). Texts in another language: articles up to 70 000
   characters with spaces, notes included; non-articles up to 10 500 (the Polish translation runs 10–15% longer). Rules for
