@@ -1,6 +1,6 @@
 ---
 name: srom-ikonograf
-description: Illustrations for Studia Romologica (SROM) articles, and every image an article carries. Sourcing: reads a text, or MB's topic prompt tied to no text, proposes a brief, searches digitised collections, builds a contact sheet with rights classes. Image register: for every image going to print, whatever its origin (found here, sent by the author, brought by MB), the file, the metryka (date, maker, holder, shelfmark, rights, by the Kanon formula), the permission state and letters. Use for "ikonograf", ilustracje, ryciny, zdjęcia do artykułu, "find images for", a visual inquiry on a topic ("ikonograf temat", "zapytanie"), metryka, atrybucja, credit line, images from the author, prawa do ilustracji, zgody na ilustracje, permission letters, "a better copy of this image", the author's review page ("review page: <author>", "strona dla autora"). Not for the caption rules themselves (srom-kanon § 10), placing images in InDesign (srom-produkcja, INJECT) or the article licence (srom-kanon knowledge base).
+description: Illustrations for Studia Romologica (SROM) articles, and every image they carry. Sourcing: from a text or a topic prompt, a brief, a search of digitised collections, a contact sheet with rights classes. Image register: for every image going to print, whatever its origin, the file, the metryka (date, maker, holder, shelfmark, rights), the permission state and letters. Assets download: print-resolution files of an article or any group of images into 2. Output ("assets", "illustrations download", "photo download"). Use for "ikonograf", ilustracje, ryciny, zdjęcia do artykułu, a visual inquiry ("ikonograf temat", "zapytanie"), metryka, credit line, images from the author, zgody na ilustracje, permission letters, "a better copy of this image", the author's review page ("review page: <author>", "strona dla autora"). Not for the caption rules themselves (srom-kanon § 10), placing images in InDesign (srom-produkcja, INJECT) or the article licence.
 ---
 
 # srom-ikonograf — illustrations for SROM articles
@@ -44,6 +44,7 @@ records it. What was weighed and left out goes in § 5, one line with the reason
 | where to search: repositories by tier, query templates, what was tested from Cowork and from Code | `references/sources.md` |
 | rights classes, credits, finding the contact, permission letters (EN; PL/ES/FR on request) | `references/rights.md` |
 | downloads for Cowork runs, done on the Mac (§ Where it runs) | `scripts/pobierz.py`, `scripts/pl.srom.ikonograf-pobierz.plist` |
+| assets download: print files of an article or any group into `2. Output/Illustrations/<Name>/`, with a log of what could not be had (§ Assets download) | `scripts/assets_download.py`, `references/download.md` |
 | triage and known-item tools (§ Known-item search): OCR page finder for Internet Archive books; bulk Commons thumbnails; contact montages; local receiver for images the browser pane fetches (Gallica) | `scripts/ia_find.py`, `scripts/commons_pages.py`, `scripts/montage.py` (Pillow), `scripts/recv.py` |
 | per-text record and contact sheet (templates) | `assets/template/ikonografia.md`, `assets/template/kontaktowka.html` (the renderer; never copied by hand; gallery hands from `assets/img/`, embedded) |
 | MB's view of a record (sheet's „Zapis” panel, Biurko); Markdown → HTML (no dependencies) | `scripts/ikonografia_view.py`, `scripts/md_html.py` |
@@ -136,6 +137,12 @@ than a missing one. The order that worked, and what failed:
    (sources.md). Never conclude „not there” from one engine: log each in § 5.
 7. **Report in this order:** the answer and why it fits; where it differs from his description; the file link; the
    alternatives he excluded; what was searched. Record and sheet as for any query, but short.
+
+## Assets download („assets”, „illustrations”, „photo download”; MB 06.12.2026)
+Any request for the image files of an article or of a group of images: read `references/download.md` and follow it.
+The files go into an appropriately named folder, `Redakcja/2. Output/Illustrations/<Name>/`, named by the sheet's codes
+(better copies `_LK`); whatever cannot be accessed or downloaded, for any reason, is logged there in `download_log.md`.
+Run on the Mac. It is separate from the register's `pliki/` (step 6: the files actually going to print).
 
 ## The steps
 
@@ -300,6 +307,7 @@ MB's chosen images (główne + dodatkowe) shown to the author in English, for vo
 | **ikonograf** <text> | steps 1–5 in full: brief, every cited source, every slot searched, contact sheet; MB cuts on the sheet |
 | **brief** <text> | steps 1–3 only: brief plus cited-source hits, when MB wants to cut slots before the search |
 | **szukaj** / search <text or slot> | steps 4–5 for the brief's open slots (or the one slot named) |
+| **assets** / **illustrations** / **photo download** <text or list> | § Assets download: the files in `2. Output/Illustrations/<Name>/`, better copies `_LK`, `download_log.md` for what is missing |
 | **lepsza kopia** <image or link> | trace the original holder and the largest copy of a known image (sources.md § Tracing) |
 | **znajdź zdjęcie** / find this photo <his description> | known-item search (§ Known-item search), recorded as a query |
 | **ikonograf temat** / **zapytanie** <prompt> | steps 1–5 as a query (§ Queries), in `work/q-<slug>/ikonografia/` |

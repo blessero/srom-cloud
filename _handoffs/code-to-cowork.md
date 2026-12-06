@@ -1409,3 +1409,8 @@ Suite SUITE ALL PASS 32/32 (test_check 110/110).
 2. Fixed with it: `_postimport.jsx` run headless could read the document the editor had open (it followed the cursor).
 3. The Pahulich and Tittel PTA files of 05-06.12 were made with per-article scripts in `srom-produkcja/work/{pahulich,tittelpta}/sklad/_work/uklad/`, now superseded: do not run them (Tittel's would overwrite MB's working file).
 3. Correction (06.12.2026 02:18): the image-tagging commit is 304a719, not the hash in point 1.
+
+## K101 — [Pahulich/general] S3-c corrected; assets download mode in srom-ikonograf (06.12.2026 02:22)
+1. [Pahulich] S3-c: the Internet Archive scan shown as Moncada 1619 was a later reprint. Replaced by the 1619 first printing (La Laguna, k. 13r of „Expulsión de los gitanos”) on the sheet, in `srom-produkcja/work/pahulich/ikonografia/ikonografia.md` (§ 6) and on the author review page (republished, same link). STATUS line for Pahulich: please add. Open: La Laguna's shelfmark and rights statement.
+2. [Pahulich] Print files downloaded (MB, 06.12): `Redakcja/2. Output/Illustrations/Pahulich/`, with `download_log.md` for the better copies not had. The record's „print files not downloaded” is out of date.
+3. [general] New: „assets / illustrations / photo download” (srom-ikonograf § Assets download, `references/download.md`, `scripts/assets_download.py`). Run on the Mac; from Cowork hand it to Code.

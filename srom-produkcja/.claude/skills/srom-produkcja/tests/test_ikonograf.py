@@ -176,4 +176,28 @@ else:
     t("from-html: an old sheet's JavaScript DATA becomes kontaktowka.json; never overwritten without --force",
       r1.returncode == 0 and j["slots"] == {"S1": "[idea of slot 1]"} and j["items"][0]["id"] == "S1-a" and r2.returncode == 1,
       r1.stderr + r2.stderr)
+# assets_download.py: print files into <outputs>/<Name>/, with a log of what could not be had (file:// only)
+AD = os.path.join(IK, "scripts", "assets_download.py")
+w4 = tempfile.mkdtemp(); o4 = os.path.join(w4, "out"); rec4 = os.path.join(w4, "work", "x2", "ikonografia"); os.makedirs(rec4)
+good = os.path.join(w4, "g.jpg"); open(good, "wb").write(b"\xff\xd8" + b"x" * 3000)
+wall = os.path.join(w4, "wall.html"); open(wall, "w").write("<html>Making sure you're not a bot</html>")
+gone = "file://" + os.path.join(w4, "none.jpg")
+items = [{"id": "S1-a", "full": "file://" + good, "pick": "1", "alt": [{"url": "file://" + wall}, {"url": "file://" + good}]},
+         {"id": "S1-b", "full": gone, "pick": "2"}, {"id": "S1-c", "full": "file://" + good, "pick": "x"}]
+open(os.path.join(rec4, "kontaktowka.json"), "w").write(_json.dumps({"items": items}))
+ad = lambda *a: subprocess.run([sys.executable, AD, *a, "--outputs", o4, "--allow-file"], capture_output=True, text=True)
+r = ad(rec4); f4 = os.path.join(o4, "X2"); lg = os.path.join(f4, "download_log.md")
+have = sorted(os.listdir(f4)) if os.path.isdir(f4) else []
+t("assets: picked rows into <outputs>/<Name>/ by code, better copies _LK/_LK2, archived rows left out",
+  r.returncode == 0 and have == ["S1-a.jpg", "S1-a_LK2.jpg", "download_log.md"], (r.stdout, r.stderr, have))
+logtext = open(lg, encoding="utf-8").read() if os.path.exists(lg) else ""
+t("assets: what could not be had is logged with its reason (bot check, missing file)",
+  "| S1-a_LK |" in logtext and "bot check" in logtext and "| S1-b |" in logtext, logtext)
+lst = os.path.join(w4, "l.tsv"); open(lst, "w").write(f"S1-a_LK\tfile://{good}\nS1-b\tfile://{good}\n")
+r = ad(rec4, "--list", lst)
+t("assets: a file found by hand clears its line, and an empty log is removed",
+  r.returncode == 0 and not os.path.exists(lg) and len(os.listdir(f4)) == 4, (r.stdout, r.stderr, os.listdir(f4)))
+r = ad("--note", "S9-a", "https://example.org/x", "viewer would not open", "--name", "Group one")
+t("assets: --note logs what no script tried, in a folder named for the group",
+  r.returncode == 0 and "viewer would not open" in open(os.path.join(o4, "Group one", "download_log.md")).read(), r.stderr)
 print(f"IKONOGRAF ALL PASS {sum(res)}/{len(res)}" if all(res) else f"IKONOGRAF FAILED {res.count(False)}/{len(res)}")
