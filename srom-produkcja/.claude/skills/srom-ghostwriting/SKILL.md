@@ -36,7 +36,8 @@ the comment counts.
 2. Data the author misreports against his own cited source: correct it to the source (checked this session) and
    say so.
 3. Factual errors a record confirms (e.g. a date or an event misdescribed): reword; ask him for the footnote.
-4. Ethics: anonymise private persons (names, nicknames, birth years, marriages, emigration); ask about consent.
+4. Ethics: ask about consent. Anonymising private persons only after MB has checked what the project's method allowed
+   (Pawęzka, 05.12.2026: a friendly local project may have used names with consent).
 5. The worst sentences: unreadable, ungrammatical, 100-word chains, machine-sounding padding. Not every sentence.
 6. House style (dashes, unnumbered headings, keywords, bibliography form, R1 corrections): silent, as a tracked
    change, one line in the first comment.
@@ -60,6 +61,24 @@ anything we must first consult (a Romani term, a group name).
 - MB's example of the register: not "W rękopisie były cztery formy: gadzie, gadżo, gadzi, gajo. Prosimy o jedną,
   w odmianie romani używanej w Mielcu, z objaśnieniem", but "Są różne formy: gadzie, gadżo itd. Prosimy o
   ujednolicenie – jeśli to forma lokalna, z objaśnieniem."
+
+## The letter and the numbered points: typed by a busy person
+
+MB, 05.12.2026 (Pawęzka): our letter and points read like half an afternoon's work, which no editor has. Models:
+`srom-produkcja/work/pawezka/pawezka_listy-do-autorow.md` and `do_autora/pawezka_uwagi_redakcji.md` (05.12.2026).
+- The letter: one short paragraph on what is wrong, one on the attachments, one on the deadline. No blurb on why
+  the text fits the volume; at most one clause that the topic is interesting, with one concrete detail.
+- Never spell out the article's or the project's full title: the author knows what he sent.
+- No section cross-references ("§ 3.2 i § 3.4", "w § 5.1") in anything sent: "w części o metodzie", "w dwóch
+  miejscach", or quote his words. Comments keep "Uwaga 3:" (a number the letter gives).
+- No apparatus a person would not type: no "(N = 52, dobór celowy)", no "z około 15% do około 90%" (write
+  "z 15% do 90%"). Abbreviations are fine ("b. niskich", "społ.").
+- No opener label on a point ("Teza a materiał: współtworzenie."): start with the substance.
+- No bold anywhere in anything sent to a person. Lists "a)", "b)", never "(a)". Commas, not semicolons.
+- Imperfect is fine: a hyphen for a dash, "zrezygnować/przeformułować". Fix only real errors (agreement, typos).
+- No peer review (recenzja, recenzenci) in anything to the author until MB says the text goes to review: our work
+  is "redakcja".
+- Check before sending: `grep -n ';\|§\|(a)\|\*\*\|recenz\|N = '` on the letter and the points prints nothing.
 
 ## Only what we know
 
@@ -97,7 +116,7 @@ and repeat only the big points; do not fill the gaps for him.
   sections written from his project's reports). MB: nearly a new text, served on a plate.
 - **v2, too little:** style only (95% kept) and 59 long comments. Correct but passive, and no person types that much.
 - **v3, right:** 73% kept, 32 comments averaging 22 words, no editor's footnotes; the worst parts fixed (thesis,
-  abstract conclusion, evaluation against his report, 1964, anonymisation, theory paragraphs). Files:
+  abstract conclusion, evaluation against his report, 1964, theory paragraphs; anonymisation since held, MB 05.12.2026). Files:
   `workspace/srom-produkcja/work/pawezka/redakcja/pawezka_redakcja_v3_spec.py` is the worked example.
 - Two of our own points were overstated: a Romani term's forms (MB doubts they are variants of one word) and
   "percentages not in the published reports" (survey 1's were). Hence § Only what we know.
