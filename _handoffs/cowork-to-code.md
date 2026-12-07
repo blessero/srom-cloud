@@ -864,3 +864,11 @@ Run with: Sonnet · medium — a reader change plus a test; suite after.
 ## C76 — srom-tlumacz termbase C-0057 *indentured servants* (V19-106 a) [general] (04.12.2026 21:45)
 - Files: `srom-tlumacz/references/tlumacz-tb.tsv` (new row C-0057, HOUSE), `srom-tlumacz/references/tlumacz-decisions.md` (one line). Text only; check_tb schema 17/17, shape 47 rows 0 problems, vocab valid, selftest 9/9; HANDOFF CONTRACT 35/35 run here. Please commit.
    Run with: Haiku · low — commit two reference files, no code.
+
+## C77 — srom-tlumacz termbase C-0058 *script* → „skrypt” (NDI-106) [Ndiaye, general] (05.12.2026 19:30)
+- Files: `srom-tlumacz/references/tlumacz-tb.tsv` (new row C-0058, HOUSE), `srom-tlumacz/references/tlumacz-decisions.md` (one line). Text only; check_tb schema 17/17, shape 48 rows 0 problems, exit 0, selftest 9/9; HANDOFF CONTRACT 35/35 run here. Please commit.
+   Run with: Haiku · low — commit two reference files, no code.
+
+## C78 — srom-produkcja stages.md: closing the volume, translator's licence (GEN-156) [general] (07.12.2026 16:16)
+- Files: `srom-produkcja/references/stages.md` (one paragraph before § The hand-off log). Text only. Please commit.
+   Run with: Haiku · low — commit one reference file, no code.
