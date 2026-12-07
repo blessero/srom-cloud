@@ -23,7 +23,7 @@ System cytowania: **przypisy dolne + pełna bibliografia załącznikowa**. Autor
 ## 1. Struktura artykułu
 
 1. Imię i nazwisko autora
-2. Afiliacja (pełna nazwa instytucji, miasto, kraj) lub „badacz niezależny, [miasto]”
+2. Afiliacja (pełna nazwa instytucji, miasto, kraj) lub „badacz niezależny, [miasto]” / „badaczka niezależna, [miasto]” (forma według płci autora; tak samo w CSV, rejestrze autorów i Crossref; MB 07.12.2026)
 3. ORCID – jeżeli autor go posiada
 4. Tytuł polski
 5. Tytuł angielski
