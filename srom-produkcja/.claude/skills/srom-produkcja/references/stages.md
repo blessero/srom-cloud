@@ -90,6 +90,13 @@ every line in its **Pass** row is printed (and the manual reads are done), and f
 After stage 4 the volume goes to publication: srom-quant (suffixes, `validate_master.py`, the website importer, the
 Crossref deposit).
 
+**Closing the volume: translator's licence** (MB, 07.12.2026; every volume with translations). The Zlecenie is a fixed
+form and grants no licence, so at the end of production, before print and the online release, the translator signs one
+licence for all their translations in the volume and sends it to the Wydawca. The session closing production fills
+`gen/GEN-156_licencja_przekladow_tom_WZOR.docx` (volume, year, the translations from the master CSV; saved as a copy)
+and files a **Do** item for MB; another translator signs the same text under their own name. Vols 17–19 are covered by
+`gen/GEN-156_potwierdzenie_MB_t17-19.docx`: for vol. 19 only check its list against the final contents.
+
 ## The hand-off log (`STATUS.md` at the workspace root)
 
 One table, appended, never rewritten; times from `date '+%d.%m.%Y %H:%M'`:
