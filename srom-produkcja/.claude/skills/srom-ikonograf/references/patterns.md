@@ -16,6 +16,13 @@ plus one or two he would not have thought of.
    striking image that is still tied to the text (a woodcut, an engraved scene, a police photograph) weighs more in the
    choice than it would elsewhere: valuable pages are what counts, but page after page of print gets dull (MB 02.12.2026).
    Relevance still comes first; striking alone never qualifies.
+   **Real people first** (MB 08.12.2026, layouts): a photograph of a real person is always powerful; the article opens
+   well on a full human figure or a documentary portrait that looks the reader in the eye (Amman's *Zingara*, Pahulich
+   p. 3; Barbara Brutschi, Tittel p. 2). A real face set against a dry register makes the point no second document
+   makes: MB chose the list of slaves' names over the deed of exchange (a główne) to stand beside Szathmari's photograph
+   of a Romani woman, though the photograph is from a few years after slavery.
+   **The air of the epoch**: in theory sections, an immersive interior of the thinkers' world (Göttingen's library,
+   1747; Doerstling's Kant at table) carries the Enlightenment better than any portrait. Good for a double page.
    **Portraits of authors and thinkers** (Kant, Marx, Biester) are of little use on their own; they earn a place only
    when the image puts them in a context the text discusses: Doerstling's *Kant and his table companions*, with Kraus at
    the table, over a bare portrait of Kant (MB 02.12.2026).
@@ -34,6 +41,17 @@ plus one or two he would not have thought of.
    page numbers) that the two pages follow each other and where the passage starts and ends: Tittel's S11-b (p. 719) was
    paired with p. 721, but the text running on from 719 is on 720; „Zigeunerthum” is the last line of p. 685 and its
    sentence ends on 686. Two sides of one leaf (pp. 213/214) can be joined the same way.
+   **But not every quoted page earns its place** (MB 08.12.2026): a plain-looking page of a relatively recent print
+   (Grellmann's English edition, 1807), even with the exact quote, may not be worth showing when the article already
+   carries many text artefacts; age alone (two hundred years) does not make it a picture. Mark such a page as the
+   first to drop, and say what would still argue for it (here: the next sentence, on Maria Theresa, links another image).
+   **A document as an object**: a broadsheet shown mostly for its look can earn its place by one fact the reader sees
+   (the 1719 Bavarian patent names „Zigeuner” again and again); it needs only a clause of translation.
+   **Text as texture**: a tight crop of the key passage, big, can be the most striking image of a text built on
+   documents (MB's „tour de force”: Kant's „wahre Zigeunerfarbe … dunkeln Braun … schwarze Farbe”, Tittel p. 16); a
+   table can work the same way (Grellmann's columns of numerals). Crop to the keywords, check what the crop cuts off.
+   **Count the text artefacts**: every page of print the reader cannot read needs a translation in its caption; past a
+   point, a further page of text costs more than it shows.
 5. **Abstract ideas, documentary images.** In theoretical papers, or papers with important theory, an abstract idea
    can occasionally be depicted, but only through an image with documentary value of its own: the real archive of a
    celebrated institution (NYPL) for Ostendorf's *u-nieobecnianie*, the silence of archives and historians; never a
@@ -66,6 +84,12 @@ plus one or two he would not have thought of.
    **Pairs across slots** are a welcome ikonograf move (MB, 19.11.2026, praised): Cordier's *Zingara* (Borghese) beside
    his *Maure* (Louvre), one sculptor and patron, even head beside head. When two candidates in different slots read
    stronger together, say so in both rows' `why` and find the second one a print-worthy copy.
+   **Pairs across the text** (MB 08.12.2026): two images far apart in the text may be set on one spread to make a point
+   neither makes alone: Joseph II at the plough (propaganda, a relief of 1881) beside the Laxton map's ploughmen on
+   numbered strips (people toiling, documentary in essence); a 1725 edict beside a recent photograph of the place named
+   after a „Zigeunerstock”, visually slight but evidence that the relic survived (legal-archaeology photographs,
+   Sammlung Frölich). Pairs made only to fit a page are fine too; look for the real link anyway (Chodowiecki's
+   fortune-teller beside Kant's „von der Pythia an bis zur Zigeunerin”).
 10. **The caption carries the argument, the register stays dry** (Kanon § 10.2). An analytic caption names the
     mechanism (*blanqueamiento*, the fractions of "black blood") in bare facts, without outrage.
 11. **Provenance upward.** Prefer the original holder's copy and credit it; from an aggregator or a user upload, trace
@@ -74,6 +98,10 @@ plus one or two he would not have thought of.
 12. **Time beats the better image.** A stronger image that needs permission lost to a free one when time was short
     (Kamiński on trial, rights with IPN). So: flag permission-needed candidates at the brief stage, with the holder
     and the likely lead time, and give each slot a free fallback.
+13. **Główne and dodatkowe are a starting order, not a ranking for print** (MB 02–08.12.2026). The layout decides: a
+    dodatkowe image is promoted when it pairs with another or fills a spread (the slave list over the deed; Göttingen's
+    library), and a główne one can fall out. So every dodatkowe row needs print-worthy data too, and the register
+    (§ 3) follows the layout, not the sheet's tiers.
 
 ## Cases
 
