@@ -1414,3 +1414,8 @@ Suite SUITE ALL PASS 32/32 (test_check 110/110).
 1. [Pahulich] S3-c: the Internet Archive scan shown as Moncada 1619 was a later reprint. Replaced by the 1619 first printing (La Laguna, k. 13r of „Expulsión de los gitanos”) on the sheet, in `srom-produkcja/work/pahulich/ikonografia/ikonografia.md` (§ 6) and on the author review page (republished, same link). STATUS line for Pahulich: please add. Open: La Laguna's shelfmark and rights statement.
 2. [Pahulich] Print files downloaded (MB, 06.12): `Redakcja/2. Output/Illustrations/Pahulich/`, with `download_log.md` for the better copies not had. The record's „print files not downloaded” is out of date.
 3. [general] New: „assets / illustrations / photo download” (srom-ikonograf § Assets download, `references/download.md`, `scripts/assets_download.py`). Run on the Mac; from Cowork hand it to Code.
+
+## K102 — [general] new skill srom-konteksty (08.12.2026 04:45)
+1. New (commit ebe9ce4; SUITE ALL PASS 33/33): `srom-konteksty` writes SROM's editorial text in the voice of „Konteksty. Polska Sztuka Ludowa”: block and issue names first, then titles, abstracts with keywords, author notes, CFPs, editors' introductions, page copy. Triggers: „jak Konteksty”, „kontekstami”, „przepisać/przepisz” (a title, block name, abstract), „nazwa bloku”, „tytuł numeru”, „abstrakt”, „CFP”.
+2. Corpus in the skill (`corpus/`): all 91 Konteksty tables of contents 1947–2026, 381 block headings, 3,875 titles, 1,083 Polish abstracts. Refresh on the Mac with `scripts/refresh_corpus.py --fetch` (Konteksty's servers, 2 s pacing).
+3. It names a block; srom-zizek still decides what is in it. Termbase HOUSE rows and srom-kanon win over any Konteksty habit.
