@@ -1,6 +1,6 @@
 ---
 name: srom-podpisy
-description: Writes the captions of a Studia Romologica (SROM) article's illustrations from its InDesign layout. Each caption is opis + metryka, with translations of the foreign-language documents the images show, pull-quote options and cross-references that join images, text and sources. Use when MB asks to write captions, "podpisy", "napisy", "podpisy do ilustracji", "captions for <author>", "translate what's on the image", or gives a layout PDF (`SROM 2026/Skład/<Author>_t19.pdf`) and asks what goes under the pictures. Not for finding images, the register's data or permissions (srom-ikonograf), and not for the caption rules themselves (srom-kanon § 10).
+description: Writes the captions of a Studia Romologica (SROM) article's illustrations from its InDesign layout. Each caption is opis + metryka, with translations of the foreign-language documents the images show, pull-quote options and cross-references that join images, text and sources. Use when MB asks to write captions, "podpisy", "napisy", "podpisy do ilustracji", "captions for <author>", "translate what's on the image", or gives a layout PDF (`SROM 2026/Skład/<Author>_t19.pdf`) and asks what goes under the pictures. Not for finding images, the register's data or permissions (srom-ikonograf), and not for the caption rules themselves (srom-kanon § 10). Also embeds the finished captions and translations in the article's InDesign file ("wstaw podpisy do InDesigna", "embed the captions").
 ---
 
 # srom-podpisy — captions for a laid-out SROM article
@@ -9,7 +9,10 @@ MB lays out an article with dummy caption text, then asks for the real captions.
 shows, why it is here) + **metryka** (data), by Kanon § 10.3; the register is Kanon § 10.2: dry, economical, no
 evaluative adjectives, gravity from facts. The opis is MB's, but he asks for drafts, so write them so he can paste
 them. **What he wants (MB, 08.12.2026):** think holistically and imaginatively, join the dots between images, text and
-sources, and stay academic: only the narrative the reader needs, said economically.
+sources, and stay academic: only the narrative the reader needs, said economically. **And, after his corrections of
+the first Pahulich and Tittel drafts (same day): succinct and technical, not narrative.** The readers are Romani-studies
+and history specialists who can fill the gaps: the caption names, dates, quotes and locates; it does not describe what
+the picture shows, explain what an image means, or tell what the field already knows (§ Writing, *Cut*).
 
 ## Inputs
 | what | where |
@@ -41,7 +44,10 @@ Dummy captions say only that a box is there, and its size and place (a translati
      the facts chosen („prowadzi pług chłopa” beside „oracze na numerowanych zagonach”);
    - a pair placed together only to fill a page: look for a real link before calling it accidental (Kant's
      „od Pytii po Cygankę” beside Chodowiecki's fortune-teller);
-   - links to another article of the volume go in the notes, never in a caption.
+   - links to another article of the volume go in the notes, never in a caption;
+   - **is it the right article?** Before captioning, grep the volume's other `ikonografia.md` records for the item.
+     An image the text does not discuss but another article quotes belongs there (Pahulich Il. 6, the 1773 Pressburg
+     raid: Davis & Perheentupa's S1-a, their n. 186): say so in the notes.
 6. **Metryka.** Take it from the register (§ 3) or the sheet row; where it is missing, or older than the holder's
    current record, re-read the record: the MDZ IIIF manifest (call number, licence), the Europeana record API
    (`dcIdentifier` = inventory number, date, a fuller description), the Deutsche Digitale Bibliothek API, Commons
@@ -54,11 +60,20 @@ Dummy captions say only that a box is there, and its size and place (a translati
 - A full legible document passage the reader can read (a law, a letter, a chronicle entry): translate the passage
   that bears on the text, in full, in the box or the caption.
 - A document shown mostly as an object (a broadsheet, a crop): one clause or one fact that carries the point
-  (the 1719 patent: point five, the licence to kill; „Zigeuner” recurs throughout).
-- A Latin or archaic formula familiar to specialists: render it inside the opis, narratively („„Zingara”, jak ją
-  pospolicie nazywano”), never „po łacinie znaczy”.
+  (the 1719 patent: point five, the licence to kill). But read the whole document first: if the strongest matter
+  is more than one clause, say so in the notes and offer a full page with a translation box of the numbered points that
+  bear on the text (the same patent, read whole: outlawry, hanging at 18, children kept back, penalties painted on
+  border posts, a bounty), with a short-caption variant for the smaller layout.
+- An inscription or label in Latin, German or French: give it in the original, italic. A Polish scholar reads it.
+  Translate it once, in brackets, only where the caption's point rests on it, at its first occurrence in the article
+  (il. 1: *Zingara vulgo dicta* („zwana pospolicie Cyganką”); il. 9 then has only *Singara vulgo dicta siue erratica
+  femina Orientalis*). Never weave it into a narrative sentence (v1 „*Zingara*, jak ją pospolicie nazywano, z dzieckiem
+  na ręku…” was rejected as too narrative), never „po łacinie znaczy”. A title in English, German or French in the
+  metryka is not translated in the opis either.
 - Old Polish stays in the original, transcribed as printed (j for i where the reader needs it), with a gloss only for
   an obscure word („tamquam complex banniti – jak wspólnik banity”).
+- Translate from the original's syntax, never from a secondary paraphrase: v1 of the Cornova line turned the subject
+  into the object („Cygana choćbyś wybielił” for «Ţiganu şi d'a înălbi», i.e. „Cygan, choćby i zbielał”).
 - Where the text already translates the same words, reuse its wording, and for the rest check the Polish edition it
   cites (V19-105-style checklist). Race vocabulary in a historical quote follows the period word, as the text does;
   flag it in the notes.
@@ -66,6 +81,17 @@ Dummy captions say only that a box is there, and its size and place (a translati
   „[…]” for the rest, and flag it.
 
 ## Writing
+- **Cut** (MB, 08.12.2026, corrections to Pahulich and Tittel; before/after in `references/przyklady.md`):
+  - what the reader sees: the child on her arm, the flask, the cart wheels, guests at a table;
+  - what an image means or does: the emperor at the plough „as a model of the labour forced on settled Roma” — the
+    pairing on the spread says it; the same for any juxtaposition: choose the facts, add no gloss;
+  - what the field knows: that Bielski copied Münster, what *Neubauern* meant, a collector's life dates and career;
+  - a translated title when the original stands in the metryka;
+  - a discrepancy with the text in a full sentence: one bracket, „(w tekście artykułu: 1499)”;
+  - background that explains why the photo is there: one clause in brackets („(pręgierze, krzyże pokutne, miejsca
+    sądów)”), not a biography.
+  The opis is normally one sentence; a second only for a quoted passage or a fact the reader cannot supply. Position
+  words are short: „U góry: …, u dołu: …”, never „Pod spodem wierszyk”. A gloss is a word: *Heiden* – poganie.
 - Polish, Kanon § 10.2. Structure: `[opis], [datowanie], [rola] [twórca]. [Źródło]. [Prawa].` The opis may be
   several sentences; the date and maker close the last one. Do not repeat in the metryka what the opis says.
 - Sets: one number, `Po lewej:` / `Po prawej:` / `Od góry:` (Kanon § 10.3), a full metryka each, `Obie:` for a shared
@@ -76,11 +102,47 @@ Dummy captions say only that a box is there, and its size and place (a translati
 - Pull quote: offer A/B: a sentence of the article, or a source tied to the image (attributed). Recommend one.
 - Numbering „Il. n” in page order; note that the in-text references are still to be added.
 
+### Typography (Kanon § 3.4, § 7.2): write it as markup, the embed step applies it
+`podpisy.md` marks italics with `*…*` inside the caption text, so nobody sets it by hand in InDesign. Apply the
+Kanon, no more:
+- **Italic**: titles of works in the metryka and in the opis (book, collection, article, chapter given as a locator,
+  pamphlet, painting, print); a cited foreign word, Latin formula or foreign exonym, as a word, without quotation
+  marks (`*Zigeuner*`, `*vulgo dicta*`, `*Zingara*`, `(*Neubauern*)`, `(niem. *Ziegeunerin auß Orient*)`); Romani and
+  foreign forms listed with a gloss (`*Duj* – *Du* – *Zwey* (dwa)`).
+- **Inverted italics**: in an italic title the foreign exonym, a foreign word or a Latin formula goes roman: end the
+  italic and restart it (`*Edict, daß die* Zigeuner *[…] werden sollen*`). Never `**`, never `_`.
+- **Roman, in „ ”**: every quotation, foreign or translated, and a heading quoted from the document in the opis (a
+  chapter heading, a title page, `„O Cyganach”`); journal and newspaper titles (`„Preßburger Zeitung”`); series.
+- **Roman always**: names of persons, places (`Zigeunerstock` the crossroads), institutions, ethnonyms, collection
+  names (`Sammlung Frölich`).
+- No bold, no small caps, no underline in a caption. Non-breaking spaces are not typed: the style „Podpisy” has the
+  GREP rules (Kanon § 3.3). A standalone line `*Label:*` is a section marker (below), not italic text; a paragraph
+  that opens with an italic label ending in „:” (`*Wariant do B:* …`) is set flush left as a note.
+- A licence name (`CC BY-SA 4.0.`) is written plainly; the embed step makes it a hyperlink (Kanon § 10.3 pt 5).
+
+### Structure of `podpisy.md` that the embed step reads
+Per image `**Il. n** (s. x) · <codes>` (a spread: `(s. 14–15)`); then either one caption paragraph, or sections
+introduced by a standalone label line: `*Ramka z przekładem …:*` (translation box), `*Podpis:*` / `*Podpis (wariant …):*`
+(caption), any other label (pull-quote text). One text box per section. Everything from `## Notes for MB` on is ignored.
+
 ## Deliver
 - `work/<id>/ikonografia/podpisy.md`: header (date and time from `TZ=Europe/Madrid date`, the layout file and its
   date, „przekłady: redakcja”), then per image `**Il. n** (s. x) · <code>`, translation box, caption; at the end
   **Notes for MB** in English: *Decide* (pull quote, keep or drop, a crop), *Found and fixed in the data*, *Still open*.
   MB's own premises the check contradicts come first ("p. 13 shows numbers, not names").
+- **Embed in the layout** (MB, 08.12.2026): `python3 scripts/embed_podpisy.py <id> [--page N=P]` puts every section of
+  `podpisy.md` into the article's InDesign file (`work/<id>/sklad/`) as a text box on the pasteboard beside the page of
+  its illustration, on the layer „Podpisy – robocze (poza stroną)”: captions in style „Podpisy” (centred), translations
+  and pull quotes flush left, italics and licence hyperlinks applied, a bold label line on top of each box. Boxes are
+  scratch material: not printed or exported; MB copies a text into the real frame or deletes the layer. Notes and
+  InDesign comments were rejected (no character formatting). Details:
+  - run it only after the text is final: a re-run replaces the layer, edits made in the boxes are lost;
+  - the file is saved; it refuses one that is open with unsaved changes. A copy of the .indd goes to a temp folder
+    (path printed). The .idml is not regenerated. InDesign must be installed; it need not be running;
+  - it warns when an image whose link starts with a kontaktówka code sits on another page than `podpisy.md` says
+    (Pahulich Il. 11: the layout moved it from p. 29 to p. 28): re-run with `--page 11=28`;
+  - `--dry-run` parses only (box count, italic runs, links); `--no-save` leaves the document open and unsaved;
+  - after a run: tell MB the box count, the warnings, and that the pasted text keeps italics and links.
 - One STATUS.md line per text. If MB asks, update the record: § 3 rows with `Il.` and MB's files, § 6 entry,
   `kontaktowka.json`, rebuild with srom-ikonograf `scripts/kontaktowka_build.py`, backup to `workspace/_archive/<date>/`.
 - Reply: corrections to MB's assumptions, the dots joined, the decisions, what is unverified; SendUserFile with the
