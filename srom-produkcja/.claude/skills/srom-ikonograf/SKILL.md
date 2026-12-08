@@ -1,6 +1,6 @@
 ---
 name: srom-ikonograf
-description: Illustrations for Studia Romologica (SROM) articles, and every image they carry. Sourcing: from a text or a topic prompt, a brief, a search of digitised collections, a contact sheet with rights classes. Image register: for every image going to print, whatever its origin, the file, the metryka (date, maker, holder, shelfmark, rights), the permission state and letters. Assets download: print-resolution files of an article or any group of images into 2. Output ("assets", "illustrations download", "photo download"). Use for "ikonograf", ilustracje, ryciny, zdjęcia do artykułu, a visual inquiry ("ikonograf temat", "zapytanie"), metryka, credit line, images from the author, zgody na ilustracje, permission letters, "a better copy of this image", the author's review page ("review page: <author>", "strona dla autora"). Not for the caption rules themselves (srom-kanon § 10), placing images in InDesign (srom-produkcja, INJECT) or the article licence.
+description: Illustrations for Studia Romologica (SROM) articles, and every image they carry. Sourcing: from a text or a topic prompt, a brief, a search of digitised collections, a contact sheet with rights classes. Image register: for every image going to print, whatever its origin, the file, the metryka (date, maker, holder, shelfmark, rights), the permission state and letters. Assets download: print-resolution files of an article or any group of images into 2. Output ("assets", "illustrations download", "photo download"). Use for "ikonograf", ilustracje, ryciny, zdjęcia do artykułu, a visual inquiry ("ikonograf temat", "zapytanie"), metryka, credit line, images from the author, zgody na ilustracje, permission letters, "a better copy of this image", the author's review page ("review page: <author>", "strona dla autora"). Not for the caption rules themselves (srom-kanon § 10), writing a laid-out text's captions and translations (srom-podpisy), placing images in InDesign (srom-produkcja, INJECT) or the article licence.
 ---
 
 # srom-ikonograf — illustrations for SROM articles
@@ -19,7 +19,7 @@ accepted. Its output feeds INJECT (files and captions placed in InDesign by MB).
 **A caption is two parts** (Kanon § 10.3): the **opis**, MB's, written when he edits the text or lays it out (often at
 the last minute); and the **metryka** (date, maker, holder and shelfmark, rights), which is data: ikonograf writes it,
 by the Kanon formula, as soon as an image is accepted for print, so it waits ready in the register (§ 3 of the record)
-and MB only places it after his opis. Permissions (step 7) belong to the early, production side of the work and start
+and MB only places it after his opis. Captions for a laid-out text (opis drafts, translations of the documents shown): srom-podpisy. Permissions (step 7) belong to the early, production side of the work and start
 the moment an image is chosen.
 
 **Every run is meticulous** (MB, 24.10.2026). The text's state, its place in the queue or the volume never lowers the
@@ -279,6 +279,9 @@ Run on the Mac. It is separate from the register's `pliki/` (step 6: the files a
 - **Passes, each ending with a deliverable.** Pass 1 Commons categories + the user's samples; pass 2 the sources "not reached"; pass 3 national holders (Brazil, Cuba, Internet Archive); pass 4 museum APIs and image servers. After each pass: update the sheet, the record (§ 2, § 4–7), a K-item addendum, and say what is still closed. The record's § 5 lists every source with how it failed, so the next session starts from it.
 - **Trace the samples first**, then their neighbours (same series, other holders' copies of the same negative). Settle each sample's identity from a second source (an archaeologist's report settled which frame LoC 2018670634 is).
 - **Every thumbnail is looked at.** After each build: a browser-pane montage (JS overlay with 10–60 thumbnails), the broken-image count, and a second look at anything suspect. This caught a verso scan filed as a recto (NARA 533232), watermarked record shots (RMG), a book page filed as a photograph, and a catalogue date that contradicted the picture. A thumbnail that fails in the browser but opens in Python is an embed job (sources.md § Thumbnails).
+- **Read the page, not only the thumbnail** (08.12.2026). A quotation or a transcription put in a row (`why`, `title`) is
+  read on the full-size scan first: „sadza” went into a row where Bielski prints „śnieci ięczmienney” (barley smut);
+  a numeral table was taken for a list of names. For a document the row says what the legible passage is about.
 - **Read the record, not only the title.** The `/content/<id>` note or the verso inscription settled "Sandy" (former slave), Gordon's date (27 April, Baton Rouge), "Rebecca Huger". Where the record was not read, the row says so (§ 6).
 - **Exa for reading, the image server for pictures, Commons for the file's credit.** Never trust a Commons title or date for the object: it carries the uploader's reading (a "Brady" credit was the carte's imprint; "1892" was an upload error for 1862).
 - **A new slot for each aspect of the prompt** (earliest, household, flight, marked bodies, trade, regions); leads without thumbnails are rows too (class D, holder, link), so MB sees what exists and what only needs a letter.
@@ -314,7 +317,7 @@ MB's chosen images (główne + dodatkowe) shown to the author in English, for vo
 | **rejestr** <text> <files or where they are> | step 6 for images from outside the sheet (author, MB, elsewhere): register, trace, metryka; a record with only §§ 3–6 when the text has none |
 | **zgody** <text> | step 7 for every image in the register: contacts, letters in `zgody.md`, due diligence, the state of each |
 | **przypisy** <text> | the open rows of § 7 (footnote leads): check each, add what they yield to the sheet |
-| **metryki** / **podpisy** <text> | the metryka of every image in the register (Kanon § 10.3), checked against the holder's object record; a paste list `Il. n – metryka` for MB; opis drafts only if asked |
+| **metryki** <text> | the metryka of every image in the register (Kanon § 10.3), checked against the holder's object record; a paste list `Il. n – metryka` for MB. Whole captions („podpisy”, „napisy”) for a layout: srom-podpisy |
 
 ## Limits (tested 21.10.2026 from Cowork and from Claude Code)
 

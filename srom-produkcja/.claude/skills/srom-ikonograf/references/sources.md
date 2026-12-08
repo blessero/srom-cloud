@@ -81,7 +81,9 @@ extent, scope notes) in one go. The Open Access API above does not hold archival
   Hungarian photographs, CC BY-SA, credit "Fortepan / <donor>"), Deutsche Digitale Bibliothek, Bundesarchiv (much of it
   on Commons as `Bundesarchiv Bild …`, CC BY-SA 3.0 DE).
 - Law, police, edicts: Max-Planck-Institut für Rechtsgeschichte und Rechtstheorie, Digital Libraries Connected
-  (dlc.mpg.de; reached through Europeana): the Sammlung Fehr photographs of legal monuments, subject „Abweisezeichen”
+  (dlc.mpg.de; reached through Europeana): the Sammlung Frölich photographs of legal monuments (Karl Frölich, 1877–1953,
+  „Rechtsarchäologie”; owner of the prints: Universitätsbibliothek Gießen, shelfmarks `SF=G…`; not „Fehr”, corrected
+  08.12.2026), subject „Abweisezeichen”
   (warning posts such as a „Zigeunerstock”), Public Domain Mark; IIIF v3 manifest
   `https://dlc.mpg.de/api/v2/records/<id>/manifest/`, image `…/files/images/<file>.tif/full/max/0/default.jpg`
   (v3: `full/full` answers 400; Pahulich run, 24.10.2026). Search the subject, not „Zigeunerwarntafel” (no hits anywhere). The same library holds early
@@ -240,3 +242,16 @@ browser tab passes it by itself (no click); figure files are `docannexe/image/<d
 **loc.gov search through MB's Chrome (works):** after MB ticks Cloudflare's 'Verify you are human' once in the extension's own Chrome window (the tab group opens as a separate window; the model never clicks it), run in that tab a background loop (`window.__run=(async()=>{…})()`; the tool call dies at 45 s) over `fetch('/photos/?q=<q>&fo=json&c=100&sp=<n>&dates=1840/1899&fa=online-format:image')`, keep only records whose `item.medium` names a photograph, albumen print, stereograph, daguerreotype, tintype, ambrotype or negative, and read the result by writing it into the page body and calling `get_page_text` (the JS return value is cut at about 1,000 characters; localhost fetches are refused). Thumbnails: `image_url` without its `#h=…` suffix is a `tile.loc.gov` JPEG. Queries that found most: `enslaved`, `slaves`, `slave quarters`, `fugitive slave`, `freedmen`, `contrabands`, `slave pen`, `plantation negroes`.
 
 **Yale (26.10.2026):** `archives.yale.edu` blocks (403/503); `collections.library.yale.edu/catalog?q=<q>&rows=100` works in the built-in browser; item pages carry `og:image` = `…/iiif/2/<file id>/full/!1200,630/0/default.jpg`; replace the size with `!700,700` for a thumbnail. The Beinecke 'Land of Zenj' collection (GEN MSS 619) holds the 'Slave-trade in East Africa' series (query `"Land of Zenj" slave`). **loc.gov rate limit:** about 150 JSON requests in 15 minutes ended in 403 for every request; space them (5 s, at most 40 per session) and expect to pass the check again.
+
+## Records behind a bot check, and records that change (vol. 19 captions, 08.12.2026)
+- **Anubis pages** (dlc.mpg.de, deutsche-digitale-bibliothek.de, hdl.handle.net to Göttingen's collections, OpenEdition)
+  are never bypassed. The same records answer through APIs: **Deutsche Digitale Bibliothek**
+  `https://api.deutsche-digitale-bibliothek.de/2/search/index/search/select?q=<q>&rows=20` (no key; MPI, archives'
+  finding aids: it found the Zigeunerstock photo's owner and licence, and 26 archive files naming Zigeunerstöcke);
+  **Europeana** `https://api.europeana.eu/record/v2/<dataset>/<id>.json?wskey=api2demo` (`dcIdentifier` is often the
+  holder's inventory number; the Romanian description is fuller than the culturalia.ro page: owner, place, date);
+  **MDZ** `https://api.digitale-sammlungen.de/iiif/presentation/v2/<bsb id>/manifest` (`Call number`, `license`);
+  **Commons** `prop=imageinfo&iiprop=extmetadata` (`Credit` points to the holder's record).
+- **Licences move.** MDZ relabelled scans from CC BY-NC-SA to Public Domain Mark (Clm 903, the 1719 Einblattdruck):
+  re-read the licence when an image enters the register and again when captions are written.
+- **A collection's name comes from the record, never from a siglum** („SF” was taken for Fehr; it is Frölich).
