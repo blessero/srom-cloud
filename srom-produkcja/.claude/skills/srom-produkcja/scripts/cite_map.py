@@ -296,6 +296,7 @@ def scan(md_text, refs):
 
     hits, out = [], []
     last_key = [None]          # last work cited in the main text so far (page-only "(s. 21)" refers to it)
+    last_loc = [""]            # and its locator: a bare "(Ibid.)" means the same work AND the same page (09.12.2026)
     in_bib = False
     prev_para = [""]            # a block quotation's source is named in the paragraph that leads into it
     before_marker = {}          # note label -> the work cited in the text just before its marker
@@ -418,17 +419,23 @@ def scan(md_text, refs):
             r = body_paren(m)
             if hits and hits[-1].where == where and hits[-1].keys and hits[-1].status in ("OK", "INFLECTED", "TRIMMED", "YEAR-ONLY", "YEAR-UNIQUE"):
                 last_key[0] = hits[-1].keys[-1]
+                last_loc[0] = loc_of(hits[-1].detail, last_key[0])
             return r
 
         def body_pageonly(m):
             loc = locator((m.group("loc") or m.group("loc2") or "").strip())
+            bare_ibid = not loc and bool(re.search(r"(?i)ibid|tamże|tamze", m.group(0)))
+            if bare_ibid:
+                loc = last_loc[0]          # "(Ibid., 309) … (Ibid.)": p. 309 again, not the whole work (Pahulich n. 21–22)
             if not last_key[0]:
                 hits.append(Hit(where, m.group(0).strip(), "PAGE-ONLY?", [], None, "no earlier citation to refer to — resolve by hand"))
                 return m.group(0)
             lab = new_label()
             body = cite_body([("", last_key[0], loc)], True)
             hits.append(Hit(where, m.group(0).strip(), "PAGE-ONLY", [last_key[0]], f"[^{lab}]",
-                            f"[^{lab}]: {body}. (the work cited just before it)"))
+                            f"[^{lab}]: {body}. (the work cited just before it"
+                            + (", same page" if bare_ibid and loc else "") + ")"))
+            last_loc[0] = loc
             new_defs.append(f"[^{lab}]: {body}.")
             return f"[^{lab}]"
 
@@ -436,6 +443,7 @@ def scan(md_text, refs):
             r = body_narr(m)
             if hits[-1].keys and hits[-1].status in ("OK", "INFLECTED", "TRIMMED"):
                 last_key[0] = hits[-1].keys[-1]
+                last_loc[0] = loc_of(hits[-1].detail, last_key[0])
             return r
 
         # one pass in reading order, so labels c1, c2 … and "page-only follows last work" follow the text
@@ -474,6 +482,12 @@ PAGEONLY = re.compile(r"\s?\((?:(?:s\.|str\.|pp?\.)\s?(?P<loc>[\d–\-, ]+(?:\s?
 ITEM_HINT = re.compile(rf"[{UP}][\w’'\-]+,?\s(?:\([^()]*\)\s)?(?:1[5-9]\d\d|20\d\d)")
 
 
+
+
+def loc_of(detail, key):
+    """the locator a hit gave its last work ("[^c3]: [@wynter2003, s. 309]." -> "s. 309"), "" if none"""
+    m = re.search(r"@" + re.escape(key) + r"(?:,\s*([^;\]]+))?[;\]]", detail or "")
+    return (m.group(1) or "").strip() if m else ""
 
 
 def paren_segments(text):

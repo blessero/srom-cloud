@@ -106,7 +106,7 @@ Initial + surname (`R.L. Turner`) for **every person in a note**: author, editor
 
 ### 7.3. Subsequent citations
 `Ficowski, *Cyganie na polskich drogach…*, s. 51.` Short title fixed once; `…` when truncated, a short enough title given in full without `…`. Multi-author: `Mróz, Bartosz, *Tytuł…*`; 4+ `Fiałkowska i in., *Tytuł…*`; edited volume or other work without an author: the short title alone (`*Tytuł tomu…*, s. 90`).
-`*Ibidem*, s. 52.` only if the immediately preceding note cites the same work, also when the note opens a new page or column (no check after layout; MB, 01.12.2026). Never inside a sentence; never when this or the preceding note also cites a non-bibliographic source (archival unit, press issue, legal act); never in a non-author note, nor in the author's note right after one — short form instead. After a lead-in (`zob.`, `zob. też`, `por.`, `np.`) it is lower case: `zob. ibidem, s. 5`.
+`*Ibidem*, s. 52.` only if the immediately preceding note cites the same work, also when the note opens a new page or column (no check after layout; MB, 01.12.2026). Never inside a sentence; never when this or the preceding note also cites a non-bibliographic source (archival unit, press issue, legal act); never in a non-author note — short form instead. A non-author (asterisk) note does not break the numbered series: Ibidem is judged on the previous numbered note (MB, 09.12.2026). In author-date conversion a bare `(Ibid.)` is the same work and the same page as the citation before it. After a lead-in (`zob.`, `zob. też`, `por.`, `np.`) it is lower case: `zob. ibidem, s. 5`.
 **Forbidden:** `op. cit.` `dz. cyt.` `idem` `eadem` `tenże` `taż` `tamże` `loc. cit.` `passim` (as locator), year letters (`2012a`).
 
 ### 7.4. Substantive notes

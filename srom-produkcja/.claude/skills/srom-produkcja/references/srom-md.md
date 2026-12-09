@@ -53,7 +53,7 @@ tlumaczenie: "Imię Nazwisko"
   an error). With the title note (`::: przypis-tytulowy`) they are one asterisk series, not Word footnotes:
   the build puts a `*` in character style asterisk_ref at the marker and the note, opening `* `, in
   asterisk_note at the end of the DOCX (title note first). The typesetter sets them above the numbered notes
-  and the asterisks per page (`_gwiazdki.jsx`). No Ibidem in them or in the author's note right after one.
+  and the asterisks per page (`_gwiazdki.jsx`). No Ibidem in them; the numbered note after one gets its Ibidem from the previous numbered note (the build's numbered-series pass, 09.12.2026).
   A citation the translator adds to an author's note is declared (see `handoff.md`).
 - The title note may cite works (`[@key, s. N]`): the build passes it through citeproc as the first note (a first
   citation there, short forms after it, never Ibidem next to it) and then moves it into the asterisk series; the

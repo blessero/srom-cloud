@@ -670,6 +670,13 @@ def check_keyed(orig, keyed, refs_path, errs, warns):
         elif IBID.match(o):
             if keys != prev_keys[-1:] and keys != prev_keys:
                 errs.append(f"{lab(i)}: original is ibid./tamże but keyed {keys} ≠ previous note {prev_keys}")
+            elif not o_loc and prev_loc and len(keys) == 1 and not IBID_BARE.search(k):
+                # a bare ibid. repeats the page of the note before: keyed without it, the build prints the short form
+                # of the whole work (09.12.2026, [Pahulich] n. 21: "Wynter, Unsettling…" between two Ibidem)
+                errs.append(f"{lab(i)}: original is a bare ibid. (same page as the note before: "
+                            f"{', '.join(sorted(prev_loc))}) but does not render as a bare Ibidem: {k[:80]}")
+            if not o_loc:
+                o_loc = prev_loc         # it inherits the page, for the next bare ibid.
         else:
             fo, so = fold_txt(o), squeeze(o)
             for key in keys:

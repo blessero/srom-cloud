@@ -149,6 +149,17 @@ the whitelist, no foreign character styles, **zero paragraphs with overrides** (
 quotes / double spaces / em dash / "..." / “, the asterisk markers and notes as counted by the build, and
 no "– przyp. tłum./red." note among the numbered footnotes.
 
+## Corrections after layout: `<article>_przypisy.jsx`
+
+Written by every build (not `--proof`): the numbered notes as that build prints them, with their character styles.
+Correct the Word master, take it back and build as usual, then run the script on the laid-out document (cursor in the
+article's text if the document holds more than one). It reports every note whose text differs from the build (layout
+and build side by side, report file `<document>_przypisy.txt`), then asks which to retype: `all` or the numbers.
+Retyping replaces only the note's text after its number and separator, and sets [None] plus the build's character
+styles (Kursywa…): body text, images and the design stay; tracking set by hand on that note is lost. A count that
+differs from the build stops it; a two-paragraph note is left for the hand. Check the page breaks afterwards: notes
+change length. Body-text corrections are still made by hand.
+
 ## Only on a layout made before 01.12.2026: `<article>_ibidem.jsx`
 
 Kanon §7.3 since 01.12.2026 (MB): *Ibidem* whenever the previous note is the same work, also at the top of a page

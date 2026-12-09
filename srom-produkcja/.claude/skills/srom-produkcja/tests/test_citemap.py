@@ -134,6 +134,13 @@ po = os.path.join(d, "po.md"); open(po, "w", encoding="utf-8").write("Pierwszy a
 c, o = cm("scan", po, "--refs", REFS, "--apply", os.path.join(d, "po_out.md"))
 t("page-only with no earlier citation blocks; later one follows the previous paragraph's work", c == 1 and "PAGE-ONLY?" in o and "['ficowski1985']" in o, o)
 
+ib = os.path.join(d, "ib.md"); open(ib, "w", encoding="utf-8").write(
+    "Zdanie (Ficowski 1985, 309). Drugie (*Ibid.*). Trzecie (*Ibid*.). Czwarte (*Ibid.*, 12). Piąte (*Ibid.*).\n")
+c, o = cm("scan", ib, "--refs", REFS, "--apply", os.path.join(d, "ib_out.md"))
+io_ = open(os.path.join(d, "ib_out.md"), encoding="utf-8").read() if os.path.exists(os.path.join(d, "ib_out.md")) else o
+t("bare (Ibid.) = same work and same page as the citation before (Pahulich n. 21, 09.12.2026)",
+  io_.count("[@ficowski1985, s. 309]") == 3 and io_.count("[@ficowski1985, s. 12]") == 2 and "[@ficowski1985]." not in io_, io_)
+
 # E2: the translator's added refs are not matched against the author's list, but need a source
 json.dump([r for r in refs if r["id"] == "ficowski1985"], open(sub, "w"), ensure_ascii=False)
 tlr = os.path.join(d, "tl.json")

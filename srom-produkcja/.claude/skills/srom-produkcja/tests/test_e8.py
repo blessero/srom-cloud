@@ -53,10 +53,21 @@ t("asterisk notes are the last paragraphs of the document (after the bibliograph
   [pname(p) for p in paras[-5:]] == [AST_P] * 5, [pname(p) for p in paras[-6:]])
 t("title note no longer at the top of the text", pname(paras[0]) != AST_P, pname(paras[0]))
 t("no Ibidem inside an asterisk note (short form instead)", not any("Ibidem" in a for a in ast) and "Cyganie na polskich drogach…, s. 16" in ast[1], ast[1])
-t("numbered note after a non-author note: Ibidem replaced by the short form, reason in the report",
-  "Ibidem" not in ntexts[1] and "non-author (asterisk) note" in rep, (ntexts[1], rep[rep.find("## Ibidem replaced"):][:300]))
+t("numbered note after a non-author note: Ibidem judged on the numbered series (the * note between does not count; "
+  "Kanon § 7.3, MB 09.12.2026)", ntexts[1] == "Ibidem, s. 17.", (ntexts[1], rep[rep.find("## Ibidem replaced"):][:300]))
 t("DOCX verification lines for the series pass", "[x] asterisk markers in the text = translator/editorial notes: markers 3 / notes 3" in rep
   and "[x] asterisk notes at the end = notes + title note" in rep and "[x] no translator/editorial note among the numbered" in rep, rep[:2500])
+# notes for a laid-out document (MB, 09.12.2026): <stem>_przypisy.jsx carries the numbered notes with their styles,
+# is ES3, and retypes a note in place: italic title back in Kursywa, the footnote number and separator untouched
+pj = os.path.join(out, stem + "_przypisy.jsx")
+pjs = open(pj, encoding="utf-8").read() if os.path.exists(pj) else ""
+r_ = subprocess.run(["node", os.path.join(ROOT, "tests", "es3check.mjs"), pj], capture_output=True, text=True)
+t("_przypisy.jsx written, valid ES3, 3 numbered notes", pjs.count("\n  [") + pjs.count("\n[") >= 3 and r_.returncode == 0, r_.stdout + r_.stderr)
+r_ = subprocess.run(["node", os.path.join(ROOT, "tests", "przypisy_run.mjs"), pj, json.dumps([[0, "Stary *tekst* przypisu, s. 99."]])],
+                    capture_output=True, text=True)
+got = json.loads(r_.stdout)[0] if r_.returncode == 0 else {"text": r_.stderr[-500:]}
+t("_przypisy.jsx retypes a note: the build's text and italics, number and separator kept",
+  got.get("prefix") and got.get("same") and got["text"].startswith("J. Ficowski, *Cyganie na polskich drogach*"), got)
 q = open(os.path.join(out, stem + "_pytania.md"), encoding="utf-8").read()
 t("page-less citation inside a translator note -> query row with note '*'", re.search(r"\| redakcja \| odwołanie do całości dzieła[^|]*\| \* \| mroz1998", q), q)
 gw = os.path.join(out, stem + "_gwiazdki.jsx")
@@ -90,6 +101,33 @@ open(tgt, "w", encoding="utf-8").write("A[^a1] t[^t1] b[^a2] r[^r1] c[^a3].\n\n[
                                       "[^a2]: Y.\n\n[^r1]: R – przyp. red.\n\n[^a3]: Z.\n")
 t("printed numbers skip translator/editorial notes", check.printed_numbers(src, tgt) == {"a1": 1, "a2": 2, "a3": 3},
   check.printed_numbers(src, tgt))
+
+# Kanon § 7.3 short titles (09.12.2026, [Pahulich]): a work cited twice whose title has a subtitle needs a title-short
+# (final build fails, --draft warns); a title-short cut from the title ends with "…"; no full stop after the "…"
+sd_ = tempfile.mkdtemp()
+md_ = os.path.join(sd_, "st.md")
+open(md_, "w", encoding="utf-8").write("Zdanie[^1] i dalej[^2], wreszcie[^3].\n\n[^1]: [@nsp2021, s. 4].\n\n"
+                                       "[^2]: [@ficowski1985, s. 5].\n\n[^3]: [@nsp2021].\n")
+R_ = json.load(open(REFS, encoding="utf-8"))
+def refs_with(short):
+    p_ = os.path.join(sd_, "r.json")
+    json.dump([dict(x, **({"title-short": short} if x["id"] == "nsp2021" and short else {})) for x in R_], open(p_, "w", encoding="utf-8"))
+    return p_
+def build_r(refs_, extra=()):
+    out_ = tempfile.mkdtemp()
+    r_ = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build.py"), md_, "--refs", refs_, "--out", out_, *extra],
+                        capture_output=True, text=True)
+    return r_.returncode, open(os.path.join(out_, "st_report.md"), encoding="utf-8").read(), out_
+c_, rep_, _ = build_r(refs_with(None))
+c2_, rep2_, _ = build_r(refs_with(None), ["--draft"])
+t("title with a subtitle, cited twice, no title-short: final build fails, --draft warns",
+  c_ != 0 and "@nsp2021 has a subtitle but no title-short" in rep_ and c2_ == 0 and "no title-short" in rep2_, rep_[:900])
+c_, rep_, _ = build_r(refs_with("Narodowy Spis Powszechny"))
+t("title-short cut without …: named with the fix", c_ != 0 and "cuts the title without …" in rep_, rep_[:900])
+c_, rep_, o_ = build_r(refs_with("Narodowy Spis Powszechny…"))
+txt_ = open(os.path.join(o_, "st.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(o_, "st.txt")) else ""
+t("short title ending in …: no full stop after it at the end of a note", c_ == 0 and "Powszechny…\n" in txt_.replace("*", "")
+  and "…." not in txt_, txt_[-400:])
 
 n, ok = len(res), sum(res)
 print(f"E8 ALL PASS {n}/{n}" if ok == n else f"E8 FAILED {n - ok}/{n}")

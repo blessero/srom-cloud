@@ -9,6 +9,7 @@ Outputs in --out:
     <stem>_report.md            what was built, warnings, flags, verification results
     <stem>_postimport.jsx       run right after placing the DOCX: styles/overrides/footnote count
     <stem>_ibidem.jsx           on a layout made before 01.12.2026: puts back an Ibidem retyped in full at a page turn (§7.3)
+    <stem>_przypisy.jsx         after layout: the footnotes of this build; reports the notes that differ, retypes them on request
     <stem>_gwiazdki.jsx         (only with non-author notes) after layout: asterisks per page for the * series (§7.1)
     <stem>_doi.jsx              (only if a printed work has a DOI) last, before the PDF export: invisible DOI links (SYS-5)
     <stem>.txt                  plain text (for linting / proofreading diff)
@@ -24,6 +25,7 @@ LUA = os.path.join(ROOT, "lua", "srom_post.lua")
 JSX_TPL = os.path.join(ROOT, "indesign", "srom_ibidem_check.jsx.tpl")
 POSTIMPORT_TPL = os.path.join(ROOT, "indesign", "srom_postimport.jsx.tpl")
 ASTERISK_TPL = os.path.join(ROOT, "indesign", "srom_gwiazdki.jsx.tpl")
+NOTES_TPL = os.path.join(ROOT, "indesign", "srom_przypisy.jsx.tpl")
 DOI_TPL = os.path.join(ROOT, "indesign", "srom_doi.jsx.tpl")
 FROM = ("markdown-smart-superscript-subscript-strikeout-raw_html-raw_tex-tex_math_dollars"
         "-implicit_figures-fancy_lists-example_lists-task_lists-auto_identifiers")
@@ -105,6 +107,49 @@ def pre_notes(doc):
                 rec(x["c"], in_note)
     rec(doc["blocks"], False)
     return out
+
+
+def author_series_doc(doc, is_na, title_cites):
+    """copy of the pre-citeproc AST without the notes that leave the numbered series (non-author notes and a citing
+    title note), walked in pre_notes order. citeproc run on it computes Ibidem on the numbered series as printed:
+    a translator's note between two citations of one work no longer hides the Ibidem (09.12.2026, [Pahulich] n. 81)."""
+    doc = copy.deepcopy(doc)
+    j, num = [0], [0]           # j: position in pre_notes order; num: note number in the series kept
+
+    def renumber(x):            # citeproc reads the note number the reader stored in each citation
+        if isinstance(x, list):
+            for i in x:
+                renumber(i)
+        elif isinstance(x, dict):
+            if x.get("t") == "Cite":
+                for c in x["c"][0]:
+                    c["citationNoteNum"] = num[0]
+            if "c" in x:
+                renumber(x["c"])
+
+    def rec(x, in_note):
+        if isinstance(x, list):
+            keep = []
+            for i in x:
+                if isinstance(i, dict) and i.get("t") == "Note" and not in_note:
+                    drop = bool(is_na(literal_text(i["c"]))) or (title_cites and j[0] == 0)
+                    j[0] += 1
+                    if drop:
+                        continue
+                    num[0] += 1
+                    renumber(i["c"])
+                elif isinstance(i, dict) and i.get("t") == "Cite" and not in_note:
+                    j[0] += 1
+                    num[0] += 1
+                    renumber(i)
+                else:
+                    rec(i, in_note)
+                keep.append(i)
+            x[:] = keep
+        elif isinstance(x, dict) and "c" in x:
+            rec(x["c"], in_note)
+    rec(doc["blocks"], False)
+    return doc
 
 
 def literal_text(x):
@@ -661,6 +706,71 @@ def ibidem_cuts(ibid, full):
     return cuts or None
 
 
+SUBTITLE = re.compile(r"(?:[:.?!]|\s[–—])\s+\S")
+
+
+def short_title_problems(refs, keys, md_text):
+    """Kanon § 7.3: a work cited more than once prints its short title in later notes; a title with a subtitle needs
+    a title-short (else the whole title repeats in every note: [Pahulich] Wynter, 09.12.2026), and a short title that
+    cuts the title ends with "…" (Davis, West Ohueri, Paszko cut without it)."""
+    out = []
+    for k in keys:
+        r = refs.get(k) or {}
+        t, sh = (r.get("title") or "").strip(), (r.get("title-short") or "").strip()
+        if not t or len(re.findall(r"@" + re.escape(k) + r"(?![\w:.-]*\w)", md_text)) < 2:
+            continue
+        if not sh and SUBTITLE.search(t):
+            out.append(f"short title (Kanon § 7.3): @{k} has a subtitle but no title-short, so later notes repeat "
+                       f"the whole title — add one ending in …: {t[:70]}")
+        elif sh and sh != t and not sh.endswith(("…", "…”", "…’", "…“", "…\"")) and t.startswith(sh.rstrip("…").rstrip()):
+            out.append(f"short title (Kanon § 7.3): @{k} title-short cuts the title without …: \"{sh}\" → \"{sh}…\"")
+    return out
+
+
+def note_segments(docx_path, id2name):
+    """the numbered footnotes of the finished DOCX in text order: [[text, character style name or ""], …] each;
+    paragraphs joined by "\r" (InDesign's paragraph end)"""
+    W_ = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    from lxml import etree as ET_
+    with zipfile.ZipFile(docx_path) as z:
+        doc_ = ET_.fromstring(z.read("word/document.xml"))
+        fns_ = ET_.fromstring(z.read("word/footnotes.xml"))
+    by_id = {f.get(W_ + "id"): f for f in fns_.iter(W_ + "footnote") if f.get(W_ + "type") is None}
+    out = []
+    for ref in doc_.iter(W_ + "footnoteReference"):
+        f, segs = by_id.get(ref.get(W_ + "id")), []
+        if f is None:
+            continue
+        for pi, p in enumerate(f.iter(W_ + "p")):
+            if pi:
+                segs.append(["\r", ""])
+            for r in p.iter(W_ + "r"):
+                if r.find(W_ + "footnoteRef") is not None:
+                    continue
+                st = r.find(W_ + "rPr/" + W_ + "rStyle")
+                name = id2name.get(st.get(W_ + "val"), st.get(W_ + "val")) if st is not None else ""
+                txt = "".join(e.text or "" if e.tag == W_ + "t" else "\t" if e.tag == W_ + "tab" else ""
+                              for e in r if e.tag in (W_ + "t", W_ + "tab"))
+                if not txt:
+                    continue
+                if segs and segs[-1][1] == name and segs[-1][0] != "\r":
+                    segs[-1][0] += txt
+                else:
+                    segs.append([txt, name])
+        out.append(segs)
+    return out
+
+
+def write_notes_jsx(docx_path, id2name, outdir, stem):
+    """<stem>_przypisy.jsx: the footnotes of this build, to compare with a laid-out document and retype the ones that
+    differ (corrections after layout; MB, 09.12.2026)"""
+    notes = note_segments(docx_path, id2name)
+    body = ",\n".join(json.dumps(n, ensure_ascii=True) for n in notes)
+    open(os.path.join(outdir, stem + "_przypisy.jsx"), "w", encoding="utf-8").write(
+        open(NOTES_TPL, encoding="utf-8").read().replace("/*NOTES*/", body))
+    return len(notes)
+
+
 def write_jsx(rows, total, cfg, outdir, stem, ast_texts=(), title=False):
     """Per-article InDesign scripts (report-only): Ibidem column check + post-import check; with non-author
     notes also the asterisk-series list (ast_texts: the notes in order, each "* …", title note first if title)."""
@@ -710,6 +820,37 @@ def _lower_first_ibidem(inls):
                 return _lower_first_ibidem(body)
         return True
     return False
+
+
+def drop_period_after_ellipsis(x):
+    """no full stop after an ellipsis (Polish punctuation): a short title "…" that ends a note printed "…*." (Pahulich,
+    West Ohueri, Tittel PTA; 09.12.2026). Notes only (the text's own punctuation is the author's); the strings of a note
+    in print order, so the italic span and the citation around the title do not hide the pair; a quote mark between
+    them (Quoted) keeps the stop."""
+    def strs(node, out):
+        if isinstance(node, list):
+            for e in node:
+                strs(e, out)
+        elif isinstance(node, dict):
+            t = node.get("t")
+            if t == "Str":
+                if node["c"]:                    # citeproc leaves empty strings between title and stop
+                    out.append(node)
+            elif t in ("Space", "SoftBreak", "LineBreak", "Quoted"):
+                out.append(None)
+            elif t == "Cite":
+                strs(node["c"][1], out)
+            elif "c" in node:
+                strs(node["c"], out)
+    for n in note_dicts({"blocks": x}):
+        seq = []
+        strs(n["c"], seq)
+        for a_, b_ in zip(seq, seq[1:]):
+            if a_ and b_ and a_["c"].endswith("…") and b_["c"].startswith(".") and not b_["c"].startswith(".."):
+                b_["c"] = b_["c"][1:]
+        for a_ in seq:
+            if a_ and "…." in a_["c"] and "…..." not in a_["c"]:
+                a_["c"] = a_["c"].replace("….", "…")
 
 
 def lower_ibidem_after_lead_in(x):
@@ -1020,6 +1161,8 @@ def main():
     if uncited:
         report["warnings"].append(f"printed though not cited in the notes (the author's bibliography, Kanon § 9.2): {uncited}")
     cited = [k for k in cited if k in refs]
+    for msg in short_title_problems(refs, cited, md_text):
+        (report["warnings"] if a.draft else report["errors"]).append(msg)
     printed = cited + uncited
 
     # 2. bibliography sections
@@ -1077,8 +1220,26 @@ def main():
         n_na = len(pre_all) - len(pre) - (1 if title_cites else 0)
         if len(pre) != len(na):
             report["errors"].append(f"internal: note sequence mismatch ({len(pre)} before / {len(na)} after citeproc)")
-        # §7.3 Ibidem: kept only where it is unambiguous and grammatical; else the short form is printed
+        # §7.3: the Ibidem of a note right after a non-author note is judged on the numbered series alone (pass C)
+        nc, ndc, from_c = None, None, set()
+        if any(after_na):
+            fd_, tmp_ = tempfile.mkstemp(suffix=".json", dir=work)
+            with os.fdopen(fd_, "w", encoding="utf-8") as fh_:
+                json.dump(author_series_doc(pandoc_json(comp_path)[0], integrity.na_kind, title_cites), fh_)
+            code_c, out_c, err_c = run(["pandoc", tmp_, "-f", "json", *base, "--csl", CSL, "-t", "json"])
+            C = json.loads(out_c) if not code_c else None
+            nc = notes_text(C) if C else None
+            if nc is None or len(nc) != len(na):
+                report["errors"].append("internal: numbered-series pass (Ibidem after a non-author note) failed: "
+                                        + (err_c.strip()[:200] if code_c else f"{len(nc or [])} / {len(na)} notes"))
+                nc = None
+            else:
+                ndc = note_dicts(C)
+                # §7.3 Ibidem: kept only where it is unambiguous and grammatical; else the short form is printed
         for i, (x, y) in enumerate(zip(na, nb), 1):
+            if nc and i - 1 < len(after_na) and after_na[i - 1] and "*Ibidem*" in nc[i - 1]:
+                x = nc[i - 1]               # Ibidem against the previous numbered note: what the reader sees
+                from_c.add(i)
             if "*Ibidem*" not in x or x == y:
                 continue
             mid = not re.match(r"^(?:(?:Zob|Por)\. (?:też )?|Np\. )?\*Ibidem\*", x) and \
@@ -1088,7 +1249,7 @@ def main():
             mid = mid or bool(re.search(r"\*Ibidem\*(?:,\s?" + IBID_LOC + r"\s?[\w–-]+)*\s?[,:]\s?(?!" + IBID_LOC + r")[^\W\d_]", x))
             prev_extra = i >= 2 and i - 2 < len(pre) and extra_source(pre[i - 2])
             cur_extra = i - 1 < len(pre) and extra_source(pre[i - 1])
-            after = i - 1 < len(after_na) and after_na[i - 1]
+            after = i not in from_c and i - 1 < len(after_na) and after_na[i - 1]   # an Ibidem of the non-author note
             if mid or prev_extra or cur_extra or after:
                 why = ("Ibidem inside a sentence" if mid else "previous note also cites another (literal) source" if prev_extra
                        else "this note also cites another (literal) source before it" if cur_extra
@@ -1097,8 +1258,11 @@ def main():
             else:
                 rows.append((i, x, y))
         literal_ibid = [i for i, x in enumerate(na, 1) if re.search(r"Ibidem|Ibid\.", x) and all(i != r[0] for r in rows + forced)]
+        nda = note_dicts(A)
+        for i in from_c - {r[0] for r in forced}:
+            nda[i - 1]["c"] = copy.deepcopy(ndc[i - 1]["c"])
         if forced:
-            nda, ndb = note_dicts(A), note_dicts(B)
+            ndb = note_dicts(B)
             for i, _, _, _ in forced:
                 nda[i - 1]["c"] = ndb[i - 1]["c"]
         # §7.3: no Ibidem inside a non-author note (it is printed apart from the numbered series)
@@ -1111,6 +1275,7 @@ def main():
                 report["warnings"].append("Ibidem in a non-author note replaced by the short form: " + ser(y_["c"][1])[:90])
         ast_texts = [ser(b["c"][1]) for b in ast_divs(A) if ser(b["c"][1]).startswith("* ")]
         lower_ibidem_after_lead_in(A["blocks"])      # last: every check above still sees "Ibidem"
+        drop_period_after_ellipsis(A["blocks"])
         merged = os.path.join(work, stem + ".json")
         open(merged, "w", encoding="utf-8").write(json.dumps(A))
         if not a.proof and any(r.get("DOI") for r in refs_list):
@@ -1131,6 +1296,8 @@ def main():
         if os.path.exists(docx_path) and not code_d:
             id2name = postprocess_docx(docx_path, cfg, report)
             ok = verify_docx(docx_path, cfg, id2name, len(notes), report, (n_na, n_title))
+            if not a.proof:
+                write_notes_jsx(docx_path, id2name, a.out, stem)
             for n_, ok_, d_ in report.get("verify", []):
                 if not ok_ and a.source and n_ in SOURCE_TYPO_VERIFY:
                     report.setdefault("source_typo", []).append(f"{n_}: {d_}")
