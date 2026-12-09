@@ -601,7 +601,7 @@ def verify_docx(path, cfg, id2name, expected_notes, report, expected_ast=(0, 0))
 
 # locator labels after Ibidem (Kanon § 7.2: s., k. S2r, t., szp., przyp., ks. 11, rozdz. 2, akt 4, sc. 1, w. 883)
 IBID_LOC = r"(?:(?:s|k|t|szp|przyp|ks|rozdz|sc|w)\.|akt\b)"
-# ------------------------------------------------------------------ ibidem map (§7.3; the full forms an older _ibidem.jsx typed)
+# ------------------------------------------------------------------ ibidem map (§7.3; report only: each Ibidem note beside its full form)
 SOURCE_TYPO_VERIFY = {"no em dash", "no English quotes “", "no ASCII ellipsis"}
 SOURCE_TYPO_LINT = {"EMDASH", "NOTE-AFTERDOT", "QUOTE-EN-IN-PL", "RANGE-SHORT", "SPACE-BEFOREPUNCT", "ELLIPSIS-DOTS"}
 

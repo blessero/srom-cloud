@@ -194,7 +194,7 @@ Calibration (Polish, verbatim):
 
 ## 11. Abbreviations
 
-Allowed: `s.` `t.` `z.` `nr` `cz.` `r.` `w.` `red.` `tłum.` `oprac.` `wyd.` `w:` `b.m.` `b.r.` `sygn.` `zesp.` `k.` caption metryka (§ 10.3) `fot.` `rys.` `mal.` `ryt.` `lit.` `proj.` `repr.` `nr inw.` `s. tyt.` `tabl.` post-Soviet `f. op. d. spr. l. ark. ob. zv.` `zob.` `por.` `i in.` (notes only) `W FN N K` `Ibidem` (italic) `przyp. tłum.` `przyp. red.` (formula closing a non-author note).
+Allowed: `s.` `t.` `z.` `nr` `cz.` `r.` `w.` `red.` `tłum.` `oprac.` `wyd.` `w:` `b.m.` `b.r.` `sygn.` `zesp.` `k.` caption metryka (§ 10.3) `fot.` `rys.` `mal.` `ryt.` `lit.` `proj.` `repr.` `nr inw.` `s. tyt.` `tabl.` post-Soviet `f. op. d. spr. l. ark. ob. zv.` `zob.` `por.` `i in.` (notes only) `W FN N K` `Ibidem` (italic) `przyp. tłum.` `przyp. red.` (formula closing a non-author note). Language names `ang.` `niem.` `łac.` `rom.` … lower case, capitalised at the start of a note like any sentence: `Rom. *baxtalo* ‘szczęśliwy’` (MB 09.12.2026).
 Never: `str.` `przeł.` `[w:]` `op. cit.` `dz. cyt.` `idem` `eadem` `tenże` `taż` `tamże` `loc. cit.` `vide` `cf.` `Hrsg.` `éd.` `под ред.`; roman numerals for editions, volumes, months.
 
 ## 12. Language

@@ -32,7 +32,7 @@ master is Cowork's copy (MB, K14 (a)); suffixes from vol. 19 without 0 o 1 l i (
 | checks | `scripts/mutate_keyed.py` | mutation test of a keyed text: does `check.py --keyed` catch page/work/key errors (step 4b) |
 | back | `scripts/take_back.py` | takes a delivered translation from srom-tlumacz's `work/<id>/` into `work/<id>/pl/` (sha256, re-import of the Word master, `--pair`) |
 | Word | `scripts/export_work.py` | SROM-MD → editor's Word working copy (tokens editable, lossless round trip) |
-| build | `scripts/build.py` | DOCX + report + query sheet `_pytania` + `_postimport.jsx` + `_ibidem.jsx` (+ `_gwiazdki.jsx`, `_doi.jsx`); `--proof` reading copy |
+| build | `scripts/build.py` | DOCX + report + query sheet `_pytania` + `_postimport.jsx` + `_przypisy.jsx` (+ `_gwiazdki.jsx`, `_doi.jsx`; `_ibidem.jsx` retired 09.12.2026); `--proof` reading copy |
 | rules | `csl/srom.csl`, `lua/srom_post.lua`, `config/styles.json` | citation style; DOCX styling; role → style names |
 | InDesign | `indesign/style_spec.json` → `scripts/make_style_setup.py` → `srom_style_setup.jsx` + `references/style-sheet.md` | house style definition and setup script |
 | docs | `references/*.md` | srom-md (format), handoff (contract with srom-tlumacz), indesign, decisions, style-sheet |

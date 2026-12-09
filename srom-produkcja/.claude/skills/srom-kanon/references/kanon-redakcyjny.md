@@ -480,6 +480,7 @@ Przykłady (dane schematyczne; w nawiasach kwadratowych – elementy, których w
 | `fot.`, `rys.`, `mal.`, `ryt.`, `lit.`, `proj.`, `repr.`, `nr inw.`, `s. tyt.`, `tabl.` | fotografia, rysunek, obraz, rycina, litografia, projekt, reprodukcja, numer inwentarzowy, strona tytułowa, tablica | metryka ilustracji (§ 10.3) |
 | `f.`, `op.`, `d.`, `spr.`, `l.`, `ark.`, `ob.`, `zv.` | archiwa postsowieckie | § 8.1 B |
 | `zob.`, `por.` | zobacz, porównaj | |
+| `ang.`, `niem.`, `łac.`, `rom.` … | nazwy języków | małą literą; na początku przypisu wielką, jak każde zdanie: `Ang. *Man*`, `Rom. *baxtalo* ‘szczęśliwy’` |
 | `i in.` | i inni | tylko w przypisach |
 | `W`, `FN`, `N`, `K` | materiały terenowe | |
 | `Ibidem` | tamże | kursywa |
@@ -756,5 +757,6 @@ Pozycje bibliograficzne deponuje się w Crossref **strukturalnie**. Źródłem d
 | 1.21, uzup. 06.12.2026 (2) | Rozstrzygnięcie z 06.12.2026 (MB): § 12.2.1 – zakres: przekłady z oryginału obcojęzycznego, nie tylko anglojęzycznego (tom 19: oryginał niemiecki); metadane angielskie przekładu z oryginału nieanglojęzycznego nadal wymagają osobnej regulacji. § 12.2.9 – bez wyliczenia języków: zgłoszenie w języku innym niż angielski po uzgodnieniu z redakcją, recenzja w języku oryginału. |
 | 1.21, uzup. 09.12.2026 | Rozstrzygnięcie z 09.12.2026 (MB, przypisy 19–22 i 80–81 tekstu L. Pahulich: „Ibidem” przerywane pełną formą skróconą): § 7.3 – przypis nieautorski nie przerywa ciągu `Ibidem` przypisów numerowanych (uchyla zakaz `Ibidem` w przypisie autora po przypisie nieautorskim); § 7.1 – w konwersji z systemu autor–data samo `(Ibid.)` oznacza to samo dzieło i tę samą stronę. |
 | 1.21, uzup. 09.12.2026 (2) | Rozstrzygnięcia z 09.12.2026 (MB, V19-108 i uwagi do tekstu L. Pahulich): § 4.3 – tytułu w przypisie i bibliografii nie tłumaczy się (uchyla przekład fakultatywny w nawiasie kwadratowym, także podany przez autora). § 7.3 – wielokropek tylko po tytule obciętym (poprawiony przykład: tytuł *Cyganie na polskich drogach* jest pełny); `cyt. za` wśród odesłań, po których `ibidem` małą literą. |
+| 1.21, uzup. 09.12.2026 (3) | § 11: skróty nazw języków (`ang.`, `rom.` …) – małą literą, na początku przypisu wielką (recenzja B. Bijaka, przyp. 1). |
 
 Zmiany wchodzą w życie od kolejnego tomu. Tomy opublikowane nie podlegają retroaktywnemu ujednoliceniu.

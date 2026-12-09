@@ -42,7 +42,7 @@ here (they go to a C-item), only what to do meanwhile; a line ending `(C<n>)` is
 - **Asterisk notes have no scripted place** (a separate frame above the notes puts the rule between `*` and the numbered notes). Set them
   as the opening paragraph(s) of the page's first footnote, in text order (vol. 18 look); `_doi.jsx` then misses links in them (it
   searches the text flow only), (fixed in C58: `_doi.jsx` now scans footnotes too).
-- **`_ibidem.jsx apply` retyped notes longer (until 01.12.2026; now it only shortens them back to Ibidem):** the story goes overset and an asterisk note lands a page from its marker; no step reflows.
+- **(history: `_ibidem.jsx` retired 09.12.2026)** **`_ibidem.jsx apply` retyped notes longer (until 01.12.2026; now it only shortens them back to Ibidem):** the story goes overset and an asterisk note lands a page from its marker; no step reflows.
   After Ibidem and after the final pass: autoflow, re-seat the asterisk notes, then verify (no overset, each note on its marker's page); `_ibidem.jsx apply` now prints `story overset: yes/no` (C58).
 - **Anchor sentences hold footnote markers (U+0004) mid-sentence**, so `findText` on the sentence finds nothing. Match on `story.contents`
   with the markers stripped.
