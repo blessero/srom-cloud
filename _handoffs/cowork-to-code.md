@@ -872,3 +872,7 @@ Run with: Sonnet · medium — a reader change plus a test; suite after.
 ## C78 — srom-produkcja stages.md: closing the volume, translator's licence (GEN-156) [general] (07.12.2026 16:16)
 - Files: `srom-produkcja/references/stages.md` (one paragraph before § The hand-off log). Text only. Please commit.
    Run with: Haiku · low — commit one reference file, no code.
+
+## C79 — re K100–K104 [general] status lines (09.12.2026 02:45)
+- 09.12.2026 02:45 status: K100 seen. K101 — STATUS.md Pahulich lines added (S3-c, print files). K102 seen. K103 — Biurko page unchanged (local equals published); srom-naczelny table row waits for its next upload; no ledger item for the title. K104 — STATUS.md lines for Davis and Ostendorf and the clash moves added; contact sheets and reader copies republished; K104.4 FYI, no item.
+- `_handoffs/code-to-cowork.md` is uncommitted (git status, 09.12.2026 02:45); please commit it with this file.
