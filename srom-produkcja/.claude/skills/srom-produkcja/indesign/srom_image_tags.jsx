@@ -43,8 +43,8 @@ function anchorParagraph(story, anchor) {
   if (r.length !== 1) { throw new Error("anchor found " + r.length + "x: " + anchor); }
   return {at: r[0].insertionPoints[0].index, p: r[0].paragraphs[0]};
 }
-// {A S1-a} ■  — bold, the tier letter in the tier's colour, the square (Zapf Dingbats) in the colour of the pick;
-// each marker line has one empty line before and after, all in one paragraph style (find and delete in one go)
+// {S1-a} ■ A  — bold, the square (Zapf Dingbats) in the colour of the pick, then the tier letter in the tier's colour;
+// all tags of one anchor in ONE line (a space between, no empty lines, 09.12.2026), in one paragraph style (find and delete in one go)
 function placeTags(story, C) {
   var base = pstyle("Tekst BEZ WCIĘCIA"), ps = doc.paragraphStyles.add({name: "ZNACZNIK ilustracji"});
   ps.basedOn = base; ps.justification = Justification.LEFT_ALIGN; ps.hyphenation = false; ps.nextStyle = ps;
@@ -57,27 +57,26 @@ function placeTags(story, C) {
   list.sort(function (x, y) { return y.at - x.at; });   // from the end, so earlier positions stay put
   for (i = 0; i < list.length; i++) {
     m = list[i].m;
-    var lines = [], flat = [], parts;
+    var flat = [], parts = [];   // the spec's line groups no longer matter: every tag of the marker goes into one line
     for (j = 0; j < m.lines.length; j++) {
-      parts = [];
-      for (n = 0; n < m.lines[j].length; n++) { parts.push("{" + m.lines[j][n][0] + " " + m.lines[j][n][1] + "} " + SQ); flat.push(m.lines[j][n]); }
-      lines.push(parts.join("    "));
+      for (n = 0; n < m.lines[j].length; n++) { parts.push("{" + m.lines[j][n][1] + "} " + SQ + " " + m.lines[j][n][0]); flat.push(m.lines[j][n]); }
     }
-    var block = "\r" + lines.join("\r\r") + "\r";
+    var tagline = parts.join(" ");
     var p = list[i].p, last = p.characters[-1], end = last.index + (last.contents === "\r" ? 1 : 0);
-    var text = block + "\r", start = end;
-    if (last.contents !== "\r") { text = "\r" + block; start = end + 1; }
+    var text = tagline + "\r", start = end;
+    if (last.contents !== "\r") { text = "\r" + tagline; start = end + 1; }
     story.insertionPoints[end].contents = text;
-    var r = story.characters.itemByRange(start, start + block.length);
+    var r = story.characters.itemByRange(start, start + tagline.length);
     r.appliedParagraphStyle = ps; r.clearOverrides(OverrideType.ALL); r.appliedCharacterStyle = doc.characterStyles[0];
-    var re = /\{([A-F]) ([^}]+)\} ■/g, h, c = 0;
-    while ((h = re.exec(block)) !== null) {
-      var i0 = start + h.index, i1 = i0 + h[0].length - 1;
+    var re = /\{([^}]+)\} ■ ([A-F])/g, h, c = 0;
+    while ((h = re.exec(tagline)) !== null) {
+      var i0 = start + h.index, i1 = i0 + h[0].length - 1;   // i1 = the tier letter, i1 - 2 = the square
       story.characters.itemByRange(i0, i1 - 2).appliedCharacterStyle = bold;
-      story.characters[i0 + 1].appliedCharacterStyle = cls[h[1]];
-      story.characters[i1].appliedCharacterStyle = sq[flat[c++][2]];
+      story.characters[i1 - 2].appliedCharacterStyle = sq[flat[c][2]];
+      story.characters[i1].appliedCharacterStyle = cls[h[2]];
+      c++;
     }
-    log("after „" + m.after + "…”: " + lines.join(" / "));
+    log("after „" + m.after + "…”: " + tagline);
   }
   story.recompose();
 }

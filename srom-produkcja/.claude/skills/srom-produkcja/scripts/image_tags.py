@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Image tagging (assets / illustrations / photos): a fresh InDesign file of one article, no images, with a marker
-{tier code} + square where each picked image goes. references/image-tagging.md.
+{id} + square + tier letter where each picked image goes. references/image-tagging.md.
 
   image_tags.py <work/<id>/sklad/tags.json> --check     validate the spec (anywhere)
   image_tags.py <work/<id>/sklad/tags.json>             build <name>.indd + .idml next to the spec (Mac, InDesign)
@@ -102,7 +102,7 @@ def check_pdf(pdf, spec):
     """the tags as printed: every code once with its tier, squares counted by colour"""
     import pymupdf
     d = pymupdf.open(pdf)
-    got = Counter(re.findall(r"\{([A-F]) ([^}\n]+)\}", "\n".join(p.get_text() for p in d)))
+    got = Counter((c, i) for i, c in re.findall(r"\{([^}\n]+)\}\s*(?:■|n)?\s*([A-F])(?![\w-])", "\n".join(p.get_text() for p in d)))
     want = Counter((c, i) for c, i, _ in expected(spec))
     bad = [] if got == want else [f"PDF tags differ: missing {sorted(want - got)}, extra {sorted(got - want)}"]
     squares = Counter()
