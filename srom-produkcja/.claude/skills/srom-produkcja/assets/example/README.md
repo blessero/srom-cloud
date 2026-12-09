@@ -8,4 +8,4 @@ Command (run in this folder, `python3` with `srom-produkcja/requirements.txt` in
 
 `python3 ../../scripts/build.py input/ostendorf_pl_wycinek.md --refs input/refs.json --out expected`
 
-Produced by the command: expected/ostendorf_pl_wycinek.txt, expected/ostendorf_pl_wycinek_report.md, expected/ostendorf_pl_wycinek_pytania.md, expected/ostendorf_pl_wycinek_pytania.csv, expected/ostendorf_pl_wycinek_citations.json, expected/ostendorf_pl_wycinek_postimport.jsx, expected/ostendorf_pl_wycinek_ibidem.jsx, expected/ostendorf_pl_wycinek_gwiazdki.jsx, expected/ostendorf_pl_wycinek_doi.jsx, expected/ostendorf_pl_wycinek.docx
+Produced by the command: expected/ostendorf_pl_wycinek.txt, expected/ostendorf_pl_wycinek_report.md, expected/ostendorf_pl_wycinek_pytania.md, expected/ostendorf_pl_wycinek_pytania.csv, expected/ostendorf_pl_wycinek_citations.json, expected/ostendorf_pl_wycinek_postimport.jsx, expected/ostendorf_pl_wycinek_gwiazdki.jsx, expected/ostendorf_pl_wycinek_doi.jsx, expected/ostendorf_pl_wycinek.docx

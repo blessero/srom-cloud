@@ -74,10 +74,10 @@ Start a volume from `SROM_szablon_v3.idml`, never from an older volume's INDD: a
 as „Cambria (TT)” (not available), which a new „Cambria” resolves to, so `srom_style_setup.jsx` fails on every bold or
 italic style (Bijak, 23.11.2026).
 
-## After final layout: Ibidem, asterisks, bookmarks, DOI links
+## After final layout: asterisks, bookmarks, DOI links
 
-`<article>_ibidem.jsx` and `<article>_gwiazdki.jsx` report first, then ask whether to make the changes themselves
-(MB, 02.10.2026): a note retyped in full at a page turn under the old same-column rule goes back to Ibidem (01.12.2026);
+Ibidem needs no step after layout (Kanon § 7.3: also at the top of a page; `_ibidem.jsx` retired 09.12.2026).
+`<article>_gwiazdki.jsx` reports first, then asks whether to make the changes itself (MB, 02.10.2026):
 markers and asterisk notes get their asterisks. One undo step each; run again after reflow. Moving the asterisk notes above
 the numbered notes of their page stays by hand.
 `indesign/srom_zakladki.jsx` (general, in the panel): PDF bookmarks from Tytuł / Śródtytuł / Śródtytuł MAŁE; a rerun
@@ -159,16 +159,6 @@ Retyping replaces only the note's text after its number and separator, and sets 
 styles (Kursywa…): body text, images and the design stay; tracking set by hand on that note is lost. A count that
 differs from the build stops it; a two-paragraph note is left for the hand. Check the page breaks afterwards: notes
 change length. Body-text corrections are still made by hand.
-
-## Only on a layout made before 01.12.2026: `<article>_ibidem.jsx`
-
-Kanon §7.3 since 01.12.2026 (MB): *Ibidem* whenever the previous note is the same work, also at the top of a page
-or column; nothing to check after layout (the same-column rule broke on every reflow, [Paszko]). The build still
-prints the short form wherever *Ibidem* would be ambiguous or ungrammatical (listed in the build report). The script
-finds a note that its older version retyped in full at a page turn and offers to put the Ibidem back (`BACK TO IBIDEM`,
-lower case after a lead-in); it also reports a note count that differs from the build and an Ibidem edited away.
-Report file `<document>_ibidem.txt` is saved next to the INDD. Literal (non-CSL) Ibidem notes are listed in the build
-report — check them by eye.
 
 ## After final layout: `<article>_gwiazdki.jsx` (only if the article has non-author notes)
 

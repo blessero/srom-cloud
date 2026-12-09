@@ -65,8 +65,8 @@ check("10 real footnotes", len(notes) == 10, len(notes))
 check("note 3: mid-note citation unbracketed, no '.;', suffix 'i n.' kept",
       nt[2] == "L. Mróz, Tytuł rozdziału, w: Tytuł tomu, red. A. Kowalski, Wydawnictwo, Kraków 2011, s. 90; zob. też M. Kołaczek, Tytuł artykułu, „Studia Romologica”, 2012, nr 5, s. 215 i n.", nt[2])
 check("note 2 Ibidem", nt[1] == "Ibidem, s. 17.", nt[1])
-check("note 6 short form after literal notes", nt[5] == "Ficowski, Cyganie na polskich drogach…, s. 51.", nt[5])
-check("note 8 short form after multi-work note", nt[7] == "Ficowski, Cyganie na polskich drogach…, s. 60.", nt[7])
+check("note 6 short form after literal notes", nt[5] == "Ficowski, Cyganie na polskich drogach, s. 51.", nt[5])
+check("note 8 short form after multi-work note", nt[7] == "Ficowski, Cyganie na polskich drogach, s. 60.", nt[7])
 check("literal archival note untouched", nt[3].startswith("Archiwum Narodowe w Krakowie (dalej: ANK)"), nt[3])
 ital = [ptext(r) for r in fn.iter(W + "r") if r.find(W + "rPr/" + W + "rStyle") is not None]
 check("Ibidem italic via char style", "Ibidem" in ital, ital)
@@ -77,8 +77,8 @@ check("footnote paragraph style renamed to template name", fstyle == ["Przypis"]
 check("no w:lang anywhere", b"w:lang" not in z.read("word/styles.xml") and b"w:lang" not in z.read("word/document.xml"))
 body = seq[1][1]
 check("sentence text intact around markers (abbrev. period, closing quote)", "XV w. Jerzy" in body and "marginalizację”" in body)
-jsx = open(os.path.join(out, stem + "_ibidem.jsx"), encoding="utf-8").read()
-check("ibidem JSX lists notes 2, 7, 9 with short-form fallback", all(f"  {n}: {{" in jsx for n in (2, 7, 9)) and "EXPECTED_TOTAL = 10;" in jsx)
+check("no _ibidem.jsx any more (Ibidem needs no layout step, 01.12.2026; retired 09.12.2026); _przypisy.jsx with the 10 notes",
+      not os.path.exists(os.path.join(out, stem + "_ibidem.jsx")) and open(os.path.join(out, stem + "_przypisy.jsx"), encoding="utf-8").read().count("\n[[") == 10)
 check("postimport JSX has whitelist + total", "EXPECTED_TOTAL = 10;" in open(os.path.join(out, stem + "_postimport.jsx"), encoding="utf-8").read())
 check("no ISBN query (Kanon § 9.1, 9.7: ISBN only when the author gives it)", "ISBN" not in open(os.path.join(out, stem + "_pytania.md"), encoding="utf-8").read())
 
@@ -233,18 +233,18 @@ check("nested italics: inner run roman, no warning (§ 3.4)", code == 0 and "nes
 
 code, out, stem, rep = build(md_text="A[^1] b[^2].\n\n[^1]: [@ficowski1985, s. 5].\n\n[^2]: Szerzej o tym pisze [@ficowski1985, s. 7].\n")
 txt = open(os.path.join(out, stem + ".txt"), encoding="utf-8").read()
-check("Ibidem that would stand mid-sentence is printed as the short form", code == 0 and "Szerzej o tym pisze Ficowski, Cyganie na polskich drogach…, s. 7." in txt and "replaced by the short form" in rep, txt + rep[:900])
+check("Ibidem that would stand mid-sentence is printed as the short form", code == 0 and "Szerzej o tym pisze Ficowski, Cyganie na polskich drogach, s. 7." in txt and "replaced by the short form" in rep, txt + rep[:900])
 code, out, stem, rep = build(md_text="A[^1] b[^2] c[^3] d[^4].\n\n[^1]: [@ficowski1985, s. 5].\n\n[^2]: Uwaga. Zob. [@ficowski1985], "
                              "gdzie więcej o tym.\n\n[^3]: [@ficowski1985, s. 7] (przekład własny).\n\n[^4]: [@ficowski1985, {akt 4, sc. 1, w. 782–806}].\n")
 txt = open(os.path.join(out, stem + ".txt"), encoding="utf-8").read()
 check("Ibidem after a lead-in with the sentence going on ('Zob. Ibidem, gdzie …', West Ohueri n. 53) -> short form; "
       "an author's bracketed remark or a drama locator (akt, sc., w.) after it does not continue the sentence -> Ibidem kept",
-      code == 0 and "Zob. Ficowski, Cyganie na polskich drogach…, gdzie" in txt and "Ibidem, s. 7 (przekład własny)" in txt
+      code == 0 and "Zob. Ficowski, Cyganie na polskich drogach, gdzie" in txt and "Ibidem, s. 7 (przekład własny)" in txt
       and "Ibidem, akt 4, sc. 1, w. 782–806." in txt,
       txt + rep[:900])
 code, out, stem, rep = build(md_text="A[^1] b[^2].\n\n[^1]: ANK, 29/456, sygn. 12, k. 41; [@ficowski1985, s. 5].\n\n[^2]: [@ficowski1985, s. 7].\n")
 txt = open(os.path.join(out, stem + ".txt"), encoding="utf-8").read()
-check("after a note citing an archival unit AND a work, the next note gets the short form, not Ibidem", code == 0 and "[2] Ficowski, Cyganie na polskich drogach…, s. 7." in txt, txt)
+check("after a note citing an archival unit AND a work, the next note gets the short form, not Ibidem", code == 0 and "[2] Ficowski, Cyganie na polskich drogach, s. 7." in txt, txt)
 
 code, out, stem, rep = build(md_text="Tekst <!-- uwaga redakcji --> dalej[^1].\n\n<!-- luźna notatka -->\n\n[^1]: [@ficowski1985, s. 5].\n")
 txt = open(os.path.join(out, stem + ".txt"), encoding="utf-8").read()
@@ -266,7 +266,7 @@ check("particle 'de' outside small caps, institution not small-capped (kanon §9
 
 code, out, stem, rep = build(md_text="A[^1] b[^2].\n\n[^1]: [@ficowski1985, s. 5].\n\n[^2]: ANK, 29/456, sygn. 12, k. 41; [@ficowski1985, s. 7].\n")
 txt = open(os.path.join(out, stem + ".txt"), encoding="utf-8").read()
-check("Ibidem that would follow an archival reference in the same note -> short form", code == 0 and "k. 41; Ficowski, Cyganie na polskich drogach…, s. 7." in txt, txt)
+check("Ibidem that would follow an archival reference in the same note -> short form", code == 0 and "k. 41; Ficowski, Cyganie na polskich drogach, s. 7." in txt, txt)
 
 # ---- tables, verse, interlinear examples reach the DOCX with template styles only
 blk = open(os.path.join(FX, "blocks.md"), encoding="utf-8").read()

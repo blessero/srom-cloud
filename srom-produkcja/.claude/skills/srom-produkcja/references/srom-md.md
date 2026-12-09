@@ -63,7 +63,7 @@ tlumaczenie: "Imię Nazwisko"
 
 | need | write | prints (first / later) |
 |---|---|---|
-| one work, page | `[@ficowski1985, s. 15]` | J. Ficowski, *Cyganie…*, Wydawnictwo Literackie, Kraków 1985, s. 15. / Ficowski, *Cyganie na polskich drogach…*, s. 15. / *Ibidem*, s. 15. |
+| one work, page | `[@ficowski1985, s. 15]` | J. Ficowski, *Cyganie…*, Wydawnictwo Literackie, Kraków 1985, s. 15. / Ficowski, *Cyganie na polskich drogach*, s. 15. / *Ibidem*, s. 15. |
 | several works | `[@a, s. 1; @b, s. 2]` or `[@a, s. 1]; zob. też [@b]` | joined with "; " |
 | see / compare | `[Zob. @a, s. 5]` or `Zob. [@a]` | prefix kept; without a page = whole work |
 | page range, "and following" | `[@a, s. 215–220]`, `[@a, s. 215 i n.]` | |
@@ -158,8 +158,8 @@ Typed by Claude from the author's bibliography and notes, then verified: `cite_m
 | `type` | book, chapter, article-journal, article-newspaper, entry-encyclopedia, thesis, report, webpage, motion_picture, paper-conference |
 | `author` / `editor` / `translator` / `director` | `{"family": "Mróz", "given": "Lech"}` — normal case, never capitals; particles per Kanon § 9.5 (the name's own language, LC NAF heading): a preposition particle is `dropping-particle` (`{"family": "Fuente", "given": "Alejandro", "dropping-particle": "de la"}` → note "A. de la Fuente", short form "Fuente", bibliography "Fuente, Alejandro de la", sorted under F); an article or fused particle (`La Fontaine`, American `Van Buren`) stays in `family`; Portuguese compound surnames sort under the last element — not expressible in CSL-JSON: keep the full surname in `family` and list the case when the person is a first author; institution `{"literal": "GUS"}` |
 | `title` | as published; Cyrillic transliterated per kanon §9.6; an omission marked in the author's list (". . ." in a long early-modern title) → `[…]` (§ 3.5, § 4.1), the words stay |
-| `title-short` | the short title for later citations, **with** `…` if truncated (`Cyganie na polskich drogach…`) |
-| `original-title` | Polish translation of a foreign title, printed in [ ] |
+| `title-short` | the short title for later citations, **with** `…` if truncated (`Dzieje Cyganów-Romów…`), the full title if short enough (`Cyganie na polskich drogach`); every work cited twice whose title has a subtitle needs one (the final build stops without it) |
+| `original-title` | not printed (Kanon § 4.3, 09.12.2026: no translated titles in the apparatus); leave it out |
 | `container-title` | journal / volume / encyclopedia / website |
 | `volume`, `volume-title` | `t. 2: *Tytuł tomu*` |
 | `issue` | numeric → "nr 5"; anything else verbatim (`"z. 2"`) |

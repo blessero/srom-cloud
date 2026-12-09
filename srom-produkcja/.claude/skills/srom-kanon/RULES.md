@@ -50,7 +50,7 @@ Apparatus dates `dd.mm.rrrr`, zero-padded, **no `r.` after a numeric date.** Exc
 
 | Element | Primary | Secondary |
 |---|---|---|
-| Title in notes/bibliography | original (Cyrillic → ALA-LC) | translation optional, **`[square brackets]` directly after the title** |
+| Title in notes/bibliography | original (Cyrillic → ALA-LC) | **no translation** (MB 09.12.2026); where the meaning matters, translate it in the body (next row) |
 | Title mentioned in body | original italic (Cyrillic → Polish transcription) | Polish rendering (round brackets), first mention |
 | Work with a Polish edition | Polish edition's title | original in brackets |
 | Journal, archive, fonds, unit | original | never translated |
@@ -59,7 +59,7 @@ Apparatus dates `dd.mm.rrrr`, zero-padded, **no `r.` after a numeric date.** Exc
 | Legal act | original | Polish translation in brackets |
 | Term | Polish equivalent | original italic in brackets |
 
-Examples: `N. Demeter, *Istoriia tsygan* [Historia Cyganów], Nauka, Moskva 2018, s. 5.` · body: *…(obecnie Archiw Wnieszniej Politiki Rossijskoj Impierii)…* · note: `Arkhiv vneshneĭ politiki Rossiĭskoĭ imperii (dalej: AVPRI)` — the abbreviation may be used in the body and bridges both forms.
+Examples: `N. Demeter, *Istoriia tsygan*, Nauka, Moskva 2018, s. 5.` (no translated title in the apparatus, MB 09.12.2026) · body: *…(obecnie Archiw Wnieszniej Politiki Rossijskoj Impierii)…* · note: `Arkhiv vneshneĭ politiki Rossiĭskoĭ imperii (dalej: AVPRI)` — the abbreviation may be used in the body and bridges both forms.
 
 ## 5. Romani terms, glosses, linguistic examples
 
@@ -105,8 +105,8 @@ Initial + surname (`R.L. Turner`) for **every person in a note**: author, editor
 **Locator:** always when a specific place is cited, without exception for a quotation. A reference to the work as a whole has no page (and no article page range — the bibliography has it); the editor confirms each; a quotation without a page is a query to the author.
 
 ### 7.3. Subsequent citations
-`Ficowski, *Cyganie na polskich drogach…*, s. 51.` Short title fixed once; `…` when truncated, a short enough title given in full without `…`. Multi-author: `Mróz, Bartosz, *Tytuł…*`; 4+ `Fiałkowska i in., *Tytuł…*`; edited volume or other work without an author: the short title alone (`*Tytuł tomu…*, s. 90`).
-`*Ibidem*, s. 52.` only if the immediately preceding note cites the same work, also when the note opens a new page or column (no check after layout; MB, 01.12.2026). Never inside a sentence; never when this or the preceding note also cites a non-bibliographic source (archival unit, press issue, legal act); never in a non-author note — short form instead. A non-author (asterisk) note does not break the numbered series: Ibidem is judged on the previous numbered note (MB, 09.12.2026). In author-date conversion a bare `(Ibid.)` is the same work and the same page as the citation before it. After a lead-in (`zob.`, `zob. też`, `por.`, `np.`) it is lower case: `zob. ibidem, s. 5`.
+`Ficowski, *Cyganie na polskich drogach*, s. 51.` / `Mróz, *Dzieje Cyganów-Romów…*, s. 14.` Short title fixed once; `…` when truncated, a short enough title given in full without `…`. Multi-author: `Mróz, Bartosz, *Tytuł…*`; 4+ `Fiałkowska i in., *Tytuł…*`; edited volume or other work without an author: the short title alone (`*Tytuł tomu…*, s. 90`).
+`*Ibidem*, s. 52.` only if the immediately preceding note cites the same work, also when the note opens a new page or column (no check after layout; MB, 01.12.2026). Never inside a sentence; never when this or the preceding note also cites a non-bibliographic source (archival unit, press issue, legal act); never in a non-author note — short form instead. A non-author (asterisk) note does not break the numbered series: Ibidem is judged on the previous numbered note (MB, 09.12.2026). In author-date conversion a bare `(Ibid.)` is the same work and the same page as the citation before it. After a lead-in (`zob.`, `zob. też`, `por.`, `np.`, `cyt. za`) it is lower case: `zob. ibidem, s. 5`, `Cyt. za ibidem, s. 129`.
 **Forbidden:** `op. cit.` `dz. cyt.` `idem` `eadem` `tenże` `taż` `tamże` `loc. cit.` `passim` (as locator), year letters (`2012a`).
 
 ### 7.4. Substantive notes

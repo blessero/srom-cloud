@@ -8,7 +8,7 @@
   <!--
     Data conventions (CSL-JSON, see SKILL.md):
       title-short     short title exactly as printed in subsequent notes, incl. "…" if truncated (§7.3)
-      original-title  Polish translation of a foreign title, printed in [ ] after the title (§4.3)
+      original-title  not printed (Kanon § 4.3, MB 09.12.2026: no translated titles in notes or bibliography)
       note            physical form / holding remark, printed in ( ) at the very end (§7.2)
       publisher-place literal "b.m." only when the SOURCE lacks it; a missing field prints [BRAK …]
       issue           numeric -> "nr N"; non-numeric printed verbatim (use "z. 2" for zeszyt)
@@ -97,7 +97,6 @@
   <macro name="title-full">
     <group delimiter=" ">
       <text variable="title" font-style="italic"/>
-      <text variable="original-title" prefix="[" suffix="]"/>
     </group>
   </macro>
   <macro name="title-short">

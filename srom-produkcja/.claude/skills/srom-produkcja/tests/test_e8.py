@@ -52,7 +52,7 @@ t("asterisk notes: title note first, then in text order, each opening '* '",
 t("asterisk notes are the last paragraphs of the document (after the bibliography)",
   [pname(p) for p in paras[-5:]] == [AST_P] * 5, [pname(p) for p in paras[-6:]])
 t("title note no longer at the top of the text", pname(paras[0]) != AST_P, pname(paras[0]))
-t("no Ibidem inside an asterisk note (short form instead)", not any("Ibidem" in a for a in ast) and "Cyganie na polskich drogach…, s. 16" in ast[1], ast[1])
+t("no Ibidem inside an asterisk note (short form instead)", not any("Ibidem" in a for a in ast) and "Cyganie na polskich drogach, s. 16" in ast[1], ast[1])
 t("numbered note after a non-author note: Ibidem judged on the numbered series (the * note between does not count; "
   "Kanon § 7.3, MB 09.12.2026)", ntexts[1] == "Ibidem, s. 17.", (ntexts[1], rep[rep.find("## Ibidem replaced"):][:300]))
 t("DOCX verification lines for the series pass", "[x] asterisk markers in the text = translator/editorial notes: markers 3 / notes 3" in rep
@@ -128,6 +128,17 @@ c_, rep_, o_ = build_r(refs_with("Narodowy Spis Powszechny…"))
 txt_ = open(os.path.join(o_, "st.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(o_, "st.txt")) else ""
 t("short title ending in …: no full stop after it at the end of a note", c_ == 0 and "Powszechny…\n" in txt_.replace("*", "")
   and "…." not in txt_, txt_[-400:])
+
+# Kanon § 7.3 (09.12.2026): lead-ins inside the citation ("[Zob. @key]", "[Cyt. za @key]") keep Ibidem, lower case
+cz_ = os.path.join(sd_, "cz.md")
+open(cz_, "w", encoding="utf-8").write("Tekst[^1] dalej[^2] i „cytat”[^3] koniec.\n\n[^1]: [@ficowski1985, s. 4].\n\n"
+                                       "[^2]: [Zob. @ficowski1985, s. 5].\n\n[^3]: [Cyt. za @ficowski1985, s. 6].\n")
+o_ = tempfile.mkdtemp()
+r_ = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "build.py"), cz_, "--refs", REFS, "--out", o_],
+                    capture_output=True, text=True)
+tz_ = open(os.path.join(o_, "cz.txt"), encoding="utf-8").read() if os.path.exists(os.path.join(o_, "cz.txt")) else r_.stdout + r_.stderr
+t("'[Zob. @key]' and '[Cyt. za @key]' after the same work: 'Zob. ibidem', 'Cyt. za ibidem'",
+  "[2] Zob. ibidem, s. 5." in tz_ and "[3] Cyt. za ibidem, s. 6." in tz_, tz_[-500:])
 
 n, ok = len(res), sum(res)
 print(f"E8 ALL PASS {n}/{n}" if ok == n else f"E8 FAILED {n - ok}/{n}")

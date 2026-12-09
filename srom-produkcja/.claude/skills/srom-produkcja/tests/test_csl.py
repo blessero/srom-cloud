@@ -78,7 +78,7 @@ NOTES = [
     ("fuente2020", "s. 5", "A. de la Fuente, A.J. Gross, *Becoming Free*, Cambridge University Press, Cambridge 2020, s. 5."),
     ("hippel1995", "s. 42", "W. von Hippel, *Armut, Unterschichten, Randgruppen*, Oldenbourg, München 1995, s. 42."),
     ("kopanska2018", "s. 60", "J. Kopańska, *Tytuł*, Uniwersytet Jagielloński, Kraków 2018, s. 60 (maszynopis pracy doktorskiej, egzemplarz przechowywany w Bibliotece Jagiellońskiej)."),
-    ("demeter2018", "s. 5", "N. Demeter, *Istoriia tsygan* [Historia Cyganów], Nauka, Moskva 2018, s. 5."),
+    ("demeter2018", "s. 5", "N. Demeter, *Istoriia tsygan*, Nauka, Moskva 2018, s. 5."),
     ("nowak1963", "s. 3", "J. Nowak, *Tytuł artykułu*, „Gazeta Krakowska”, 1963, nr 145, s. 3."),
     ("nsp2021", "{tabl. 14}", "*Narodowy Spis Powszechny Ludności i Mieszkań 2021. Wyniki wstępne*, GUS, Warszawa 2022, tabl. 14."),
     ("kowalskiweb", None, "A. Kowalski, *Tytuł tekstu*, w: *Nazwa serwisu*, https://przyklad.pl/tekst [dostęp: 18.03.2025]."),
@@ -107,7 +107,7 @@ BIB = {
     "edycja1865": "*Relacja z Plymouth*, red. Henry Dexter, Wydawnictwo, Boston 1865.",
     "odpowiedzi1957": "*Odpowiedzi na kwestionariusz*, tłum. i red. Klaus G. Loewald, Paul S. Taylor, „The William and Mary Quarterly”, 1957, t. 14, nr 2, s. 205–231.",
     "list1900": "*Tytuł listu*, w: *Tytuł tomu*, red. Reuben Gold Thwaites, t. 67, Wydawnictwo, Cleveland 1900.",
-    "demeter2018": "[Demeter]{.sc} Nadezhda, *Istoriia tsygan* [Historia Cyganów], Nauka, Moskva 2018.",
+    "demeter2018": "[Demeter]{.sc} Nadezhda, *Istoriia tsygan*, Nauka, Moskva 2018.",
     "kopanska2018": "[Kopańska]{.sc} Joanna, *Tytuł*, Uniwersytet Jagielloński, Kraków 2018 (maszynopis pracy doktorskiej, egzemplarz przechowywany w Bibliotece Jagiellońskiej).",
     "rozdzialisl2003": "[O’Reilly]{.sc} William, **Divide et impera*: Race and Administration*, w: *Tytuł tomu*, red. Guðmundur Hálfdanarson, Ann Katherine Isaacs, tłum. Jan Nowak, Edizioni Plus, Pisa 2003, s. 77–100.",
     "seria1995": "[Nowicki]{.sc} Piotr, *Armut*, Oldenbourg, München 1995 („Enzyklopädie Geschichte”, 34).",   # GEN-5
@@ -125,9 +125,9 @@ POSITION_EXP = [
     "*Ibidem*, s. 17.",
     "*Ibidem*.",
     "Archiwum X.",
-    "Ficowski, *Cyganie na polskich drogach…*, s. 20.",
-    "L. Mróz, A. Bartosz, *Tytuł pracy*, Wydawnictwo, Warszawa 1998, s. 40; Ficowski, *Cyganie na polskich drogach…*, s. 21.",
-    "Ficowski, *Cyganie na polskich drogach…*, s. 21.",
+    "Ficowski, *Cyganie na polskich drogach*, s. 20.",
+    "L. Mróz, A. Bartosz, *Tytuł pracy*, Wydawnictwo, Warszawa 1998, s. 40; Ficowski, *Cyganie na polskich drogach*, s. 21.",
+    "Ficowski, *Cyganie na polskich drogach*, s. 21.",
     "M. Kołaczek, *Tytuł artykułu*, „Studia Romologica”, 2012, nr 5, [BRAK STRONY].",
     "*Ibidem*, s. 212.",
 ]
@@ -151,7 +151,7 @@ def main():
         pairs = [(k, notes[i] if i < len(notes) else "<missing>", exp) for i, (k, _, exp) in enumerate(NOTES)]
         # short form (§7.3)
         n2 = notes_of(render("A [@ficowski1985, s. 15]. B [@mroz1998, s. 1]. C [@ficowski1985, s. 51].")["blocks"])
-        pairs.append(("short-form", n2[2], "Ficowski, *Cyganie na polskich drogach…*, s. 51."))
+        pairs.append(("short-form", n2[2], "Ficowski, *Cyganie na polskich drogach*, s. 51."))
         n4 = notes_of(render("A [@hippel1995, s. 42]. B [@mroz1998, s. 1]. C [@hippel1995, s. 43].")["blocks"])
         pairs.append(("short form without the preposition particle (§ 9.5)", n4[2], "Hippel, *Armut, Unterschichten, Randgruppen*, s. 43."))
         n6 = notes_of(render("A [@kowalski2011, s. 88]. B [@mroz1998, s. 1]. C [@kowalski2011, s. 90].")["blocks"])

@@ -95,6 +95,6 @@ t("no DOI in the refs: no _doi.jsx (the old one removed)", r.returncode == 0 and
 inst_p = next((p for p in (os.path.join(ROOT, "..", "..", "..", "tools", "install_scripts.sh"),
                            os.path.join(ROOT, "..", "..", "..", "..", "local", "install_scripts.sh")) if os.path.exists(p)), "")
 inst = open(inst_p, encoding="utf-8").read() if inst_p else ""
-t("install_scripts.sh links the article's _doi.jsx into the panel", "postimport ibidem gwiazdki doi" in inst)
+t("install_scripts.sh links the article's _doi.jsx into the panel", "postimport przypisy gwiazdki doi" in inst)
 n, ok = len(res), sum(res)
 print(f"DOI ALL PASS {n}/{n}" if ok == n else f"DOI FAILED {n - ok}/{n}")

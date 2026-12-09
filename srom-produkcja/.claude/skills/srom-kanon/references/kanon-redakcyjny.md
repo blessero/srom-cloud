@@ -122,7 +122,7 @@ Zakaz bękartów, wdów, jednoliterowych spójników na końcu wiersza. Minimum 
 
 | Element | Forma podstawowa | Uzupełnienie |
 |---|---|---|
-| Tytuł w przypisie i bibliografii | oryginał (cyrylica: ALA-LC, § 9.6) | przekład fakultatywny, **w nawiasie kwadratowym bezpośrednio po tytule** |
+| Tytuł w przypisie i bibliografii | oryginał (cyrylica: ALA-LC, § 9.6) | bez przekładu; gdy znaczenie tytułu waży w wywodzie – przekład w tekście (wiersz niżej) |
 | Tytuł wzmiankowany w tekście | oryginał, kursywa (cyrylica: transkrypcja polska) | polski przekład w nawiasie okrągłym, pierwsze wystąpienie |
 | Dzieło z wydanym przekładem polskim | tytuł wydania polskiego | oryginał w nawiasie, pierwsze wystąpienie |
 | Czasopismo, gazeta, archiwum, zespół, jednostka | oryginał | nie tłumaczymy |
@@ -131,8 +131,8 @@ Zakaz bękartów, wdów, jednoliterowych spójników na końcu wiersza. Minimum 
 | Akt prawny | oryginał | polskie tłumaczenie w nawiasie, pierwsze wystąpienie |
 | Termin, pojęcie | polski odpowiednik | oryginał kursywą w nawiasie, pierwsze wystąpienie |
 
-Przekład tytułu w aparacie:
-> N. Demeter, *Istoriia tsygan* [Historia Cyganów], Nauka, Moskva 2018, s. 5.
+Tytuł w aparacie – w oryginale, bez przekładu w nawiasie (także gdy podał go autor):
+> N. Demeter, *Istoriia tsygan*, Nauka, Moskva 2018, s. 5.
 
 Instytucja w cyrylicy w tekście głównym:
 > …źródła pochodzące z niedostępnego dla innych badaczy archiwum rosyjskiego Ministerstwa Spraw Zagranicznych (obecnie Archiw Wnieszniej Politiki Rossijskoj Impierii)…
@@ -230,11 +230,11 @@ Zasady wspólne:
 - **Uwagi o postaci fizycznej i miejscu przechowywania** (maszynopis, rękopis, egzemplarz w bibliotece) – w nawiasie okrągłym **na samym końcu pozycji**.
 
 ### 7.3. Przywołania kolejne
-Forma skrócona: `Ficowski, *Cyganie na polskich drogach…*, s. 51.` Skrócony tytuł ustala się raz i stosuje bez zmian; tytuł skrócony kończy wielokropek, tytuł dostatecznie krótki podaje się w pełnym brzmieniu, bez wielokropka.
+Forma skrócona: `Ficowski, *Cyganie na polskich drogach*, s. 51.` (tytuł dostatecznie krótki); `Mróz, *Dzieje Cyganów-Romów…*, s. 14.` (tytuł obcięty) Skrócony tytuł ustala się raz i stosuje bez zmian; tytuł skrócony kończy wielokropek, tytuł dostatecznie krótki podaje się w pełnym brzmieniu, bez wielokropka.
 
 Prace wieloautorskie: dwóch lub trzech autorów – nazwiska po przecinku (`Mróz, Bartosz, *Tytuł pracy…*`); czterech i więcej – `Fiałkowska i in., *Tytuł pracy…*`; praca zbiorowa i inne dzieło bez autora – sam tytuł skrócony (`*Tytuł tomu…*, s. 90`). W bibliografii wymienia się zawsze wszystkich autorów (§ 9.1).
 
-**`Ibidem`** – wyłącznie gdy przypis bezpośrednio poprzedzający odsyła do tego samego dzieła – także wtedy, gdy przypis z `Ibidem` otwiera nową stronę lub kolumnę (bez kontroli po złamaniu). Nie stosuje się go wewnątrz zdania ani wtedy, gdy ten sam lub poprzedzający przypis przywołuje także źródło inne niż opis bibliograficzny (jednostkę archiwalną, numer prasy, akt prawny); nie występuje też w przypisach nieautorskich. Przypis nieautorski (ciąg gwiazdkowy, § 7.1) nie przerywa ciągu przypisów numerowanych: o `Ibidem` rozstrzyga poprzedni przypis numerowany. W tych przypadkach – forma skrócona. **Po odesłaniu** (`zob.`, `zob. też`, `por.`, `np.`) – małą literą: `zob. ibidem, s. 5`.
+**`Ibidem`** – wyłącznie gdy przypis bezpośrednio poprzedzający odsyła do tego samego dzieła – także wtedy, gdy przypis z `Ibidem` otwiera nową stronę lub kolumnę (bez kontroli po złamaniu). Nie stosuje się go wewnątrz zdania ani wtedy, gdy ten sam lub poprzedzający przypis przywołuje także źródło inne niż opis bibliograficzny (jednostkę archiwalną, numer prasy, akt prawny); nie występuje też w przypisach nieautorskich. Przypis nieautorski (ciąg gwiazdkowy, § 7.1) nie przerywa ciągu przypisów numerowanych: o `Ibidem` rozstrzyga poprzedni przypis numerowany. W tych przypadkach – forma skrócona. **Po odesłaniu** (`zob.`, `zob. też`, `por.`, `np.`, `cyt. za`) – małą literą: `zob. ibidem, s. 5`, `Cyt. za ibidem, s. 129`.
 
 **Zakazane:** `op. cit.`, `dz. cyt.`, `idem`, `eadem`, `tenże`, `taż`, `tamże`, `loc. cit.`, `passim` jako zamiennik lokalizacji; oznaczenia literowe przy latach (`2012a`).
 
@@ -755,5 +755,6 @@ Pozycje bibliograficzne deponuje się w Crossref **strukturalnie**. Źródłem d
 | 1.21, uzup. 06.12.2026 | Rozstrzygnięcie z 06.12.2026 (MB, GEN-154, angielska wersja *Kodeksu redakcyjnego*): nowy § 12.2.9 – oryginały nadesłane w języku obcym i publikowane po raz pierwszy w przekładzie redakcji: od autora tylko to, czego redakcja nie ustali sama; podstawa przekładu – wersja przyjęta po recenzji; objętość 70 000 znaków (teksty niebędące artykułami – 10 500); metadane w języku tekstu, przekład polski i angielski redakcji, zatwierdzany przez autora; `is_translation` = `TAK` bez pierwodruku i bez relacji; nota o przekładzie bez opisu pierwodruku; korekta autorska – nazwy, liczby, daty, tabele, ilustracje; późniejsza publikacja oryginału jako publikacja wtórna z odesłaniem do czasopisma. § 12.2.1: odesłanie do § 12.2.9. |
 | 1.21, uzup. 06.12.2026 (2) | Rozstrzygnięcie z 06.12.2026 (MB): § 12.2.1 – zakres: przekłady z oryginału obcojęzycznego, nie tylko anglojęzycznego (tom 19: oryginał niemiecki); metadane angielskie przekładu z oryginału nieanglojęzycznego nadal wymagają osobnej regulacji. § 12.2.9 – bez wyliczenia języków: zgłoszenie w języku innym niż angielski po uzgodnieniu z redakcją, recenzja w języku oryginału. |
 | 1.21, uzup. 09.12.2026 | Rozstrzygnięcie z 09.12.2026 (MB, przypisy 19–22 i 80–81 tekstu L. Pahulich: „Ibidem” przerywane pełną formą skróconą): § 7.3 – przypis nieautorski nie przerywa ciągu `Ibidem` przypisów numerowanych (uchyla zakaz `Ibidem` w przypisie autora po przypisie nieautorskim); § 7.1 – w konwersji z systemu autor–data samo `(Ibid.)` oznacza to samo dzieło i tę samą stronę. |
+| 1.21, uzup. 09.12.2026 (2) | Rozstrzygnięcia z 09.12.2026 (MB, V19-108 i uwagi do tekstu L. Pahulich): § 4.3 – tytułu w przypisie i bibliografii nie tłumaczy się (uchyla przekład fakultatywny w nawiasie kwadratowym, także podany przez autora). § 7.3 – wielokropek tylko po tytule obciętym (poprawiony przykład: tytuł *Cyganie na polskich drogach* jest pełny); `cyt. za` wśród odesłań, po których `ibidem` małą literą. |
 
 Zmiany wchodzą w życie od kolejnego tomu. Tomy opublikowane nie podlegają retroaktywnemu ujednoliceniu.

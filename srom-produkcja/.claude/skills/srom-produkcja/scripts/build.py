@@ -8,7 +8,6 @@ Outputs in --out:
     <stem>.docx                 import into InDesign with the "SROM – pandoc" Word import preset
     <stem>_report.md            what was built, warnings, flags, verification results
     <stem>_postimport.jsx       run right after placing the DOCX: styles/overrides/footnote count
-    <stem>_ibidem.jsx           on a layout made before 01.12.2026: puts back an Ibidem retyped in full at a page turn (§7.3)
     <stem>_przypisy.jsx         after layout: the footnotes of this build; reports the notes that differ, retypes them on request
     <stem>_gwiazdki.jsx         (only with non-author notes) after layout: asterisks per page for the * series (§7.1)
     <stem>_doi.jsx              (only if a printed work has a DOI) last, before the PDF export: invisible DOI links (SYS-5)
@@ -22,7 +21,6 @@ from collections import Counter, OrderedDict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSL = os.path.join(ROOT, "csl", "srom.csl")
 LUA = os.path.join(ROOT, "lua", "srom_post.lua")
-JSX_TPL = os.path.join(ROOT, "indesign", "srom_ibidem_check.jsx.tpl")
 POSTIMPORT_TPL = os.path.join(ROOT, "indesign", "srom_postimport.jsx.tpl")
 ASTERISK_TPL = os.path.join(ROOT, "indesign", "srom_gwiazdki.jsx.tpl")
 NOTES_TPL = os.path.join(ROOT, "indesign", "srom_przypisy.jsx.tpl")
@@ -656,8 +654,6 @@ def write_queries(outdir, stem, nopage, notes, refs, cited, printed, cite_count,
         if r.get("type") in ("chapter", "paper-conference", "entry-encyclopedia", "entry-dictionary") and not r.get("author"):
             rows.append(("redakcja", "tekst bez autora w tomie zbiorowym — ustalić autora ze spisu treści lub nagłówka tomu "
                          "(§ 7.2); do tego czasu opis od tytułu", "", k, cut(r.get("title", ""))))
-        if cite_count[k] >= 2 and not r.get("title-short") and len((r.get("title") or "").split()) > 5:
-            rows.append(("redakcja", "długi tytuł bez formy skróconej (title-short) — ustalić (§7.3)", "", k, cut(r.get("title", ""))))
     import csv
     for path in extra:
         with open(path, encoding="utf-8-sig", newline="") as fh:
@@ -687,25 +683,6 @@ def write_queries(outdir, stem, nopage, notes, refs, cited, printed, cite_count,
         report["warnings"].append(f"query sheet {stem}_pytania.md: " + ", ".join(f"{v}× {k}" for k, v in q.items()))
 
 
-def ibidem_cuts(ibid, full):
-    """Where a note with Ibidem differs from its full form: [[k, text], …] = replace the k-th "ibidem" of the note (any
-    case, counted from 0 in the note as printed) by text (*…* = italic). Both strings are the whole note, so the InDesign
-    script changes only these words. None if the two differ anywhere else (then the note is retyped by hand)."""
-    parts = ibid.split("*Ibidem*")
-    m = re.fullmatch("(.+?)".join(map(re.escape, parts)), full, re.S) if len(parts) > 1 else None
-    if not m:
-        return None
-    cuts, seen = [], 0
-    for before, new in zip(parts, m.groups()):
-        seen += before.lower().count("ibidem")
-        if new != "*Ibidem*":                     # a literal Ibidem is the same in both: left alone
-            if new.count("*") % 2:
-                return None
-            cuts.append([seen, new])
-        seen += 1
-    return cuts or None
-
-
 SUBTITLE = re.compile(r"(?:[:.?!]|\s[–—])\s+\S")
 
 
@@ -722,6 +699,8 @@ def short_title_problems(refs, keys, md_text):
         if not sh and SUBTITLE.search(t):
             out.append(f"short title (Kanon § 7.3): @{k} has a subtitle but no title-short, so later notes repeat "
                        f"the whole title — add one ending in …: {t[:70]}")
+        elif sh.endswith("…") and sh.rstrip("…").rstrip() == t.rstrip(".").rstrip():
+            out.append(f"short title (Kanon § 7.3): @{k} title-short is the whole title with …: write it without …")
         elif sh and sh != t and not sh.endswith(("…", "…”", "…’", "…“", "…\"")) and t.startswith(sh.rstrip("…").rstrip()):
             out.append(f"short title (Kanon § 7.3): @{k} title-short cuts the title without …: \"{sh}\" → \"{sh}…\"")
     return out
@@ -772,15 +751,10 @@ def write_notes_jsx(docx_path, id2name, outdir, stem):
 
 
 def write_jsx(rows, total, cfg, outdir, stem, ast_texts=(), title=False):
-    """Per-article InDesign scripts (report-only): Ibidem column check + post-import check; with non-author
+    """Per-article InDesign scripts (report-only): post-import check; with non-author
     notes also the asterisk-series list (ast_texts: the notes in order, each "* …", title note first if title)."""
     def js(x):
         return json.dumps(x, ensure_ascii=True)
-    body = ",\n".join(f"  {i}: {{ibid: {js(x)}, full: {js(y)}, n: {x.lower().count('ibidem')}, cuts: {js(ibidem_cuts(x, y))}}}"
-                      for i, x, y in rows)
-    tpl = open(JSX_TPL, encoding="utf-8").read()
-    open(os.path.join(outdir, stem + "_ibidem.jsx"), "w", encoding="utf-8").write(
-        tpl.replace("/*MAP*/", body).replace("/*TOTAL*/", str(total)).replace("/*ITALIC*/", js(cfg["character"]["italic"])))
     extra = cfg.get("template_extra", {})
     para = [v for k, v in cfg["paragraph"].items()] + list(extra.get("paragraph", []))
     char = [v for k, v in cfg["character"].items()] + list(extra.get("character", []))
@@ -799,27 +773,6 @@ def write_jsx(rows, total, cfg, outdir, stem, ast_texts=(), title=False):
         tpl = tpl.replace("/*TITLE*/", "true" if title else "false").replace(
             "/*NOTES*/", ",\n".join("  " + js(t[:70]) for t in ast_texts))
         open(os.path.join(outdir, stem + "_gwiazdki.jsx"), "w", encoding="utf-8").write(tpl)
-
-
-LEAD_INS = {"zob.", "też", "por.", "np."}
-
-
-def _lower_first_ibidem(inls):
-    """lower-case the citation's first printed word if it is the italic "Ibidem"; True when the first word was seen"""
-    for f in inls:
-        t = f.get("t")
-        if t == "Space" or (t == "Str" and f["c"] == ""):
-            continue
-        if t in ("Emph", "Span"):
-            body = f["c"] if t == "Emph" else f["c"][1]
-            italic = t == "Emph" or dict(f["c"][0][2]).get("custom-style") == ITALIC_STYLE[0]
-            if italic and ser(body, False) == "Ibidem":
-                body[:] = [{"t": "Str", "c": "ibidem"}]
-                return True
-            if not italic:
-                return _lower_first_ibidem(body)
-        return True
-    return False
 
 
 def drop_period_after_ellipsis(x):
@@ -853,18 +806,40 @@ def drop_period_after_ellipsis(x):
                 a_["c"] = a_["c"].replace("….", "…")
 
 
+LEAD_IN_END = re.compile(r"(?:^|[\s(\[„])(?:zob\.(?: też)?|por\.(?: też)?|np\.|cyt\. za:?)\s*$", re.I)
+
+
 def lower_ibidem_after_lead_in(x):
-    """Kanon § 7.3 (GEN-7): after a lead-in (zob., zob. też, por., np.) "Ibidem" is lower case. Done on the finished
-    AST, after every check that looks for "Ibidem"; the InDesign Ibidem check finds it either way. A lead-in opening a
-    bracket counts too: "(por. [@key])" (01.12.2026, [Paszko]: it printed "por. Ibidem")."""
-    if isinstance(x, list):
-        for i, e in enumerate(x):
-            if isinstance(e, dict) and e.get("t") == "Cite" and i >= 2 and isinstance(x[i - 1], dict) and x[i - 1].get("t") == "Space" \
-                    and isinstance(x[i - 2], dict) and x[i - 2].get("t") == "Str" and x[i - 2]["c"].lower().lstrip("([„") in LEAD_INS:
-                _lower_first_ibidem(e["c"][1])
-            lower_ibidem_after_lead_in(e)
-    elif isinstance(x, dict) and "c" in x:
-        lower_ibidem_after_lead_in(x["c"])
+    """Kanon § 7.3 (GEN-7): after a lead-in (zob., zob. też, por., np., cyt. za) "Ibidem" is lower case. Done on the
+    finished AST, after every check that looks for "Ibidem". The note is read in print order, so the lead-in may stand
+    before the citation ("Zob. [@key]", "(por. [@key])", 01.12.2026 [Paszko]) or inside it as its prefix ("[Zob. @key]",
+    "[Cyt. za @key]": it printed "Zob. Ibidem", 09.12.2026 [Pahulich])."""
+    def walk(node, acc):
+        if isinstance(node, list):
+            for e in node:
+                walk(e, acc)
+        elif isinstance(node, dict):
+            t = node.get("t")
+            if t in ("Emph", "Span"):
+                body = node["c"] if t == "Emph" else node["c"][1]
+                italic = t == "Emph" or dict(node["c"][0][2]).get("custom-style") == ITALIC_STYLE[0]
+                if italic and ser(body, False) == "Ibidem" and LEAD_IN_END.search("".join(acc)):
+                    body[:] = [{"t": "Str", "c": "ibidem"}]
+                    acc.append("ibidem")
+                    return
+                walk(body, acc)
+            elif t == "Str":
+                acc.append(node["c"])
+            elif t in ("Space", "SoftBreak"):
+                acc.append(" ")
+            elif t == "Cite":
+                walk(node["c"][1], acc)
+            elif t == "Quoted":
+                acc.append("„"); walk(node["c"][1], acc); acc.append("”")
+            elif "c" in node:
+                walk(node["c"], acc)
+    for n in note_dicts({"blocks": x}):
+        walk(n["c"], [])
 
 
 # ------------------------------------------------------------------ DOI links in the online PDF (SYS-5, GEN-10)
@@ -1242,8 +1217,8 @@ def main():
                 from_c.add(i)
             if "*Ibidem*" not in x or x == y:
                 continue
-            mid = not re.match(r"^(?:(?:Zob|Por)\. (?:też )?|Np\. )?\*Ibidem\*", x) and \
-                not re.search(r"(?:; |[Zz]ob\. (?:też )?|[Pp]or\. (?:też )?|np\. )\*Ibidem\*", x)
+            mid = not re.match(r"^(?:(?:Zob|Por)\. (?:też )?|Np\. |Cyt\. za:? )?\*Ibidem\*", x) and \
+                not re.search(r"(?:; |[Zz]ob\. (?:też )?|[Pp]or\. (?:też )?|np\. |[Cc]yt\. za:? )\*Ibidem\*", x)
             # … or the sentence goes on after it ("Zob. Ibidem, for more on …", "Ibidem, s. 5, gdzie …"); an author's
             # remark in brackets ("Ibidem, s. 63 (my translation).") does not continue the sentence
             mid = mid or bool(re.search(r"\*Ibidem\*(?:,\s?" + IBID_LOC + r"\s?[\w–-]+)*\s?[,:]\s?(?!" + IBID_LOC + r")[^\W\d_]", x))
