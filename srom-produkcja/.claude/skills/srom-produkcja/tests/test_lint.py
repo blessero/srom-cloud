@@ -24,6 +24,10 @@ open(bad, "w", encoding="utf-8").write("J. Kowalski, Tytuł, Kraków: Universita
                                        "Smith, J. (2001). Title. London: Routledge.\n")
 lc = subprocess.run([sys.executable, LINT, bad], capture_output=True, text=True).stdout
 control = control and lc.count("[BIB-COLON]") == 2
+# NOTE-LOWERCASE (09.12.2026, [Bijak] n. 1 "rom."): a note opening lower case is reported; a URL note and a capital are not
+open(bad, "w", encoding="utf-8").write("[1] rom. baxtalo ‘szczęśliwy’.\n[2] Rom. baxtalo ‘szczęśliwy’.\n[3] https://www.facebook.com/x.\n* tłum. uwaga.\n")
+ln = subprocess.run([sys.executable, LINT, bad], capture_output=True, text=True).stdout
+control = control and ln.count("[NOTE-LOWERCASE]") == 2
 # build must fail on lint ERROR: '"' survives normalisation only if normalise was skipped; op. cit. in a literal note
 md = os.path.join(out, "opcit.md")
 open(md, "w", encoding="utf-8").write("Tekst[^1].\n\n[^1]: Kowalski, op. cit., s. 5.\n")

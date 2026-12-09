@@ -2,7 +2,7 @@ SROM canon check — input/pahulich_akapit.md
 ============================================================
 
 --- WARN ---
-1:1126  [CYRILLIC] Cyrillic script: body → Polish transcription (PWN/KSNG); apparatus → ALA-LC.
+1:1126  [CYRILLIC] Cyrillic script: body → Polish transcription (PWN/KSNG); apparatus → ALA-LC; a review heading stays Cyrillic (Kanon § 1).
         … nie występują w opowiadaniu «Цыганка» (1830); tu przekład z angiel …
 
 --- counts (interpret by zone; RULES.md §J) ---

@@ -97,7 +97,7 @@ RULES = [
 
     # --- Cyrillic (§9.6) --------------------------------------------------
     ("CYRILLIC", "WARN", r"[\u0400-\u04FF]{2,}",
-     "Cyrillic script: body → Polish transcription (PWN/KSNG); apparatus → ALA-LC.", None, 0),
+     "Cyrillic script: body → Polish transcription (PWN/KSNG); apparatus → ALA-LC; a review heading stays Cyrillic (Kanon § 1).", None, 0),
     ("TIEBAR", "ERROR", "\u0361",
      "ALA-LC without tie-bars: ts, iu, ia.", None, 0),
     ("ISO9-SCIRC", "ERROR", "\u015d",
@@ -130,6 +130,10 @@ RULES = [
     ("NOTE-AFTERDOT", "ERROR",
      r"(?<![\s\u00a0][rwstzk])(?<!\bin)(?<!itd)(?<!itp)\.\s*(?:[" + SUPERSCRIPTS + r"]|\[\d{1,3}\])",
      "Note marker goes before the closing period.", None, 0),
+    # a note opens like a sentence, with a capital: "Rom. *baxtalo*", "Ang. *Man*", "Zob." (§ 11; [Bijak] n. 1 kept the
+    # author's "rom." through editing, 09.12.2026). Rendered notes start "[n] " or "* "; a URL is masked (UUU).
+    ("NOTE-LOWERCASE", "WARN", r"^(?:\[\d{1,3}\]|\*{1,3})[ \u00a0]+[a-ząćęłńóśźż]",
+     "Note opens with a lower-case letter: capitalise it (Rom., Ang., Zob.), unless the name itself is written so.", ["pl"], 0),
     ("NOTE-BEFOREQUOTE", "WARN", r"[" + SUPERSCRIPTS + r"]\s*[\u201d\u201c]",
      "Note marker goes after the closing quotation mark.", None, 0),
 

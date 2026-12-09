@@ -38,7 +38,7 @@ System cytowania: **przypisy dolne + pełna bibliografia załącznikowa**. Autor
 
 Sekcje I–V nie różnią się zasadami składu. Recenzje (dz. IV) i kroniki (dz. V) bez abstraktów i słów kluczowych.
 
-**Nagłówek recenzji.** Po tytule recenzji, każdy element w osobnym wierszu: autor recenzowanej książki (w brzmieniu ze strony tytułowej; redaktorzy z „red.”); tytuł kursywą, z podtytułem; wydawca, miejsce rok; „ss.” i liczba stron; ISBN (§ 9.7). Dane z rekordu katalogowego książki (biblioteka narodowa kraju wydania lub WorldCat) i ze strony wydawcy, nie z okładki; miejsce wydania w brzmieniu ze strony tytułowej (§ 7.2). Książka w cyrylicy: tytuł w transliteracji ALA-LC (§ 9.6), po nim przekład polski tytułu w nawiasie kwadratowym (§ 4.3). Wzór: recenzje w tomie 18/2025.
+**Nagłówek recenzji.** Po tytule recenzji, każdy element w osobnym wierszu: autor recenzowanej książki (w brzmieniu ze strony tytułowej; redaktorzy z „red.”); tytuł kursywą, z podtytułem; wydawca, miejsce rok; „ss.” i liczba stron; ISBN (§ 9.7). Dane z rekordu katalogowego książki (biblioteka narodowa kraju wydania lub WorldCat) i ze strony wydawcy, nie z okładki; miejsce wydania w brzmieniu ze strony tytułowej (§ 7.2). Książka w cyrylicy: autor, tytuł, wydawca i miejsce wydania cyrylicą, jak na stronie tytułowej, bez transliteracji i bez przekładu (MB, 09.12.2026); to jedyne miejsce zapisu cyrylicą – w przypisach i bibliografii transliteracja ALA-LC (§ 9.6), w tekście transkrypcja polska. Wzór: recenzje w tomie 18/2025.
 
 ---
 
@@ -396,7 +396,7 @@ Ta sama osoba występuje w dwóch formach: w tekście `Biessonow`, w przypisie `
 
 - **Litery sprzed reform ortograficznych** (źródła XIX-wieczne i wcześniejsze, np. Biessonow, Patkanow): ros. і → `ī`, ѣ → `ie`, ѳ → `ḟ`, ѵ → `ẏ` (sprzed 1918); bułg. ѣ → `ie`, ѫ → `u̐`, ъ w wygłosie → `ʺ` (sprzed 1945); biał. ѣ → `ě`.
 - Znaki miękki i twardy: `ʹ` (U+02B9) i `ʺ` (U+02BA) – nie apostrof i nie cudzysłów.
-- Zapis cyrylicą w aparacie nie występuje.
+- Zapis cyrylicą w aparacie nie występuje (wyjątek: nagłówek recenzji, § 1).
 
 **Źródła tablic** (wersje autorytatywne, Library of Congress):
 - indeks: https://www.loc.gov/catdir/cpso/roman.html (PDF) · https://www.loc.gov/catdir/cpso/romansource.html (źródła Word)
@@ -758,5 +758,6 @@ Pozycje bibliograficzne deponuje się w Crossref **strukturalnie**. Źródłem d
 | 1.21, uzup. 09.12.2026 | Rozstrzygnięcie z 09.12.2026 (MB, przypisy 19–22 i 80–81 tekstu L. Pahulich: „Ibidem” przerywane pełną formą skróconą): § 7.3 – przypis nieautorski nie przerywa ciągu `Ibidem` przypisów numerowanych (uchyla zakaz `Ibidem` w przypisie autora po przypisie nieautorskim); § 7.1 – w konwersji z systemu autor–data samo `(Ibid.)` oznacza to samo dzieło i tę samą stronę. |
 | 1.21, uzup. 09.12.2026 (2) | Rozstrzygnięcia z 09.12.2026 (MB, V19-108 i uwagi do tekstu L. Pahulich): § 4.3 – tytułu w przypisie i bibliografii nie tłumaczy się (uchyla przekład fakultatywny w nawiasie kwadratowym, także podany przez autora). § 7.3 – wielokropek tylko po tytule obciętym (poprawiony przykład: tytuł *Cyganie na polskich drogach* jest pełny); `cyt. za` wśród odesłań, po których `ibidem` małą literą. |
 | 1.21, uzup. 09.12.2026 (3) | § 11: skróty nazw języków (`ang.`, `rom.` …) – małą literą, na początku przypisu wielką (recenzja B. Bijaka, przyp. 1). |
+| 1.21, uzup. 09.12.2026 (4) | Rozstrzygnięcie z 09.12.2026 (MB, recenzja B. Bijaka): § 1 – nagłówek recenzji książki w cyrylicy cyrylicą, jak na stronie tytułowej, bez transliteracji i przekładu (uchyla transliterację z przekładem w nawiasie); § 9.6 – wyjątek od zakazu cyrylicy. |
 
 Zmiany wchodzą w życie od kolejnego tomu. Tomy opublikowane nie podlegają retroaktywnemu ujednoliceniu.
