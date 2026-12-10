@@ -25,6 +25,14 @@ evidence.
 | kubica | chapter (WUJ 2015), race in the history of anthropology | period anthropology terms; Polish editions of classics |
 | rys | online essay (2023), glossary of class racism and related terms | protorasizm vs rasizm klasowy; dehumanisation terms |
 | urbanek | review (2004) of M. Gawin, *Rasa i nowoczesność* (2003), eugenics in Poland 1880–1952 | eugenics vocabulary (B10) |
+| paluszak | A. Paluszak-Bronka, „Słowo” 13 (2022): 480–491, history of „Murzyn” | dictionary senses SStp → WSJP; weak on etymology and web sources (B2) |
+| michalak | D. Michalak, J. Linde-Usiekniewicz, „Socjolingwistyka” 36 (2022): 29–44, the 2020 „słowo na M” debate | arguments and language ideologies; RJP dates (B2) |
+| ohia2020 | M. Ohia-Nowak, „Przegląd Kulturoznawczy” 3 (45) (2020): 195–212 | Black Poles' perlocution tests 2014, 2020; preferred names (B2) |
+| ohia2025 | M. Ohia-Nowak, „From ‘Murzyn’ and ‘Mulat’ to ‘Czarny’”, *Routledge Handbook of Language and Race* (2025), ch. 10 | polls on Mulat, ciemnoskóry, czarnoskóry, Czarny, Afropolak (B2); read in the Google Books preview, no PDF |
+| balogun2023 | B. Balogun, K. Pędziwiatr, *JEMS* 49 (6) (2023): 1552–1569, #DontCallMeMurzyn | English entry point; Maurus, *Othello* 1859 (B2) |
+
+The five keys added 10.12.2026 are not in `training/`: four PDFs are in the module's `work/murzyn/sources/` (sha256 in
+`work/murzyn/murzyn_brief.md` § 9), ohia2025 has none. They are cited as [key] here, never as `TR` evidence in the termbase.
 
 "WK" marks my working knowledge, **not** from the corpus. It is a starting point to check when a text needs it,
 never a citation.
@@ -94,17 +102,50 @@ treat them in the three voices (§ 0). The decision is always made per passage.
 ### B2 Black people: Murzyn, negr, czarny, czarnoskóry, Mulat
 - **Period forms:**
   - „Murzyn” is an old Polish word, from Bible translation (nck.pl; to check in Boryś).
+  - Checked 10.12.2026: borrowed from Old Czech *muřín* < Lat. *Maurus*, 2nd half of the 14th c. (WSJP s.v. *Murzyn*;
+    Boryś 2008: 343 via [paluszak] 482; Kłosińska, PWN Poradnia „Kłopotliwy Murzyn”). Dissent: Brückner (German
+    *Mohr*), Bańkowski (native *mur-* 'darkness') (both via [paluszak] 482). The *murzyć* etymology ([paluszak] 483) is
+    „najprawdopodobniej błędna” ([michalak] 41): never cite it.
+  - Senses: Old Polish 'Aethiops' (SStp); 16th c. 'człowiek o ciemnej skórze, mieszkaniec Afryki, zwłaszcza Abisyńczyk
+    lub Maur', also 'wyobrażenie diabła' (SPXVI t. 15: 190, via [paluszak] 483; [ohia2025] § 10.3); 19th c. also
+    'sługa', 'niewolnik' (Linde, *Słownik warszawski*, via [paluszak] 483). Old NT translations: Etiop, Murzyn, Niger
+    interchangeably (Zarębski 2020, via [paluszak] 483 n. 4).
+  - Cognates: Czech *mouřenín* 'černoch', *kniž. a zast.* (SSJČ); German *Mohr* < *Maurus*, *veraltet*, „heute vielfach
+    als diskriminierend angesehen” (DWDS); French *more* «nègre» 1573, *nègre* 1529 < Sp. *negro* < *niger* (TLFi).
+    Polish split *Maurus* into „Maur” and „Murzyn”, where English *Moor*, French *More* and Spanish *moro* stayed
+    ambiguous (Łaziński 2007, 2014 via [paluszak] 486–487).
+  - Titles: Genet's *Les Nègres* → *Murzyni* (tr. Skibniewska, Lissowski 1970); the 1859 Polish *Othello* made the Moor a
+    „Murzyn” ([balogun2023] 4, one secondary source: check before citing).
+  - Rows: C-0059 (period *Blackamoor* / *negro* → „Murzyn”, voices 1–2), C-0060 (modern *Black person* → „osoba
+    czarnoskóra”, „czarny”; never „Murzyn”), C-0027 (*Moor* → „Maur”). Brief: `work/murzyn/murzyn_brief.md`.
   - 19th-century print has the lower-case common noun: „murzyni” in an 1865 list of Morocco's peoples [wrzesinska]; the title „Cywilizacja ziemi murzynów” (1842); „trzy szczepy: Indianie, Murzyni i biali Anglosasi” (1864) [nowak2021].
   - Collocations: „lud rodu czarnego” (1827–28 travel press) and Duchiński's „trzy wielkie rody tzw. biały, żółty i czarny” [nowak2021]; „rasa murzyńska” (Krzywicki 1893) [kubica]; „rasa czarna” [taradejna].
   - Tylor's Polish translation (1889) has both „afrykański Murzyn” and „głowa negra” (so *negr* is a period loan) [kubica].
   - Huxley–Haddon (Polish ed. 1937): „czarnych, białych, żółtych i brunatnych” [kubica].
 - **20th–21st-c. scholarship:** Małczyński capitalises „Czarny”, „nie-Biały”, „krew Czarnych” and uses „Mulat” as a period category [malczynski]; Taradejna uses „czarnoskórzy”, „Afroamerykanie” [taradejna]. **House:** lower-case *czarni / biali* (C-0013, MB D11). The capitalised forms are native precedent, reported for information only: the lock stands.
 - **Current status:** the Rada Języka Polskiego adopted M. Łaziński's opinion on 26.10.2020: *Murzyn* only „na prawach historycznego cytatu”. The opinion discusses *czarnoskóry*, *czarny*, nationality names and *Afrykanie* (rjp.pan.pl, read 28.09.2026).
+  - Details (rjp.pan.pl, read 10.12.2026): written August 2020, adopted at the 55th plenary session; „Dziś słowo Murzyn
+    jest nie tylko obarczone złymi skojarzeniami, jest już archaiczne”; the advice covers public communication (media,
+    administration, school), not private speech; *Afropolak* „nie jest dla polszczyzny typowe”. [balogun2023] 13 dates it
+    March 2021 after a press report: use 26.10.2020.
+  - Dictionaries: WSJP „Współcześnie wyraz uważany za obraźliwy”; lower-case *murzyn* = 'osoba pracująca za kogoś',
+    'wykorzystywany pracownik'. SJP PWN 'dziś często uważane za obraźliwe' (via [paluszak] 483).
+  - Debate: Bianka Nwolisa's placard „Stop calling me Murzyn” (Warsaw, 4.06.2020), the #DontCallMeMurzyn video (June
+    2020), Facebook threads June–August 2020 ([michalak] 30; [balogun2023] 7–8).
+  - Black Poles: over 80 % found the word offensive in 2014, over 95 % in 2020; the one exception some allow is talk
+    about history ([ohia2020] 197–199). Poll 2021 (n = 92): *ciemnoskóry* 56 %, *czarnoskóry* 22 %, *Czarny* 22 %;
+    capitalised *Czarny* is a self-designation, also written lower case; *Afropolak* 2024 (n = 90): 66 % neutral, 13 %
+    positive, 0 % negative ([ohia2025] § 10.5). House keeps lower case (C-0013).
+  - *Mulat* / *Mulatka*: period category in voices 1–2. In voice 3, the author's choice; 94 % of 109 respondents found
+    *Mulat* neutral, but *Mulatka* is felt as sexualised ([ohia2025] § 10.4.2).
 - **Voices:**
   - 1 and 2: MB D11 (4): period *negro* / *Blackamoor* → „Murzyn”. Keep the source's case and spelling in quotations from Polish originals.
   - 3: czarny / czarnoskóry / Afroamerykanin as the author has it (Black → czarni, lower case).
   - WK, OPEN: EN "colored / coloured" (US period category) and South African "Coloured" (a legal category): no Polish form in the corpus. Keep the original in the SA case and query.
-- **Etymology** (secondary, as MB asked): Boryś — Old Czech *muřín* < Latin *Maurus*; Brückner 1927 — German *Mohr* < Latin *maurus*; Bańkowski — doubts the Latin origin. The semantic link to *Maur* is the point: for centuries the Polish word covered dark-skinned Africans and "Moors" loosely.
+- **Etymology** (secondary, as MB asked): see Period forms above. The semantic link to *Maur* is the point: for centuries the Polish word covered dark-skinned Africans and "Moors" loosely.
+- **Moor / More in early-modern drama** (MB, 10.12.2026, Ndiaye): where the author reads *Moor* / *More* as Black
+  characters, keep „Maur” (C-0027) and explain once in a translator's note (the two Polish words from *Maurus*;
+  SPXVI's 'zwłaszcza Abisyńczyk lub Maur'). Draft: `work/murzyn/murzyn_brief.md` § 4.3.
 
 ### B3 Moors, Saracens, Turks, Moriscos, "Mahometans"
 - **Corpus:**
@@ -265,7 +306,8 @@ a hint, not proof); Fredrickson, *Racism*; Miles, *Racism*; Reisigl–Wodak; Omi
 - **F7** taradejna: Cartwright's *drapetomania* is given only as „uciekinierstwo”.
 - **F8** taradejna: „samooznaczanie” as Goffman's term: not traceable to *Stigma*; check the Polish edition.
 - **F9** czerń: taradejna (< Koziołek, a Newsweek piece) gives *czerniec* 'monk'; WSJP gives *czarny*. Would follow WSJP.
-- **F10** Murzyn: pl.wikipedia „Maurowie” = Brückner (German *Mohr*); „Murzyn” = Boryś (Old Czech *muřín*); Bańkowski dissents. Would cite Boryś, never Wikipedia.
+- **F10** Murzyn: pl.wikipedia „Maurowie” = Brückner (German *Mohr*); „Murzyn” = Boryś (Old Czech *muřín*); Bańkowski dissents. Would cite Boryś, never Wikipedia. **Closed 10.12.2026:** WSJP and Kłosińska (PWN) confirm the Czech route (§ B2).
+- **F21** [paluszak] glosses „Murzyn” as „[eng. Nigger]” in her title and abstract (480): wrong; never quote it as a translation.
 - **F11** nowak: *Drang nach Osten* first in Klaczko 1849: her claim, not checked.
 - **F12** nowak: n. 28 „Demokrata Polska” (elsewhere „Polski”); n. 25 title vs text („historii statystyki” / „historii i statystyki”); Mochnacki quotation „jakącą się” garbled.
 - **F13** nowak n. 17: Górny in „Kwartalnik Historyczny” 2011 as „t. 68”; the 2011 volume should be around 118 (WK).
