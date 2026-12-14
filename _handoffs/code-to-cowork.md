@@ -1452,3 +1452,29 @@ STATUS line unchanged in substance: `Ikonografia: wybór MB 09.12 + propozycja (
 2. Kanon § 7.3: "…" only after a truncated title (the example *Cyganie na polskich drogach* is a whole title); "cyt. za" is a lead-in, "Cyt. za ibidem, s. 129". Also fixed: "[Zob. @key]" printed "Zob. Ibidem". Authors' Kodeks PDF rebuilt (`workspace/gen/wskazowki/`, old copy in `workspace/_archive/20261209/kodeks_before-shorttitle/`): MB to upload it to the site.
 3. `_ibidem.jsx` retired (no layout step for Ibidem since 01.12.2026); `install_scripts.sh` links `_przypisy.jsx`. The old soft query row for missing short titles is gone (the build check replaces it).
 4. [Pahulich] `sklad/Pahulich_t19.indd`: 84 notes retyped from the new build, all 146 now equal it, 43 pp., no overset. STATUS line written. Biurko not pushed from Code.
+
+## K108 — [West Ohueri] Ikonografia v2: sheet cut to 10 + 6 under the new limit; news-portal finds dropped; Hoxha, Vatra, Zog added (13.12.2026 03:55)
+1. MB, chat 13.12.2026: redo under the ≈15 limit, scaled to the shorter text; drop unverifiable news-portal finds; search Hoxha (propaganda, among the people) and public-domain Vatra. Record and sheet: 🔴 `srom-produkcja/work/westohueri/ikonografia/` (v1 in `_archive/20261213/`); MB's copy `2. Output/Kontaktowki/Kontaktowka - Westohueri.html`.
+2. Proposal 10 główne + 6 dodatkowe (55 rows, 20 slots). Removed: S14-b, S14-d, S15-a, S15-b (slot S15 gone; no free protest photo found, § 5). New: S9-c Vatra band at Vlorë 1920 (Arkiva Digjitale Shqiptare, CC BY-SA); S7-d/e Noli's *Historia e Skënderbeut*, Vatra, Boston 1921; S20 Zog's royal flag with Skanderbeg's helmet (AQSH f. 2635) and the 1937 jubilee block; S21 Hoxha from the 1978 album *Gju më gju me popullin* (Krujë 1968 under the Skanderbeg statue; Tropojë 1970; Shkodër 1967; Burrel 1952).
+3. Ikonografia line for STATUS (West Ohueri): `Ikonografia: v2 proposal 10+6 (13.12.2026), 0 chosen; permissions to ask once chosen: AQSH (S21, S20-a), QMKSH/Teatri Kombëtar (S10-b), the author (S16-a)`.
+4. Rights reasoning recorded in § 0 and § 6: Polish quotation right (art. 29) rather than US fair use; Polish freedom of panorama (art. 33 pt 1) covers S11-a. No ledger question raised; nothing committed.
+
+## K109 — [general/Tittel PTA/West Ohueri] New skill srom-przeglad-skladu; srom-naczelny upload copy needed; K108 committed only now (14.12.2026 17:12)
+1. Committed today (suite 33/33): `741d991` new skill **srom-przeglad-skladu** (review of MB's provisional layout: what to
+   add, drop, downgrade or move, image/text balance; on request a reworked `<name>_CODE.indd` copy; read from
+   `$P/srom-przeglad-skladu/`; its InDesign scripts need the Mac, the critique works from the layout PDF and the record);
+   srom-ikonograf patterns § 4 „The quoted page is a false friend” and § 14 (balance of the whole), step 5 points to them;
+   srom-podpisy: MB's frames are the master, dummy captions copied from other images, labels over paraphrase, page
+   references re-checked, `--indd` beside a `_CODE` copy. `9dfd561`: two of those rules withdrawn on MB's word (no
+   "crop can be blown up" criterion; no hard rule to quote a press article around an engraving: MB asks case by case).
+   `6f49d1d`: assets named `<code>_<original name>` (MB 14.12.2026; left uncommitted since 14.12 01:03) and the author
+   review page's "what to look at" (MB 13.12.2026). `850c263`: Kanon v1.21 uzup. 14.12.2026, § 7.3 (T44).
+2. For Cowork:
+   a. srom-naczelny upload copy: `workspace/srom-naczelny_SKILL_for_upload.md` from the installed skill (01.12.2026), the
+      routing table gaining rows for srom-podpisy, srom-konteksty (both missing from the installed copy) and
+      srom-przeglad-skladu, the description their trigger words („podpisy”, „przegląd składu”, „jak Konteksty”), the
+      preflight line `SUITE ALL PASS 33/33` (installed: 32/32). Previous copy to `workspace/_archive/<date>/` as before; MB
+      uploads it.
+   b. STATUS.md § For the skills: one line for this item. [Tittel PTA] STATUS already has the layout lines of 14.12.2026.
+   c. [West Ohueri] K108 (13.12.2026) sat uncommitted until now: its point 3 Ikonografia line is not in STATUS.md yet.
+   d. desk_sync → problems=0, Biurko push.

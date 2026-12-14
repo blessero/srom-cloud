@@ -812,3 +812,8 @@ Commits `2a6b539`, `ff59931`. § 7.3: *Ibidem* whenever the preceding note cites
 column; no check after layout (MB). § 6.1: Samudaripen in the editors' own text, a translator's note included; the
 author's term (Porajmos, Samudaripen, Zagłada) kept in translation, only variant spellings unified (Porrajmos → Porajmos);
 all roman. Nothing to change in delivered translations.
+
+## T44 — [general/West Ohueri] Kanon v1.21 supplement of 14.12.2026: Ibidem inside one note (for information) (14.12.2026 17:12)
+Commit `850c263`. § 7.3: within one note, the citation just before in that same note decides *ibidem*, not the previous
+note (`…, s. 3. Więcej o tym zob. ibidem, s. 9.`). The build already prints it so (MB, West Ohueri n. 53). Nothing to
+change in delivered translations.
