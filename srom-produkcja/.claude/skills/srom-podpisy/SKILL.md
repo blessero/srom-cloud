@@ -25,6 +25,12 @@ the picture shows, explain what an image means, or tell what the field already k
 
 `{A S2-f}` tags in the layout are leftovers of the image tagging and often a little shifted: a hint, not the placement.
 Dummy captions say only that a box is there, and its size and place (a translation box, a caption line, a pull quote).
+A dummy is often a copy of another image's caption (Tittel p. 32 carried Kraus's caption): never read it as the caption
+of the image it sits under.
+**MB's own captions in the .indd are the master** once he has edited them (14.12.2026: he had shortened most of the
+v2 texts in the frames). Read them from the file before drafting (srom-przeglad-skladu `scripts/layout_map.py`), and
+correct only errors in them: a fact, a typo, a page reference. Keep his cuts. `podpisy.md` then says which numbers the
+frames hold.
 
 ## Method
 1. **Map the layout.** Render the spreads (`pdftoppm -r 90`), view each, and list per folio which code sits where and
@@ -34,6 +40,10 @@ Dummy captions say only that a box is there, and its size and place (a translati
    what is legible, note page and line. Check what the image really shows against MB's description and the record's
    `why`. Both can be wrong: a table of Romani numerals taken for a list of names; "sadza" where the page says
    „śnieci ięczmienney”.
+   Handwritten names (Kurrent, engraved labels): transcribe only the readings you are sure of, and list the doubtful
+   ones in the notes (Weissenbruch's plate: six of twenty names in the caption).
+   An image's own label beats the record's paraphrase. Durheim's album writes „falsch Barbara Pfister”, i.e. an alias
+   the police thought false, so the caption says „alias”, not „też Pfister”.
 4. **Decide what to translate** (§ Translation). A text box marks a translation MB expects.
 5. **Join the dots.** Use only what the sources hold, and tell it by the choice of facts, never by commentary:
    - the same formula or accusation across images (*vulgo dicta*, *vulgarely called*: 1424, 1567, 1577, 1581; Roma as
@@ -45,6 +55,12 @@ Dummy captions say only that a box is there, and its size and place (a translati
    - a pair placed together only to fill a page: look for a real link before calling it accidental (Kant's
      „od Pytii po Cygankę” beside Chodowiecki's fortune-teller);
    - links to another article of the volume go in the notes, never in a caption;
+   - **an engraving printed inside a press article** (Harper's Bazar 1876, „A Lincolnshire Gang”): the article is the
+     document. Quote the passage that bears on the text (the ages, the miles walked) rather than describing the scene.
+     The metryka is the issue and pages, with the painting named in the opis;
+   - **a law shown by its first page**: give the clause that bears on the text, even when it stands on a page the
+     image does not show, with that page number (1867 Gangs Act § 4, s. 1502). Its link to another image goes in the
+     facts chosen (Harper's „eight is the age”);
    - **is it the right article?** Before captioning, grep the volume's other `ikonografia.md` records for the item.
      An image the text does not discuss but another article quotes belongs there (Pahulich Il. 6, the 1773 Pressburg
      raid: Davis & Perheentupa's S1-a, their n. 186): say so in the notes.
@@ -55,6 +71,10 @@ Dummy captions say only that a box is there, and its size and place (a translati
    Mark, 2026), and so does the rights line. Never bypass a bot check: use the API or leave a `[BRAK …]`.
 7. **Write** (§ Writing), then **check**: every quotation against the transcription; every fact traceable to a record,
    the text or the page; anything unchecked is left out of the caption and named in the notes.
+   **Page references to the text inside a caption („(s. 21)”) move with the layout.** Re-check every one against the
+   current layout before delivering (Tittel: the motto moved from s. 4 to s. 5 and the 1788 quote from s. 17 to s. 21
+   between two layouts). A holder's page that refuses scripted requests (Villanova: „We could not process this
+   request”) leaves the rights line as `[BRAK: prawa]` and goes to MB's to-do list as a check in his browser.
 
 ## Translation
 - A full legible document passage the reader can read (a law, a letter, a chronicle entry): translate the passage
@@ -143,6 +163,11 @@ introduced by a standalone label line: `*Ramka z przekładem …:*` (translation
     (Pahulich Il. 11: the layout moved it from p. 29 to p. 28): re-run with `--page 11=28`;
   - `--dry-run` parses only (box count, italic runs, links); `--no-save` leaves the document open and unsaved;
   - after a run: tell MB the box count, the warnings, and that the pasted text keeps italics and links.
+  - with a review copy beside MB's file (`<name>_CODE.indd`, srom-przeglad-skladu) the folder holds two .indd files and
+    the script stops: name the target with `--indd`;
+  - writing the captions straight into the real frames of that copy, rather than into pasteboard boxes, is the review
+    skill's hands-on step (its `references/indesign.md`: no auto-height on a frame with text wrap; check each filled
+    frame's full text).
 - One STATUS.md line per text. If MB asks, update the record: § 3 rows with `Il.` and MB's files, § 6 entry,
   `kontaktowka.json`, rebuild with srom-ikonograf `scripts/kontaktowka_build.py`, backup to `workspace/_archive/<date>/`.
 - Reply: corrections to MB's assumptions, the dots joined, the decisions, what is unverified; SendUserFile with the

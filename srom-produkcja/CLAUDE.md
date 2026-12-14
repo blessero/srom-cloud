@@ -9,6 +9,7 @@ ISSN 1689-4758); formerly srom-typeset (renamed 30.09.2026, MB). Skills in `.cla
 - **srom-ghostwriting** — developmental editing of a weak manuscript in rounds (tracked changes + short comments for the author; after srom-zizek `deep`, before peer review).
 - **srom-ikonograf** — illustrations: sourcing in digitised collections (for a text or a topic query), and the register of every image a text carries, whatever its origin: rights, metryka (Kanon § 10.3), permission letters (data in workspace `srom-produkcja/work/<id>/ikonografia/`, queries in `work/q-<slug>/`).
 - **srom-podpisy** — captions for a laid-out text: opis drafts, translations of the documents the images show, metryka from the ikonograf register (Kanon § 10).
+- **srom-przeglad-skladu** — review of MB's provisional layout of an article's images: what to add, drop, downgrade, move; image/text balance; on request a reworked `_CODE` copy of the .indd (captions stay srom-podpisy's).
 - **wp-acf-plugin-builder**, **wp-elementor-builder** — the website's WordPress plugins and Elementor templates.
 
 Code is the workshop: it builds and tests the skills. The texts, the volume data and MB's questions are Cowork's (root

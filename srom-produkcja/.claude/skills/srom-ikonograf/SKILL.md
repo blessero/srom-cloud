@@ -229,7 +229,9 @@ Run on the Mac. It is separate from the register's `pliki/` (step 6: the files a
    the last build so that copy is current at once; from Cowork the Mac job makes it within 5 minutes.
    **Proposal and choice** (MB 21.11.2026). Every run ends with a clear proposal on the sheet: `rec` "1" (**główne**,
    green: must go with the text, as many as the text needs, the print target only a guide) and "2" (**dodatkowe**,
-   amber: a reserve, about 5–15); the record's **§ 0 Na start** holds „Propozycja wyboru” (one line per core pick)
+   amber: a reserve, about 5–15). Before setting `rec`, weigh each text artefact and then the set as a whole
+   (patterns § 4 *The quoted page is a false friend*, § 14). The sheet keeps every find; this check only sets the tier. Once MB
+   has laid the text out, srom-przeglad-skladu reviews the choice on the page. The record's **§ 0 Na start** holds „Propozycja wyboru” (one line per core pick)
    and at most 3–4 lines „Warto wiedzieć”. **MB reads the record through its view** (`scripts/ikonografia_view.py`, on
    the sheet and in Biurko): § 0, slots with their candidates, § 6, § 4, § 3 once it has rows, § 7, § 5 last; the header,
    § 1 prose and § 2 are the log, for sessions, never shown to him (MB 21.11.2026: „just give me what I need”). MB

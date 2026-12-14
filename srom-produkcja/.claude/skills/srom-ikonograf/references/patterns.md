@@ -41,10 +41,26 @@ plus one or two he would not have thought of.
    page numbers) that the two pages follow each other and where the passage starts and ends: Tittel's S11-b (p. 719) was
    paired with p. 721, but the text running on from 719 is on 720; „Zigeunerthum” is the last line of p. 685 and its
    sentence ends on 686. Two sides of one leaf (pp. 213/214) can be joined the same way.
-   **But not every quoted page earns its place** (MB 08.12.2026): a plain-looking page of a relatively recent print
-   (Grellmann's English edition, 1807), even with the exact quote, may not be worth showing when the article already
-   carries many text artefacts; age alone (two hundred years) does not make it a picture. Mark such a page as the
-   first to drop, and say what would still argue for it (here: the next sentence, on Maria Theresa, links another image).
+   **The quoted page is a false friend** (MB 08 and 14.12.2026). Finding it is right. Every cited page still goes on
+   the sheet, and the search is never narrowed for this. Choosing it is another matter. That a page shows the very words
+   the text quotes is not a reason to print it. If the quote, or its key part, is already in the body text (above all
+   in a block quote), reproducing the page adds little. A relatively recent print (19th century and later: plain
+   roman type, grey, a modern reprint or edition) adds less still, and a cluster of such pages turns the article into
+   pages of print. Age alone (two hundred years) does not make a page a picture: Grellmann's English edition, 1807.
+   A text artefact earns a główne place on its own merit, and at least one of these must hold:
+   - **it is a picture**: a manuscript, handwriting, an old stained page, black letter or Fraktur, arms or a plate, a
+     table;
+   - **a crop can be blown up** so the keywords hit the reader (Kant's „Zigeunerfarbe … Braun … schwarze Farbe”, S8-a);
+   - **it adds what the text does not give**: the sentence the quote leaves out, a clause the text never mentions (the
+     1530 Act's denial of a half-alien jury);
+   - **it argues by being seen**: two Acts of one parliament on one page, „Egyptians” beside „Vagabonds”.
+
+   Otherwise it goes to dodatkowe or archiwum, with a `why` that says what would still argue for it (Grellmann 1807: the
+   next sentence, on Maria Theresa, links another image).
+   **One per cluster**: where several cited prints of one passage of the text stand close together (Marx's *Kapital*
+   pp. 719–721 and Raithby's *Statutes*, Tittel S11/S12), propose one, at most two pages designed on one page. Choose the
+   one that carries the article's own subject: Raithby's „Egyptians” over Marx's general page on vagrancy, whose quote
+   the text gives in full.
    **A document as an object**: a broadsheet shown mostly for its look can earn its place by one fact the reader sees
    (the 1719 Bavarian patent names „Zigeuner” again and again); it needs only a clause of translation.
    **Text as texture**: a tight crop of the key passage, big, can be the most striking image of a text built on
@@ -102,6 +118,19 @@ plus one or two he would not have thought of.
     dodatkowe image is promoted when it pairs with another or fills a spread (the slave list over the deed; Göttingen's
     library), and a główne one can fall out. So every dodatkowe row needs print-worthy data too, and the register
     (§ 3) follows the layout, not the sheet's tiers.
+14. **The balance of the whole** (MB 14.12.2026, Tittel layout: "getting too colourful and image-heavy compared to the
+    text"). Before setting `rec`, look at the główne as one set, not slot by slot:
+    - **count the text artefacts** (§ 4) and keep them well under half the set;
+    - **watch for one motif twice** (two gallows scenes, two Fraktur pages). Both can stay when they show different
+      things (a border plate's threat, a trial's named and executed people), but say which one is the spread and
+      which the half page;
+    - **mark the decorative**: a scene that shows nothing the text argues (Doerstling's *Kant at table*) is dodatkowe,
+      however well it looks;
+    - **mark the caption-only image**: one that makes its point only through its caption (a crossroads photo of a
+      place called Zigeunerstock, no post in sight) is kept small.
+
+    Relevance and merit decide every pick. This principle only stops a set of good pieces from adding up to a lopsided
+    article. The layout review (srom-przeglad-skladu) checks the same balance on the page.
 
 ## Cases
 
@@ -164,3 +193,18 @@ reported with that difference first. The fair's „Gypsies” were the people of
 - One image fitting two texts (the Gießen execution plate: Tittel and Pahulich) stays in both sheets until MB decides,
   with a note on both rows and a decision item (TPA-121); it must not reach print twice.
 
+- **Layout of 14.12.2026** (MB's own cut, then the review):
+  - MB dropped many images because the set was getting too colourful and too heavy for the text.
+  - Of the text artefacts he kept only one page design for the S11/S12 cluster: S12, chosen for its look. On merit it
+    is also the right one. It is the only image of the „Egyptians” in the Marx part, and its two Acts on one page carry
+    the text's argument. S11 is Marx's page, whose passage the text gives in full.
+  - S8-a, blown up, was the model of a text artefact that works.
+  - Weak by his own rule:
+    - S8-d, Kant 1788: its quote is in the body text, and it comes three pages after S8-a;
+    - Doerstling: decorative;
+    - the Zigeunerstock photo: works only through its caption.
+  - Kept as an extension: the 1867 Act, because its § 4 (no child under eight in a gang) answers Harper's „eight is
+    the age at which they usually join”.
+  - Two gallows images were kept: the Graz plate (the threat) at half a page, the Weissenbruch plate (named, executed
+    people) as the spread. The names need the size.
+  - X1²-f (Brutschi's lithograph in the police album) was parked as an alternative: the text never mentions the album.
