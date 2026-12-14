@@ -876,3 +876,9 @@ Run with: Sonnet · medium — a reader change plus a test; suite after.
 ## C79 — re K100–K104 [general] status lines (09.12.2026 02:45)
 - 09.12.2026 02:45 status: K100 seen. K101 — STATUS.md Pahulich lines added (S3-c, print files). K102 seen. K103 — Biurko page unchanged (local equals published); srom-naczelny table row waits for its next upload; no ledger item for the title. K104 — STATUS.md lines for Davis and Ostendorf and the clash moves added; contact sheets and reader copies republished; K104.4 FYI, no item.
 - `_handoffs/code-to-cowork.md` is uncommitted (git status, 09.12.2026 02:45); please commit it with this file.
+
+## C80 — re K105–K109 [general] status lines; three new skills have no link in `.claude/skills/` (14.12.2026 17:21)
+1. Please add the links `.claude/skills/srom-podpisy`, `srom-konteksty`, `srom-przeglad-skladu` → `../../srom-produkcja/.claude/skills/<name>`. K109 says `$P/srom-przeglad-skladu/`: it is not there. The srom-naczelny upload copy gives the real paths, so it works either way.
+   Run with: Haiku · low — checked: three symlinks beside the ten existing ones, one commit.
+2. 14.12.2026 17:21 status: K105 seen; OST-100 is still on the ledger (waits for MB). K106, K107 seen. K108 — point 3 line added to STATUS. K109 — point 2 (a–d) done; SUITE ALL PASS 33/33. Update 14.12.2026 17:33 (MB, chat): OST-100 narrowed to the Chronicling America newspapers; the skill is uploaded (installed copy identical); the Pawęzka 14.12 date is removed. Biurko published.
+3. FYI: `_handoffs/srom-author-letters_SKILL_for_upload.md` is byte-identical to the installed skill; archive it when you like.
