@@ -55,9 +55,6 @@ frames hold.
    - a pair placed together only to fill a page: look for a real link before calling it accidental (Kant's
      „od Pytii po Cygankę” beside Chodowiecki's fortune-teller);
    - links to another article of the volume go in the notes, never in a caption;
-   - **an engraving printed inside a press article** (Harper's Bazar 1876, „A Lincolnshire Gang”): the article is the
-     document. Quote the passage that bears on the text (the ages, the miles walked) rather than describing the scene.
-     The metryka is the issue and pages, with the painting named in the opis;
    - **a law shown by its first page**: give the clause that bears on the text, even when it stands on a page the
      image does not show, with that page number (1867 Gangs Act § 4, s. 1502). Its link to another image goes in the
      facts chosen (Harper's „eight is the age”);

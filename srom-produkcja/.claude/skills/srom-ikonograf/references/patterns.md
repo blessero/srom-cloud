@@ -50,7 +50,6 @@ plus one or two he would not have thought of.
    A text artefact earns a główne place on its own merit, and at least one of these must hold:
    - **it is a picture**: a manuscript, handwriting, an old stained page, black letter or Fraktur, arms or a plate, a
      table;
-   - **a crop can be blown up** so the keywords hit the reader (Kant's „Zigeunerfarbe … Braun … schwarze Farbe”, S8-a);
    - **it adds what the text does not give**: the sentence the quote leaves out, a clause the text never mentions (the
      1530 Act's denial of a half-alien jury);
    - **it argues by being seen**: two Acts of one parliament on one page, „Egyptians” beside „Vagabonds”.
