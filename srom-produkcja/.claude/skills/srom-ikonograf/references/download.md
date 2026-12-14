@@ -6,7 +6,9 @@ open. It is not marking images in InDesign (srom-produkcja, image tagging) and n
 ## What MB gets
 - Folder `Redakcja/2. Output/Illustrations/<Name>/`, one per request: `<Name>` is the text (`Pahulich`, `Ostendorf18`,
   `Zapytanie slavery19c`); for a group tied to no record, a short plain name that says what it is.
-- Files named by the contact-sheet code: `S4-b.tif`; a better copy `S4-b_LK.jpg`, a second one `S4-b_LK2.jpg`. The
+- Files named by the contact-sheet code, then the original file name as the source gives it (MB 14.12.2026):
+  `S4-b_<original>.tif`; a better copy `S4-b_LK_<original>.jpg`, a second one `S4-b_LK2_<original>.jpg`. A file MB or a
+  session already has is renamed the same way (its download address: `mdls -name kMDItemWhereFroms`). The
   format stays as served. No record: a short slug per image.
 - `download_log.md` in the same folder whenever something could not be had, for any reason: code, address, why, when.
 
@@ -20,7 +22,7 @@ available, always: the row's `alt`, and any found on the way.
 2. The same without `--dry-run`. It paces itself, never overwrites, and writes the log.
 3. Work through the log by hand: find the file (recipes below), put the lines `name<TAB>url` in a list in the
    scratchpad, run `… <record dir> --list <list.tsv>`. A file made by hand (a page taken from a PDF) goes into the folder
-   under its name; the next run drops its line. What no script tried (a copy you could not open in the browser):
+   as `<code>_<original name>`; the next run drops its line. What no script tried (a copy you could not open in the browser):
    `--note <code> <url> "<reason>"`.
 4. **Look at every file** (a montage): the right page, the right object, the edition the row says, no error image or
    cover. Anything that does not square is a doubt (`ikonografia.md` § 6) and the first thing MB hears.

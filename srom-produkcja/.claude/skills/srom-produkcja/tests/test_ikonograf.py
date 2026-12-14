@@ -188,8 +188,8 @@ open(os.path.join(rec4, "kontaktowka.json"), "w").write(_json.dumps({"items": it
 ad = lambda *a: subprocess.run([sys.executable, AD, *a, "--outputs", o4, "--allow-file"], capture_output=True, text=True)
 r = ad(rec4); f4 = os.path.join(o4, "X2"); lg = os.path.join(f4, "download_log.md")
 have = sorted(os.listdir(f4)) if os.path.isdir(f4) else []
-t("assets: picked rows into <outputs>/<Name>/ by code, better copies _LK/_LK2, archived rows left out",
-  r.returncode == 0 and have == ["S1-a.jpg", "S1-a_LK2.jpg", "download_log.md"], (r.stdout, r.stderr, have))
+t("assets: picked rows into <outputs>/<Name>/ as code + original name, better copies _LK/_LK2, archived rows left out",
+  r.returncode == 0 and have == ["S1-a_LK2_g.jpg", "S1-a_g.jpg", "download_log.md"], (r.stdout, r.stderr, have))
 logtext = open(lg, encoding="utf-8").read() if os.path.exists(lg) else ""
 t("assets: what could not be had is logged with its reason (bot check, missing file)",
   "| S1-a_LK |" in logtext and "bot check" in logtext and "| S1-b |" in logtext, logtext)

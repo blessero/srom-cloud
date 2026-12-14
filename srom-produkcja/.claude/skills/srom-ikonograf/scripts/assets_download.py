@@ -6,8 +6,8 @@
     assets_download.py --list <list.tsv> --name <Name>        # any other group of images
     assets_download.py <record dir> --note <code> <url> <reason>   # log what a session could not get otherwise
 
-`<record dir>` is `work/<id>/ikonografia/`. Files are named by the contact-sheet code (`S4-b.tif`); a better copy
-(the row's `alt`, „lepsza kopia”) adds `_LK`, `_LK2` … . `--set review` (default when the author review page exists)
+`<record dir>` is `work/<id>/ikonografia/`. Files are named by the contact-sheet code, then the source's own file
+name (`S4-b_<original>.tif`); a better copy (the row's `alt`, „lepsza kopia”) adds `_LK`, `_LK2` … after the code. `--set review` (default when the author review page exists)
 takes its images, `--set picks` the rows MB marked główne or dodatkowe. A file already there is never overwritten.
 Whatever cannot be had goes to `download_log.md` in the same folder; its line goes when the file arrives, and the log
 goes when it is empty. A bot check is logged, never worked around; a host that answers 403 or 429 is left alone for
@@ -24,9 +24,9 @@ LOG = "download_log.md"
 PAUSE = 3
 
 
-def curl(url, out):
+def curl(url, out, headers):
     """(http status or '000', curl error text)."""
-    r = subprocess.run(["curl", "-sSL", "--max-time", "600", "-A", pobierz.UA, "-o", str(out), "-w", "%{http_code}", url],
+    r = subprocess.run(["curl", "-sSL", "--max-time", "600", "-A", pobierz.UA, "-o", str(out), "-D", str(headers), "-w", "%{http_code}", url],
                        capture_output=True, text=True)
     return r.stdout.strip() or "000", r.stderr.strip()[-160:] if r.returncode else ""
 
@@ -56,7 +56,7 @@ def commons(name):
 
 def culturalia(uuid, tmp):
     out = tmp / "entity.json"
-    status, err = curl(f"https://culturalia.ro/api/core/v1/public-entities/{uuid}?lang=ro", out)
+    status, err = curl(f"https://culturalia.ro/api/core/v1/public-entities/{uuid}?lang=ro", out, tmp / "headers")
     if status != "200":
         return ""
     found = re.findall(r'"([^"]+/[^"]+\.(?:tiff?|jpe?g|png))"', out.read_text(encoding="utf-8", errors="replace"), re.I)
@@ -148,8 +148,30 @@ def write_log(p, rows):
                  + "".join(f"| {c} | {' | '.join(map(cell, v))} |\n" for c, v in sorted(rows.items())), encoding="utf-8")
 
 
-def there(folder, name):
-    return any((folder / (name + e)).exists() for e in (".jpg", ".png", ".tif", ".gif", ".jp2", ".webp"))
+def original(url, headers=""):
+    """The source's own file name, without extension: Content-Disposition, else the address."""
+    sent = (re.findall(r"filename\*=(?:UTF-8'')?\"?([^\";\r\n]+)", headers, re.I)
+            or re.findall(r"filename=\"?([^\";\r\n]+)", headers, re.I))
+    if sent:
+        name = urllib.parse.unquote(sent[-1])
+    else:
+        parts = [urllib.parse.unquote(x) for x in urllib.parse.urlsplit(url).path.split("/") if x] or [""]
+        name = parts[-1]
+        if len(parts) >= 5 and re.match(r"(default|native)\.\w+$", name):  # IIIF: …/<id>/region/size/turn/default.jpg
+            name = parts[-5]
+        elif len(parts) >= 3 and parts[-2] == "page":  # Internet Archive: …/<item>/page/n194.jpg
+            name = f"{parts[-3]}_{name}"
+        elif len(parts) >= 2 and name in ("download", "file", "content"):
+            name = parts[-2]
+    name = re.sub(r"\.(jpe?g|png|tiff?|gif|jp2|webp|pdf)$", "", name.strip(), flags=re.I)
+    name = re.sub(r"[/\x00-\x1f]", "-", name).strip(" .")
+    return name.encode("utf-8")[:180].decode("utf-8", "ignore")
+
+
+def there(folder, code):
+    """Any file under this code; `S1-b_LK…` does not count as `S1-b`."""
+    pat = re.compile(re.escape(code) + r"(?!_LK\d*[_.])(?:_.*)?\.(?:jpe?g|png|tiff?|gif|jp2|webp|pdf|psd)$")
+    return any(pat.match(p.name) for p in folder.glob(code + "*"))
 
 
 def main(argv):
@@ -213,7 +235,9 @@ def main(argv):
         else:
             part = tmp / "file"
             part.unlink(missing_ok=True)
-            status, err = curl(file_url, part)
+            headers = tmp / "headers"
+            headers.unlink(missing_ok=True)
+            status, err = curl(file_url, part, headers)
             head = part.read_bytes()[:4000] if part.exists() else b""
             ext = kind(head)
             if err:
@@ -226,10 +250,13 @@ def main(argv):
             elif not ext:
                 reason = why_not_image(head, file_url)
             else:
-                os.replace(part, folder / (code + ext))
+                sent = headers.read_text(encoding="utf-8", errors="replace") if headers.exists() else ""
+                orig = original(file_url, sent)
+                final = folder / ((code if orig in ("", code) else f"{code}_{orig}") + ext)
+                os.replace(part, final)
                 got += 1
                 log.pop(code, None)
-                print(f"ok   {code}{ext} {(folder / (code + ext)).stat().st_size // 1024} KB")
+                print(f"ok   {final.name} {final.stat().st_size // 1024} KB")
             time.sleep(0 if file_url.startswith("file:") else PAUSE)
         if reason:
             missing += 1

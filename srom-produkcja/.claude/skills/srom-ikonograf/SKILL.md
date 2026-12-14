@@ -140,8 +140,8 @@ than a missing one. The order that worked, and what failed:
 
 ## Assets download („assets”, „illustrations”, „photo download”; MB 06.12.2026)
 Any request for the image files of an article or of a group of images: read `references/download.md` and follow it.
-The files go into an appropriately named folder, `Redakcja/2. Output/Illustrations/<Name>/`, named by the sheet's codes
-(better copies `_LK`); whatever cannot be accessed or downloaded, for any reason, is logged there in `download_log.md`.
+The files go into an appropriately named folder, `Redakcja/2. Output/Illustrations/<Name>/`, named by the sheet's code plus the original file name
+(`S1-b_<original>`; better copies `S1-b_LK_<original>`); whatever cannot be accessed or downloaded, for any reason, is logged there in `download_log.md`.
 Run on the Mac. It is separate from the register's `pliki/` (step 6: the files actually going to print).
 
 ## The steps
@@ -297,7 +297,9 @@ MB's chosen images (główne + dodatkowe) shown to the author in English, for vo
    capped at the file's own long side: `sips -Z` enlarges a smaller file, and the page then shows a blown-up 700 px scan.
 3. `author_review/review.json` in English (shape: `workspace/gen/author_review/build.py` header; example: Pahulich). Per image: the
    author's own sentence quoted from the frozen English source with its note number (never the Polish numbering), maker or `makerLabel`
-   "Source" for documents, date, holder, why, what to look at, links. No tiers, rights classes or licences. Order by the article's sections.
+   "Source" for documents, date, holder, why, links; what to look at only where it finds a fragment: a passage on a dense page,
+   or a small text that is the point of a larger picture (Davis S8-a). None for a picture whose subject is plain to see or for a
+   text the title or why already quotes (MB 13.12.2026; examples in build.py). No tiers, rights classes or licences. Order by the article's sections.
    Ask the author only what no record settles (which of two paintings she means); a date or edition that the holder's record or the
    cited edition confirms is corrected (standing ruling R1) and told in the letter, not asked on the page (MB 02.12.2026).
 4. `python3 "$W/gen/author_review/build.py" <author_review dir>` → `REVIEW OK n images`; publish `index.html` as a new Artifact with
