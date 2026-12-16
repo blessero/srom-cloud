@@ -70,20 +70,27 @@ t("_przypisy.jsx retypes a note: the build's text and italics, number and separa
   got.get("prefix") and got.get("same") and got["text"].startswith("J. Ficowski, *Cyganie na polskich drogach*"), got)
 q = open(os.path.join(out, stem + "_pytania.md"), encoding="utf-8").read()
 t("page-less citation inside a translator note -> query row with note '*'", re.search(r"\| redakcja \| odwołanie do całości dzieła[^|]*\| \* \| mroz1998", q), q)
-gw = os.path.join(out, stem + "_gwiazdki.jsx")
-g = open(gw, encoding="utf-8").read() if os.path.exists(gw) else ""
-t("_gwiazdki.jsx written: 3 markers, title note, 4 notes listed in order", "var AST_MARKS = 3;" in g and "var TITLE = true;" in g
-  and g.find("Pierwodruk") < g.find("* Por.") < g.find("Uwaga redakcji") < g.find("Pierwszy akapit"), g[:900])
+r_ = subprocess.run(["node", os.path.join(ROOT, "tests", "przypisy_run.mjs"), pj,
+                     json.dumps([[0, "Stary *tekst* przypisu, s. 99.", "* Nota tłumacza – przyp. tłum."]])], capture_output=True, text=True)
+got = json.loads(r_.stdout)[0] if r_.returncode == 0 else {"text": r_.stderr[-500:]}
+t("_przypisy.jsx: an asterisk note seated at the head of the footnote stays as it is, the note under it is retyped",
+  got.get("kept") and got.get("same") and got["text"].startswith("J. Ficowski, *Cyganie na polskich drogach*"), got)
+gw, gr = (os.path.join(ROOT, "indesign", n) for n in ("srom_gwiazdki.jsx", "srom_gwiazdki_run.jsx"))
+g = open(gw, encoding="utf-8").read()
+t("srom_gwiazdki.jsx: one general script, its style names are the config's; no per-article script is written",
+  f'AST_CHAR = "{AST_C}"' in g and f'AST_PARA = "{AST_P}"' in g and not os.path.exists(os.path.join(out, stem + "_gwiazdki.jsx")))
+t("gwiazdki.sh saves only on RESULT: OK and refuses an open document", "if (run(d)) { report(d); d.save();" in open(gr, encoding="utf-8").read()
+  and "is open in InDesign" in open(gr, encoding="utf-8").read())
 pi = open(os.path.join(out, stem + "_postimport.jsx"), encoding="utf-8").read()
 t("_postimport.jsx expects 3 markers and 4 asterisk notes", "var AST_MARKS = 3;" in pi and "var AST_NOTES = 4;" in pi, pi[:600])
-r = subprocess.run(["node", os.path.join(ROOT, "tests", "es3check.mjs"), gw, os.path.join(out, stem + "_postimport.jsx")],
+r = subprocess.run(["node", os.path.join(ROOT, "tests", "es3check.mjs"), gw, gr, os.path.join(out, stem + "_postimport.jsx")],
                    capture_output=True, text=True)
-t("both scripts valid ES3", "JSX-DONE" in r.stdout and r.stdout.count("acorn es3") + r.stdout.count("fallback") == 2, r.stdout)
+t("the three scripts valid ES3", "JSX-DONE" in r.stdout and r.stdout.count("acorn es3") + r.stdout.count("fallback") == 3, r.stdout)
 
-# without non-author notes: nothing changes, no _gwiazdki.jsx
+# without non-author notes: nothing changes
 code, out, stem, rep = build(os.path.join(FX, "sample_article.md"))
-t("article without non-author notes: PASS, no _gwiazdki.jsx, series checks 0 / 0", code == 0
-  and not os.path.exists(os.path.join(out, stem + "_gwiazdki.jsx")) and "markers 0 / notes 0" in rep, rep[:1200])
+t("article without non-author notes: PASS, series checks 0 / 0", code == 0
+  and "markers 0 / notes 0" in rep, rep[:1200])
 
 # label and formula must agree (check.py, run by the build)
 d = tempfile.mkdtemp()

@@ -43,6 +43,9 @@ What the Tittel PTA pass of 14.12.2026 taught. It applies to any script that wri
 - A move changes the text flow: pages that lose text push it on, pages that gain it pull it back. Find the anchor pages
   again after every move (`layout_map.py --anchors`).
 
+- Last step of a pass that moved text or images: re-seat the asterisk notes, `sh ../srom-produkcja/scripts/gwiazdki.sh
+  <backup dir> <file_CODE.indd>` (from this skill's folder; the file closed in InDesign), and read its `>> BY HAND` lines.
+
 ## Captions in frames
 - MB's caption style is „Podpis LINIA”: Paper on the dark bands, Black on white, with an override per frame. Duplicate a
   caption frame of the right colour (on a band: one without wrap; on white: one with a bounding-box wrap and a 6 mm

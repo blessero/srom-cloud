@@ -9,7 +9,6 @@ Outputs in --out:
     <stem>_report.md            what was built, warnings, flags, verification results
     <stem>_postimport.jsx       run right after placing the DOCX: styles/overrides/footnote count
     <stem>_przypisy.jsx         after layout: the footnotes of this build; reports the notes that differ, retypes them on request
-    <stem>_gwiazdki.jsx         (only with non-author notes) after layout: asterisks per page for the * series (§7.1)
     <stem>_doi.jsx              (only if a printed work has a DOI) last, before the PDF export: invisible DOI links (SYS-5)
     <stem>.txt                  plain text (for linting / proofreading diff)
 
@@ -22,7 +21,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSL = os.path.join(ROOT, "csl", "srom.csl")
 LUA = os.path.join(ROOT, "lua", "srom_post.lua")
 POSTIMPORT_TPL = os.path.join(ROOT, "indesign", "srom_postimport.jsx.tpl")
-ASTERISK_TPL = os.path.join(ROOT, "indesign", "srom_gwiazdki.jsx.tpl")
 NOTES_TPL = os.path.join(ROOT, "indesign", "srom_przypisy.jsx.tpl")
 DOI_TPL = os.path.join(ROOT, "indesign", "srom_doi.jsx.tpl")
 FROM = ("markdown-smart-superscript-subscript-strikeout-raw_html-raw_tex-tex_math_dollars"
@@ -751,8 +749,8 @@ def write_notes_jsx(docx_path, id2name, outdir, stem):
 
 
 def write_jsx(rows, total, cfg, outdir, stem, ast_texts=(), title=False):
-    """Per-article InDesign scripts (report-only): post-import check; with non-author
-    notes also the asterisk-series list (ast_texts: the notes in order, each "* …", title note first if title)."""
+    """Per-article InDesign scripts (report-only): post-import check, with the number
+    of asterisk notes and markers it must find (ast_texts: the notes in order, title note first if title)."""
     def js(x):
         return json.dumps(x, ensure_ascii=True)
     extra = cfg.get("template_extra", {})
@@ -766,13 +764,6 @@ def write_jsx(rows, total, cfg, outdir, stem, ast_texts=(), title=False):
     for k, v in ast.items():
         tpl = tpl.replace(k, v)
     open(os.path.join(outdir, stem + "_postimport.jsx"), "w", encoding="utf-8").write(tpl)
-    if ast_texts:
-        tpl = open(ASTERISK_TPL, encoding="utf-8").read()
-        for k, v in ast.items():
-            tpl = tpl.replace(k, v)
-        tpl = tpl.replace("/*TITLE*/", "true" if title else "false").replace(
-            "/*NOTES*/", ",\n".join("  " + js(t[:70]) for t in ast_texts))
-        open(os.path.join(outdir, stem + "_gwiazdki.jsx"), "w", encoding="utf-8").write(tpl)
 
 
 def drop_period_after_ellipsis(x):
@@ -1299,8 +1290,8 @@ def main():
     if n_na or n_title:
         report["warnings"].append(
             f"asterisk series (kanon § 7.1): {'title note + ' if n_title else ''}{n_na} translator/editorial note(s) are "
-            f"paragraphs in '{cfg['paragraph']['asterisk_note']}' at the end of the DOCX, marked * in the text — set them "
-            f"by hand above the numbered notes; after layout run {stem}_gwiazdki.jsx for the asterisks per page")
+            f"paragraphs in '{cfg['paragraph']['asterisk_note']}' at the end of the DOCX, marked * in the text — "
+            f"scripts/gwiazdki.sh seats them above the numbered notes of their page, at import and after each reflow")
 
     # 6. lint (the srom-kanon skill's linter — required)
     import kanon_path

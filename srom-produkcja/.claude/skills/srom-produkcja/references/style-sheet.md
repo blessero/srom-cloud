@@ -75,7 +75,7 @@ Zmiany w Tekście: based on nothing instead of 'Normalny' (same values, one styl
 | **Bez podziału** | bez podziału tak; język Polish | NO BREAK | non-breaking spaces (kanon § 3.3); applied by the GREP styles of Tekst |
 | **Proste** | odmiana Regular | — | roman inside an italic paragraph (a title inside the motto) |
 | **Pogrubienie** | odmiana Bold | — | speaker label 'Name:' in a dialogue (applied by the build) |
-| **Gwiazdka** | położenie indeks górny | — | asterisk marker of a non-author note in the text (kanon § 7.1); the build types one * — the count per page is set by hand (_gwiazdki.jsx) |
+| **Gwiazdka** | położenie indeks górny | — | asterisk marker of a non-author note in the text (kanon § 7.1); the build types one * — the count per page is set by srom_gwiazdki.jsx |
 | **Kapitaliki GLOSA** | wersaliki wersaliki → kapitaliki | — | gloss categories 1SG.NOM, typed in capitals; applied by GREP in Przykład GLOSA |
 
 ## Porządki (skrypt)

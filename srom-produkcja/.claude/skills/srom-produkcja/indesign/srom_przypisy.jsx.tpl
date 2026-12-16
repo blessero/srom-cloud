@@ -39,6 +39,13 @@ function bodyStart(txt) {
   return i;
 }
 
+// asterisk notes seated at the head of a page's first footnote (srom_gwiazdki.jsx): characters to skip
+function starLen(fn) {
+  var n = 0, i, p = fn.paragraphs;
+  for (i = 0; i < p.length && p[i].appliedParagraphStyle.name === "Przypis GWIAZDKOWY"; i++) { n += p[i].characters.length; }
+  return n;
+}
+
 // spaces of any kind as one, invisible characters out (the final pass sets fixed spaces; InDesign keeps soft hyphens)
 function flat(s) { return String(s).replace(/[­​﻿]/g, "").replace(/[\s  -  　]+/g, " "); }
 
@@ -69,7 +76,7 @@ function wantList(nums) {
 
 // the note's text from the build, character styles as named in the build ("" = none)
 function retype(doc, fn, segs) {
-  var t = String(fn.texts[0].contents), s = bodyStart(t), r, k, pos, none = doc.characterStyles[0], st;
+  var t = String(fn.texts[0].contents), s0 = starLen(fn), s = s0 + bodyStart(t.substring(s0)), r, k, pos, none = doc.characterStyles[0], st;
   if (t.length > s) {
     r = fn.characters.itemByRange(s, t.length - 1);
     r.contents = plain(segs);
@@ -101,7 +108,7 @@ function main() {
     out.push("!! COUNT DIFFERS: a note was added or deleted by hand; nothing is retyped. Make the counts match first.");
   }
   for (i = 0; i < Math.min(fns.length, NOTES.length); i++) {
-    cur = String(fns[i].texts[0].contents);
+    cur = String(fns[i].texts[0].contents).substring(starLen(fns[i]));
     have = cur.substring(bodyStart(cur));
     want = plain(NOTES[i]);
     if (flat(have).replace(/ $/, "") === flat(want).replace(/ $/, "")) { continue; }

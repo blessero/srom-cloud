@@ -21,7 +21,7 @@
     {"name": "Bez podziału", "props": {"noBreak": true, "appliedLanguage": "Polish"}, "old": ["NO BREAK"], "note": "non-breaking spaces (kanon § 3.3); applied by the GREP styles of Tekst"},
     {"name": "Proste", "props": {"fontStyle": "Regular"}, "note": "roman inside an italic paragraph (a title inside the motto)"},
     {"name": "Pogrubienie", "props": {"fontStyle": "Bold"}, "note": "speaker label 'Name:' in a dialogue (applied by the build)"},
-    {"name": "Gwiazdka", "props": {"position": "SUPERSCRIPT"}, "note": "asterisk marker of a non-author note in the text (kanon § 7.1); the build types one * — the count per page is set by hand (_gwiazdki.jsx)"},
+    {"name": "Gwiazdka", "props": {"position": "SUPERSCRIPT"}, "note": "asterisk marker of a non-author note in the text (kanon § 7.1); the build types one * — the count per page is set by srom_gwiazdki.jsx"},
     {"name": "Kapitaliki GLOSA", "props": {"capitalization": "CAP_TO_SMALL_CAP"}, "note": "gloss categories 1SG.NOM, typed in capitals; applied by GREP in Przykład GLOSA"}
   ],
   "char_retire": {"Panelant": null, "Styl listy importowanych słów1": null},

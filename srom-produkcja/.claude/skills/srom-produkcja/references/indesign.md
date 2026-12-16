@@ -77,9 +77,7 @@ italic style (Bijak, 23.11.2026).
 ## After final layout: asterisks, bookmarks, DOI links
 
 Ibidem needs no step after layout (Kanon § 7.3: also at the top of a page; `_ibidem.jsx` retired 09.12.2026).
-`<article>_gwiazdki.jsx` reports first, then asks whether to make the changes itself (MB, 02.10.2026):
-markers and asterisk notes get their asterisks. One undo step each; run again after reflow. Moving the asterisk notes above
-the numbered notes of their page stays by hand.
+Asterisk notes: re-seat them (`scripts/gwiazdki.sh`, § Asterisk notes below) after any reflow, before the final pass.
 `indesign/srom_zakladki.jsx` (general, in the panel): PDF bookmarks from Tytuł / Śródtytuł / Śródtytuł MAŁE; a rerun
 replaces its own bookmarks. Export the PDF with General ▸ Include ▸ **Bookmarks** ticked.
 `<article>_doi.jsx` (written when a printed work has a DOI; SYS-5): every citation in the notes and every bibliography
@@ -97,7 +95,7 @@ master row; a placeholder DOI is left out and named).
 
 ## After final layout: `indesign/srom_final_pass.jsx` (Kanon § 3.6)
 
-Run it once the pages are final (after `_gwiazdki.jsx`) and again after any reflow. It checks
+Run it once the pages are final (after `gwiazdki.sh`) and again after any reflow. It checks
 the story with the text cursor, or every story. Footnotes are checked too: a split note is a paragraph.
 
 | Report | What it means | Fix mode |
@@ -160,17 +158,33 @@ styles (Kursywa…): body text, images and the design stay; tracking set by hand
 differs from the build stops it; a two-paragraph note is left for the hand. Check the page breaks afterwards: notes
 change length. Body-text corrections are still made by hand.
 
-## After final layout: `<article>_gwiazdki.jsx` (only if the article has non-author notes)
+## Asterisk notes: `scripts/gwiazdki.sh` (only if the article has non-author notes)
 
-Kanon §7.1: the title note, translator's (`– przyp. tłum.`) and editorial (`– przyp. red.`) notes are one
-series `*`, `**`, `***` …, restarting on every page, set **above the numbered notes**, in the style
-*Przypis GWIAZDKOWY* (= *Przypis*). They cannot be InDesign footnotes (one footnote sequence per story), so the
-build delivers them as paragraphs at the end of the story (title note first, each opening `* `) and a `*` in
-*Gwiazdka* at each marker. By hand: move each note to the foot of its page above the numbered
-notes (e.g. a separate text frame; shorten the main frame so the numbered notes sit below it). The script
-lists every marker with its page and the asterisks it gets (`p. 12  **  Uwaga…`), the title note first on
-the article's first page — set marker and note to that count. Report `<document>_gwiazdki.txt`. Re-run after
-any reflow.
+Kanon § 7.1: the title note, translator's (`– przyp. tłum.`) and editorial (`– przyp. red.`) notes are one series `*`,
+`**`, `***` …, restarting on every page, **above the numbered notes**, in *Przypis GWIAZDKOWY*. InDesign has one footnote
+sequence per story, so the build delivers them as paragraphs at the end of the story, with a `*` in *Gwiazdka* at each marker.
+
+**How they are set (MB, 16.12.2026; his vol. 18 way, `07_Sanocka Roma.indd`):** each note is the opening paragraph(s) of
+the first numbered footnote of its marker's page. It stands under the footnote rule and moves with the footnotes. Never a
+separate frame above the notes (it ends up over the rule). The session does it, MB runs nothing:
+
+    sh scripts/gwiazdki.sh <backup dir> <file.indd> …        (Mac; file closed in InDesign; 0.5–2 min each)
+
+**When:** (1) at import, before any image is placed: `image_tags.py` does it in every new file; a DOCX placed by hand:
+run it after `_postimport.jsx` (which counts the notes at the end of the story). The notes take up to a page or two, so
+seating them late pushes the text away from images already placed. (2) Again after every reflow (images placed or moved,
+text corrected) and always right before the final pass and the PDF: the notes sit in a footnote, they do not follow
+their marker to another page by themselves. A rerun takes them all out and seats them afresh; MB's edits in them stay.
+
+What it does where the simple way does not work, each reported:
+- no numbered footnote on the page: the note gets its own frame at the foot of the text, with the footnotes' rule;
+- the note would push its own marker over the page end: tracking −5/−10/+5/+10 near the marker (Kanon § 3.6); else the
+  page stays a line or two short and the marker goes over with its note; else the note is split over two pages;
+- `>> BY HAND`: an image leaves no room for it. Shorten the note, or move or crop the image, then run again.
+
+It saves only on `RESULT: OK` and copies the file to the backup dir first. Report `<document>_gwiazdki.txt`. The same
+script is in the Scripts Panel (`srom_gwiazdki.jsx`, the open document, one undo step).
+Deleting a numbered footnote that carries an asterisk note deletes both: run the script first or move the note.
 
 ## First real article — verification (gate G12)
 
@@ -184,7 +198,7 @@ The toolchain is tested up to the DOCX; InDesign behaviour must be confirmed onc
 4. Bibliography: `Śródtytuł MAŁE` division headings, surnames in small caps, `de` and institutions not.
 5. nbsp GREP styles visibly working (`s. 15`, `J. Ficowski`, `w Krakowie`).
 6. With non-author notes: markers in *Gwiazdka*, notes in *Przypis GWIAZDKOWY*; after placing them
-   above the numbered notes, `_gwiazdki.jsx` gives the asterisk count per page.
+   above the numbered notes (`scripts/gwiazdki.sh`), one series per page.
 
 Record the result (screenshot or the two script reports) — that closes G12.
 

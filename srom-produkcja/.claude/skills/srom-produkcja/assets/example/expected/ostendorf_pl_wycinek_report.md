@@ -12,7 +12,7 @@
 
 ## Warnings (review)
 - query sheet ostendorf_pl_wycinek_pytania.md: 5× odwołanie do całości dzieła (bez strony)
-- asterisk series (kanon § 7.1): title note + 0 translator/editorial note(s) are paragraphs in 'Przypis GWIAZDKOWY' at the end of the DOCX, marked * in the text — set them by hand above the numbered notes; after layout run ostendorf_pl_wycinek_gwiazdki.jsx for the asterisks per page
+- asterisk series (kanon § 7.1): title note + 0 translator/editorial note(s) are paragraphs in 'Przypis GWIAZDKOWY' at the end of the DOCX, marked * in the text — scripts/gwiazdki.sh seats them above the numbered notes of their page, at import and after each reflow
 
 ## DOCX verification
 - [x] paragraph styles ⊆ config: used {'Tekst BEZ WCIĘCIA': 1, 'Tekst': 2, 'Śródtytuł': 1, 'Bibliografia': 16, 'Przypis GWIAZDKOWY': 1}; foreign {}; unstyled 0

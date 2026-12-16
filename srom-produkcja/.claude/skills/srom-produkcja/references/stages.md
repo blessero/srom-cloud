@@ -59,7 +59,7 @@ every line in its **Pass** row is printed (and the manual reads are done), and f
   `<id>_robocza.docx`, imported with `docx_in.py`.
 - **Output:** `srom-produkcja/work/<id>/pl/` (copies of the delivery + `SHA256SUMS`, never edited) and
   `srom-produkcja/work/<id>/build/`: `<id>_pl.md` + `_norm.md` (`normalize.py` of the copy, written here), `<stem>.docx`, `_report.md`, `_pytania.md/.csv`, `_postimport.jsx`, `_przypisy.jsx`
-  (+ `_gwiazdki.jsx`, `_doi.jsx` when written), `_citations.json` → copied to
+  (+ `_doi.jsx` when written), `_citations.json` → copied to
   `srom-produkcja/volumes/<vol>/citations/<article_id>.json`; the article's row of the master CSV filled (Polish title,
   abstract, keywords from `<id>_front_pl.md`; `translators_struct` from the build report).
 - **Pass:** `take_back.py … --expect <file>=<sha256> …` (one per logged file) → `TAKE-BACK OK <id>` · `normalize.py` of
@@ -81,8 +81,8 @@ every line in its **Pass** row is printed (and the manual reads are done), and f
   `sh tools/install_scripts.sh <build dir>` (this repository, Mac only).
 - **Output:** the laid-out article; the PDF with bookmarks and invisible DOI links; PDF metadata from srom-quant's
   `pdf_metadata.py` (`<article_id>_metadane.jsx`, run before the export).
-- **Pass:** `_postimport.jsx` → `RESULT: OK — import is clean` · after layout `_gwiazdki.jsx` report
-  and fix · `srom_final_pass.jsx` → `RESULT: OK` (Kanon § 3.6) · right before the export `srom_zakladki.jsx`, then
+- **Pass:** `_postimport.jsx` → `RESULT: OK — import is clean` · asterisk notes seated by the session
+  (`scripts/gwiazdki.sh`: at import, again after every reflow) → `RESULT: OK` · `srom_final_pass.jsx` → `RESULT: OK` (Kanon § 3.6) · right before the export `srom_zakladki.jsx`, then
   `_doi.jsx` (export with Bookmarks and Hyperlinks ticked).
 - **Fail:** a style or import problem goes back to stage 3 (template names, the build), never patched by hand in a way
   the next build would lose.

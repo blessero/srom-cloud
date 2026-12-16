@@ -119,9 +119,19 @@ function build(C) {
   autoflow(story);
   return story;
 }
+// asterisk notes into the first footnote of their page (srom_gwiazdki.jsx), before MB places any image; a spare page
+// takes what they push on (autoflow drops it if it stays empty)
+function seatNotes(story) {
+  var pg = doc.pages.add(LocationOptions.AT_END), nf = pg.textFrames.add({geometricBounds: colBounds(pg)});
+  story.textContainers[story.textContainers.length - 1].nextTextFrame = nf;
+  $.global.SROM_GWIAZDKI_LIB = true;
+  $.evalFile(new File(new File($.fileName).parent + "/srom_gwiazdki.jsx"));
+  var ok = run(doc), i;
+  for (i = 0; i < out.length; i++) { log((ok ? "" : "ERROR ") + out[i]); }
+}
 function main() {
   var story = build(readCfg(A[0]));
-  if (A[3] === "full") { placeTags(story, readCfg(A[0])); autoflow(story); }
+  if (A[3] === "full") { placeTags(story, readCfg(A[0])); autoflow(story); seatNotes(story); autoflow(story); }
   var i, over = 0;
   for (i = 0; i < doc.stories.length; i++) { if (doc.stories[i].overflows) { over++; } }
   for (i = 0; i < doc.fonts.length; i++) { if (doc.fonts[i].status !== FontStatus.INSTALLED) { log("FONT " + doc.fonts[i].name); } }

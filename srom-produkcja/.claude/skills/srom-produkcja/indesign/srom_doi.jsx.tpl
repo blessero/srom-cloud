@@ -170,6 +170,11 @@ function main() {
     var fp = fns[i].texts[0].paragraphs;
     for (j = 0; j < fp.length; j++) { if (fp[j].appliedParagraphStyle.name === AST_STYLE) { ps.push(fp[j]); } }
   }
+  for (i = 0; i < doc.textFrames.length; i++) {      // or in their own frame, on a page without a numbered footnote
+    if (String(doc.textFrames[i].label).indexOf("SROM_AST_FRAME") !== 0) { continue; }
+    var ap = doc.textFrames[i].parentStory.paragraphs;
+    for (j = 0; j < ap.length; j++) { ps.push(ap[j]); }
+  }
   for (i = 0; i < AST.length; i++) {
     want++; r = null;
     for (j = 0; j < ps.length && !r; j++) {

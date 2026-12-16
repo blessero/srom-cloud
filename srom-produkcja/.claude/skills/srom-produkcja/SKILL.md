@@ -42,7 +42,7 @@ the DOCX reader; the tests are what proves the toolchain still does what this fi
 | 5 Word | `python3 $S/export_work.py art.md -o art_robocza.docx` → you edit in Word → `docx_in.py art_robocza.docx -o art.md` (lossless; an author's copy: clear only creator and lastModifiedBy; a copy cleared further is still recognised) | `IMPORT OK` | the Word file is the master once exported; proof: `build.py --proof` |
 | 5a Korekta (MB asks for the "korekta" / proofreader copy) | see **Korekta** below → `work/<id>/<id>_korekta.docx` | report: `Errors` none | – |
 | 6 build | `python3 $S/build.py art.md --refs refs.json --out build/` | `PASS` / `FAIL` + `_report.md` | warnings; **`_pytania.md/.csv`** = the query sheet for author and editor; final build: copy `build/<stem>_citations.json` (the printed bibliography) to `volumes/<vol>/citations/<article_id>.json` for the Crossref deposit (srom-quant) |
-| 7 InDesign | start from `SROM_szablon_v3.idml`; place DOCX with preset "SROM – pandoc", run `_postimport.jsx`, after layout `_gwiazdki.jsx` if written, then `srom_final_pass.jsx`; corrections after layout (notes): rebuild, then `_przypisy.jsx` on the layout (reports the notes that differ, retypes them on request); right before the PDF export `srom_zakladki.jsx` and `_doi.jsx` (if written: invisible DOI links, export with Hyperlinks ticked) | `RESULT: OK` | per `references/indesign.md` |
+| 7 InDesign | start from `SROM_szablon_v3.idml`; place DOCX with preset "SROM – pandoc", run `_postimport.jsx`, seat the asterisk notes (`scripts/gwiazdki.sh`, the session runs it; `image_tags.py` files have them), again after each reflow; then `srom_final_pass.jsx`; corrections after layout (notes): rebuild, then `_przypisy.jsx` on the layout (reports the notes that differ, retypes them on request); right before the PDF export `srom_zakladki.jsx` and `_doi.jsx` (if written: invisible DOI links, export with Hyperlinks ticked) | `RESULT: OK` | per `references/indesign.md` |
 | 7a image tagging (MB asks for assets / illustrations / photo tags) | `python3 $S/image_tags.py work/<id>/sklad/tags.json --check`, then without `--check` (Mac): a fresh InDesign file, no images, a marker where each picked image goes | `TAGS CHECK OK`, `TAGS OK` | where each image goes and what belongs together: `references/image-tagging.md` |
 | 8 volume lists | `python3 $S/volume_lists.py noty volumes/<vol>/srom_master_v3.csv --authors volumes/autorzy.tsv -o noty.docx` ("Noty o autorach"; placed like an article) | `NOTY OK/CHECK n` + report |
 
@@ -118,8 +118,8 @@ gives the `translators_struct` value for the master CSV). Never MarkItDown: it l
   import and listed in `_import.md`. Open items are tracked by whoever wrote them, not by the build
 - non-author notes (kanon §7.1: title note, `– przyp. tłum.`, `– przyp. red.`) are **not** Word footnotes:
   a `*` in its character style at the marker, the notes (opening `* `, title note first) in their own style at
-  the end of the DOCX, for the typesetter to set above the numbered notes; `_gwiazdki.jsx` gives the
-  asterisks per page. They take no footnote number and no Ibidem; verified in the DOCX and after import
+  the end of the DOCX, and `scripts/gwiazdki.sh` seats each in the first numbered footnote of its page
+  (asterisks per page). They take no footnote number and no Ibidem; verified in the DOCX and after import
 - a citation without a page **never** blocks: it is printed without placeholder and listed in the
   query sheet — "cytat bez numeru strony" (to the author) when it is the source of a quotation,
   "odwołanie do całości dzieła" (to the editor) otherwise. The sheet also lists missing ISBNs, long

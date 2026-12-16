@@ -41,5 +41,5 @@ These styles exist only in this working file, never in the template.
 
 **Output:** `<name>.indd` and `.idml` beside the spec. Report: the groupings and any placement that was a judgement;
 images that need a permission or have a doubt (sheet and `ikonografia.md` § 6); what is left for after the images
-(asterisk notes at the end of the story → `_gwiazdki.jsx`, `srom_final_pass.jsx`, bookmarks, DOI links). One STATUS
+(asterisk notes are already seated; re-seat them with `gwiazdki.sh` → `srom_final_pass.jsx`, bookmarks, DOI links). One STATUS
 line for the text.
